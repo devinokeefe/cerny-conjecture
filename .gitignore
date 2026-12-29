@@ -1,0 +1,11 @@
+.lake/
+.audit-snapshots/
+__pycache__/
+GAPS.md
+*.olean
+*.ilean
+*.log
+*.aux
+*.out
+*.toc
+*.synctex.gz
