@@ -1,0 +1,99 @@
+\section{A short word giving a low-entropy record}\label{sec:record}
+
+Suppose that, after each short insertion, only a small expected number
+of outputs of a terminal word give an incorrect integer reading.
+We will choose a short word and at most \(n\) readings that determine
+the resulting row outside a small set of coordinates. We may use the
+law of the initial row to make these choices. All choices are fixed
+before we sample the row.
+
+\input{flat-clipping}
+
+\begin{proposition}\label{prop:record}
+For strongly connected synchronizing automata with unit-cost letters,
+assume the hypotheses on \(Y=Qa\), \(m=|Y|\), \(G\) and the ordered
+maps in Theorem~\ref{thm:interpolation}, with mixer loss bound \(D_0\).
+Let \(Z\) be a random integer row on \(Q\), of norm
+\(\|Z\|_1\le n^C\) almost surely for a fixed \(C>0\). Let \(P\) be
+an independent random word, \(T\subseteq Q\) a fixed set and \(k\)
+a fixed integer. Suppose \(B\ge 4n\) is an integer and \(E\ge 1\).
+For each word \(v\) of length at most \(B\), assume
+\begin{equation}\label{eq:record-input}
+ \mathbb E_{Z,P}\bigl|\{y\in T:(Z M_{vP})_y\ne k\}\bigr|\le E,
+ \qquad |YvP\cap T|\ge c_0 n,
+\end{equation}
+where the second inequality holds for every realization of \(P\)
+and \(c_0>0\) is fixed. Set \(K_*=E(1+n^2/B)\) and suppose
+\(K_*=o(n)\).
+
+There are a fixed word \(z\) of length at most \(B\) and a fixed
+set \(S_0\subseteq Y\) of size \(O(D_0)\) such that
+\begin{equation}\label{eq:record-entropy}
+  \mathsf H\bigl(((Z M_{za})_i)_{i\in Y\setminus S_0}\bigr)
+             =O(K_*\log n).
+\end{equation}
+If \(Z\) is supported on \(Y\), there is a fixed \(H_0\subseteq Y\)
+with
+\begin{equation}\label{eq:record-original}
+ |H_0|\le |S_0|+2(m-|Yza|),\qquad
+ \mathsf H\bigl((Z_i)_{i\in Y\setminus H_0}\bigr)=O(K_*\log n).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set \(C_1=64/c_0\) and \(\delta=C_1K_*/n\). Apply
+Lemma~\ref{lem:flat-clipping} to the first bound in
+\eqref{eq:record-input}. It gives fixed words \(z,h\) of total
+length at most \(B\), a realization \(P'\) of \(P\), a subset
+\(T_0\) of \(T\), and a collection \(\mathcal C\) of at most
+\(n\) binary columns such that
+\[
+ \begin{aligned}
+    |T\setminus T_0|&\le 10 K_*/\delta=10n/C_1,\\
+    \mathbb E_Z\bigl|\{c\in\mathcal C:ZM_zc\ne k\}\bigr|
+      &\le 2n\delta.
+ \end{aligned}
+\]
+For \(y\in T_0\) write \(F_y=(hP')^{-1}\{y\}\). The same lemma
+gives
+\[
+             M_v\mathbf 1_{F_y}\in\operatorname{span}\mathcal C
+                 \qquad(y\in T_0,\ v\text{ arbitrary}).
+\]
+Here and below we may take rational spans, since all the columns
+are rational.
+
+\paragraph{What the answers determine.}
+Let \(L\subseteq\mathbb Q^Q\) be the row annihilator of
+\(\mathcal C\) and \(U=\sum_v LM_v\), the sum over all words.
+Then \(U\) is invariant under all words and annihilates each
+\(\mathbf 1_{F_y}\) for \(y\in T_0\). By the second bound in
+\eqref{eq:record-input}, at least \(c_0 n-10n/C_1\) of these
+fibres meet \(Y\). Disjointness permits at most \(c_0 n/4\)
+fibres larger than \(4/c_0\). We retain at least \(c_0n/2\)
+nonempty traces on \(Y\) of size at most \(4/c_0\).
+
+Regard rows on \(Y\) as zero outside \(Y\). The space
+\(V=U\cap\mathbb Q^Y\) annihilates the retained traces. It is
+invariant under every word ending in \(a\), since \(U\) is
+invariant and \(Qa=Y\). By Theorem~\ref{thm:interpolation}
+there is a set \(S_0\subseteq Y\) of size \(O(D_0)\) containing
+the support of \(V\). In particular, \(LM_a\subseteq V\)
+vanishes off \(S_0\). The evaluations of \(ZM_z\) on
+\(\mathcal C\) therefore determine \(ZM_{za}\) off \(S_0\),
+since two rows with the same evaluations differ by an element
+of \(L\) before applying \(a\).
+
+\paragraph{Counting the exceptional answers.}
+If exactly \(j\) answers differ from \(k\), there are at most
+\(n^j(2\lfloor n^C\rfloor+1)^j\) possible answer lists, since
+the columns are binary and \(\|ZM_z\|_1\le n^C\). The number
+\(j\) has entropy at most \(\log(n+1)\), and its mean is at most
+\(2C_1K_*\). The entropy chain rule gives \eqref{eq:record-entropy}.
+
+For \eqref{eq:record-original}, discard inputs in nonsingleton
+fibres of \(za\) on \(Y\), at most \(2(m-|Yza|)\) inputs, and
+the remaining inputs mapped into \(S_0\), at most \(|S_0|\) more.
+At every other input the original entry equals its output entry,
+since \(Z\) is supported on \(Y\).
+\end{proof}

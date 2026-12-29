@@ -1,0 +1,481 @@
+\subsection{A private state and two tests of membership}
+
+We next construct two ways to test membership of a state in a
+history. The first uses the space of columns in
+Lemma~\ref{lem:flat-records} and will allow decoding when a suffix is
+known. The second applies to a list of states and controls the number
+of private positions where two histories differ. The construction of
+a private state, the argument for obtaining alternatives from it and
+the counting of protected tuples adapt \cite[Parts 3 and 5]{WD41}.
+
+\paragraph{A private state.}
+Fix \(a>0\) so small that \(4096^{\lceil1/\alpha\rceil}a<10^{-5}\).
+Start with a smallest \(w\)-fibre, of size at most
+\(\lceil1/\alpha\rceil\), and \(\theta=a\). The set meets every
+full image \(Qv\) through \(T=n^{2-\theta}\), by
+\eqref{eq:flat-price}. Given a set with this property choose one
+of its members \(p\). If a word \(b\) through \(n^{2-4096\theta}\)
+misses every other member, \(Qb\) meets the set precisely in \(p\).
+Otherwise delete \(p\), multiply \(\theta\) by \(4096\), and repeat
+with the new \(T\). The last member cannot be deleted. Use a
+subsequence with a fixed final value of \(\theta\), and take
+\(B,B_1\) as in Lemma~\ref{lem:flat-records} for this value.
+
+Put \(C=b^{-1}\{p\}\). Each image through \(T-|b|\) meets \(C\),
+by appending \(b\). We claim that \(p\) is private in \(Qb\)
+through \(B\). Otherwise some \(qb\ne p\) merges with \(p\)
+within \(B\) letters. Follow \(b\) by that merger and a route to
+\(q\), giving a word \(u\) sending \(C\cup\{q\}\) to \(q\notin C\).
+For \(m=\lfloor n^{2\theta}\rfloor\) the sets
+\((u^i)^{-1}C\), \(0\le i<m\), are disjoint, since any visit to
+\(C\) is followed by repeated visits to \(q\). They all meet each
+full image through \(T/2\) since \(m|u|=o(T)\), and their union
+goes to \(q\) under \(u^m\).
+Apply the row comparison of Lemma~\ref{lem:domination} to uniform
+\(R\) against uniform \(Q\), with \(\lfloor T/(4n)\rfloor\) steps.
+The resulting random word costs at most \(T/4\) and gives domination
+by a factor \(\gg n^{-\theta}\). At least \(m\) origins in \(Q\)
+enter the union on each realization, so in mean
+\(\gg (r/n)m n^{-\theta}\) origins in \(R\) do so. This tends to
+infinity, whereas protection of \(R\) after appending \(u^m\)
+allows at most one.
+
+Use the same comparison for \(\lfloor n^{1-40\theta}\rfloor\)
+steps, counting visits to \(C\). At most one \(R\)-origin enters
+\(C\), by protection after \(b\). Hence some realization prepended
+to \(b\) gives a word \(b'\) satisfying
+\[
+ |b'|\le2n^{2-40\theta},\qquad
+ 1\le|F|\le O(n^{40\theta}),\qquad F=(b')^{-1}\{p\}.
+\]
+Nonemptiness follows from the property of \(C\).
+Indistinguishability by all columns \(M_s\mathbf 1_F\) is a
+congruence in which \(F\) is a union of classes. Since
+\(|F|<\beta n\), the columns separate distinct states.
+Fix two finite lists of words of length below \(n\). Take \(s\)
+giving a basis of this column orbit span, and \(t\) giving a basis of
+the span of the matrices of words of length below \(n\). These lists
+have cardinalities at most \(n,n^2\), respectively. For every nonempty
+\(U\subseteq Q\) and every two distinct transformations \(f_0,f_1\)
+there are entries with
+\begin{equation}\label{eq:flat-menu}
+ \mathbf 1_U M_t(M_{f_0}-M_{f_1})M_s\mathbf 1_F\ne0 .
+\end{equation}
+Indeed first choose the separating column, then use the full row
+orbit span of \(\mathbf 1_U\). If \(U\) is protected through both
+word lengths \(t f_i s b'\), the two occupancies of \(p\) are
+therefore opposite bits.
+
+\paragraph{Alternatives from a distant pair.}
+Write \(l=2n+|b|\). For \(\mu(X,Y)>J\), \(0<J\le B\), and \(il\le J\),
+there are \(i+1\) words through \(il\) giving one common first
+output of \(X\) and distinct second outputs of \(Y\), with the
+second outputs protected together through \(J-il\).
+Indeed, at stage \(i\) maximize the number of such second outputs
+\(S\) at a common first output \(x\). The maxima begin at one
+and are nondecreasing. Suppose there is no increase at \(i+1\),
+with \((i+1)l\le J\). Write \(D\) for the possible first outputs
+paired with \(p\) as second through \((i+1)l\). In particular
+\(p\notin D\). We claim
+\[
+ \mathbf 1_S M_{vb}\mathbf 1_{\{p\}}
+                 = e_x M_{vb}\mathbf 1_D\qquad (|v|\le2n).
+\]
+A hit gives a witness for the right side, and protection permits
+at most one. Conversely, if \(xvb\in D\) and the left side is zero,
+one can adjoin \(p\) to \(Svb\) at the new root. The transported
+outputs are still protected through \(J-(i+1)l\), and \(p\) is
+private in \(Qb\), contradicting maximality. The identity extends
+to all words by the doubled row orbit of \((\mathbf 1_S,e_x)\)
+in dimension \(2n\). Resetting and routing to a preimage of \(p\)
+gives \(|S|\) on the left and zero on the right, as required.
+
+\paragraph{Two preliminary words.}
+We use the simultaneous compression argument of
+\cite[T-UNIVERSAL-RECORDS]{WD}.
+For \(j=32,180\) choose a word \(d_j\) of length at most
+\(n^{2-j\theta}\) so that
+\begin{equation}\label{eq:flat-compression}
+ \max_{q\in Q}|\{y\in Qd_j:yGu=q\}|\le n^{(j+0.1)\theta}
+\end{equation}
+for every \(|G|\le B\) and every \(u\) with \(|u|\le H_*/2\)
+and \(h(u)\le C E^2\), for the constant of
+Lemma~\ref{lem:flat-records} enlarged to include \(w\).
+Let \(a_0=(n/r)\mathbf 1_R\),
+\(D_0=\lceil\log_2(n+1)\rceil\) and
+\(T_0=\lfloor n^{1-j\theta}/D_0\rfloor\).
+Start with all initial states unmarked. At each step write \(v\)
+for the count row at current positions of the unmarked initial
+states, of mass \(M\). While \(M>0\), apply \(T_0\) comparison steps
+to \(a_0/n\) against \(v/M\). For the resulting random word \(V\),
+\[
+ z=\mathbb E a_0 M_V\ \ge\ (T_0/(2M))\,\mathbb E vM_V.
+\]
+States with \(z_q<T_0/(4n)\) receive in mean at most \(M/2\)
+unmarked inputs in total. Append one realization with this bound
+and mark all remaining inputs outside these states. After at most
+\(D_0\) steps all inputs are marked. Call the product \(d_j\).
+Average the rows \(z\) from these steps, each transported by the
+realized suffix after its step. This average is at least
+\(T_0/(4nD_0)\) at every state of \(Qd_j\), by following a marked
+input. It is a convex combination of \(a_0M_v\) for
+\(|v|\le n^{2-j\theta}\). After \(Gu\) each of these has maximum
+entry at most
+\[
+ (n/r)(1+h(u)+(B+n^{2-j\theta})/N)=n^{o(1)}
+\]
+by \eqref{eq:flat-price} at \(vGu\), whose length is below \(H_*\).
+Division by the lower bound proves \eqref{eq:flat-compression}.
+
+\paragraph{Counting tuples.}
+Put \(J_0=\lfloor B/10\rfloor\),
+\(L_0=\lceil 2n^{2-180\theta}\rceil\),
+\(m=\lceil n^{400\theta}\rceil\). Start with a tuple of
+\(1\le t\le 2n^{145\theta}+1\) states, designating certain ordered pairs
+of coordinates whose initial merger distances exceed \(B/3\).
+We impose one of two requirements on the resulting tuples.
+\begin{enumerate}
+ \item The first coordinate lies in \(R\), and all designated pairs
+ start at that coordinate.
+ \item All coordinates lie in \(Qd_{180}\), with any designated pairs.
+\end{enumerate}
+For \(s=1,\ldots,1+\lceil2t\log(2n)\rceil\) take a largest family
+of tuples obtainable by words through \(sL_0\) satisfying the
+requirement and remaining pairwise distinct as tuples after every
+common continuation through \(J_0-sL_0\). The words reaching
+different tuples may differ. The first family is nonempty by a
+route or by \(d_{180}\). All these costs are
+\(O(n^{2-35\theta}\log n)=o(B)\). Since the sizes are at most \(n^t\),
+some family grows by a factor at most two to the next.
+
+In this family fix a slice with prescribed values on a designated
+pair. Their merger distance exceeds \(2J_0\). Obtain \(m\)
+alternatives by the distant-pair argument with \(J=2J_0\).
+Follow each by a route from the common first output to each of the
+\(r\) states of \(R\), using the same route for a given destination.
+In the second setting append \(d_{180}\) as well. The resulting
+\(rm\) words fit one stage since
+\(m(2n+|b|)+n=o(n^{2-180\theta})\).
+Their ordered pair outputs remain distinct under every common
+continuation through \(J_0\), by protection of \(R\) for distinct
+routes and protection of the alternatives for a fixed route.
+Apply all these words to every tuple of the slice. With the same
+word the earlier family retains its distinctions at the new horizon,
+and for different words the designated pair suffices. Thus \(rm\)
+times the slice size is at most twice the family size.
+
+Choose a uniform tuple of this family and a reaching word \(G\)
+for each tuple. Each designated pair then has point probabilities
+at most \(2/(rm)\) on ordered outputs. In the first setting the
+same proof on a slice fixing only the first value, using just the
+\(r\) routes, gives first-coordinate probabilities at most \(2/r\).
+All these assertions hold for the same law with \(|G|=o(B)\).
+We record two consequences.
+\begin{enumerate}
+ \item If \(Y\subseteq Qd_{32}\) and \(x_0\in Y\) is private
+ through \(B/3\) in \(Y\), then for each \(u\) allowed in
+ \eqref{eq:flat-compression} there is a law of \(G\) through
+ \(B/10\) with
+ \begin{equation}\label{eq:flat-root-test}
+ \begin{gathered}
+ x_0G\in R,\qquad \Pr[x_0G=i]\le 2/r\quad(i\in R),\\
+ \Pr[yGu=x_0Gu]\le n^{-110\theta}\quad(y\in Y\setminus\{x_0\}).
+ \end{gathered}
+ \end{equation}
+ Indeed, against arbitrary probability weights on the rivals,
+ retain the rivals of weight at least \(n^{-145\theta}\) and
+ use the first setting on them and \(x_0\). There are at most
+ \(n(1+h(u))\) ordered pairs \(i,q\) with \(i\in R\) and \(iu=qu\)
+ by \eqref{eq:flat-price}. The retained rivals therefore contribute
+ \(O((1+h(u))/m)\) to weighted collision probability. The others
+ contribute at most \(n^{(32.1-145)\theta}\) in each realization by
+ \eqref{eq:flat-compression}. The sum is below \(n^{-110\theta}\).
+ Minimax on the laws satisfying the first two restrictions proves
+ \eqref{eq:flat-root-test}. If there are no rivals a uniform route
+ suffices.
+ \item For any collection of at most \(n^{145\theta}\) pairs of
+ merger distance above \(B/3\), one word \(G\) of length \(o(B)\)
+ keeps each pair distinct after \(Gw\). For an empty collection take
+  \(G\) empty. Otherwise apply the second setting
+ to the tuple of their endpoints. At most \(n\cdot n^{180.1\theta}\)
+ ordered pairs in \(Qd_{180}\) have equal \(w\)-outputs, by
+ \eqref{eq:flat-compression} with the empty intervening word.
+ The probability of any failure is \(O(n^{(145+180.1-400)\theta})\).
+\end{enumerate}
+
+\paragraph{A test with a known suffix.}
+Write \(d=d_{32}\). For \(x\in X\subseteq Q\) private through \(B/2\)
+put \(Y=Xd,\ x_0=xd\). For every allowed datum \(\Gamma\) there is
+a column \(C_{X,x,\Gamma}\in W_\Gamma\) whose restriction to \(Y\)
+is \(\mathbf 1_{\{x_0\}}+J\), where \(J\) extended by zero outside
+\(Y\) satisfies
+\begin{equation}\label{eq:flat-small-column}
+ J_{x_0}=0,\qquad J\ge0,\qquad
+ \|J\|_\infty\le 2n^{-110\theta},\qquad
+ \|J\|_1\le n^{32.1\theta}.
+\end{equation}
+The privacy of \(x_0\) through \(B/3\) allows
+\eqref{eq:flat-root-test} for the terminal \(u\) of the datum.
+At most \(r/100+h(u)\) states of \(R\) are in bad \(u\)-fibres
+by \eqref{eq:flat-price}. With probability at least \(9/10\) the
+fibre containing \(x_0G\) is good. Conditional on this event average
+the pullbacks by \(G\) of the indicators of those fibres. They
+belong to \(W_\Gamma\) by invariance. The pointwise bound follows
+from \eqref{eq:flat-root-test}, and the sum bound holds even
+conditionally by \eqref{eq:flat-compression}. Fix one such choice
+for each \(X,x,\Gamma\).
+
+\paragraph{A test of several private positions.}
+For nonempty \(T\subseteq Q\) of size at most \(n^\theta\), with
+distinct members at merger distance above \(B/2\), put
+\[
+ X_T=T\cup\{q:\mu(q,x)>B/2\ \text{for every }x\in T\}.
+\]
+There are columns \(J_x\), \(x\in T\), supported on \(X_Td\)
+and satisfying \eqref{eq:flat-small-column} at \(x_0=xd\), fixed
+as functions of \(T,x\), such that for every history \(S\subseteq X_T\)
+\begin{equation}\label{eq:flat-private-group}
+ \sum_{x\in T}\big|\mathbf 1_{\{x\in S\}}+\mathbf 1_{Sd}J_x-1\big|
+ \le 2E.
+\end{equation}
+Choose \(M=\lceil n^{110\theta}\rceil\) words \(G_i\) of length
+\(o(B)\) successively. Require that the outputs \(xdG_iw\) be
+distinct for \(x\in T\) at each \(i\), and that the lists
+\[
+ L_i(x)=\{y\in X_Td\setminus\{xd\}:yG_iw=xdG_iw\}
+\]
+be disjoint over \(i\) for each \(x\). Prescribe pairs of distinct
+states in \(Td\) and the pairs \((xd,y)\) for all \(y\) in earlier
+lists at \(x\). Their distances exceed \(B/3\), and their number
+is at most \(|T|^2+|T|M n^{32.1\theta}\le n^{145\theta}\)
+by \eqref{eq:flat-compression}. The second consequence of tuple
+counting supplies each \(G_i\). Take \(J_x\) to be the mean of the
+list indicators. Disjointness gives the maximum entry bound.
+For \(S=Rv\), the counts at the \(r\) outputs of \(w\) from
+\(\mathbf 1_R M_{vdG_iw}\) have total deviation in absolute value
+from one at most \(2h(vdG_iw)\le2E\) by \eqref{eq:flat-price}.
+At the distinct outputs tested above the counts are
+\(\mathbf 1_{\{x\in S\}}+\mathbf 1_{Sd}\mathbf 1_{L_i(x)}\)
+by injectivity on \(R\) through \(vd\) and privacy in \(X_T\).
+Averaging gives \eqref{eq:flat-private-group}.
+
+\subsection{A bound on short transformations}
+
+Write \(\mathcal B(T)\) for the set of distinct transformations
+realizable in length at most \(T\).
+
+\begin{lemma}\label{lem:flat-growth}
+For \(p_0=2-20\theta\), \(\kappa=\theta/2\), we have
+\[
+ \log|\mathcal B(n^{p_0})|
+   <2 n^{1-21\theta}\log n\le n^{p_0-1-\kappa}
+\]
+for all sufficiently large \(n\).
+\end{lemma}
+\begin{proof}
+Suppose the first inequality fails along a subsequence. Put
+\(L=\lfloor n^{p_0}\rfloor\), \(M=|\mathcal B(L)|\),
+\(K=n^{21\theta}\). Among laws on \(\mathcal B(L)\) choose a law
+\(\rho\) maximizing
+\[
+ K\mathsf H(\rho)-\sum_{q\in Q}\mathsf H(\rho_q),
+\]
+where \(\rho_q\) is the law of \(q f\) for \(f\sim\rho\).
+Comparison with the uniform law gives
+\(\mathsf H(\rho)\ge\log M-(n/K)\log n\ge\tfrac12\log M\).
+For every \(\lambda\) supported on the support of \(\rho\),
+\begin{equation}\label{eq:flat-entropy-optimizer}
+ \sum_q D(\lambda_q\Vert\rho_q)\le K D(\lambda\Vert\rho).
+\end{equation}
+Indeed the objective has zero derivative toward \(\lambda\) since
+short segments in both directions are feasible on this face.
+The difference of entropy from its tangent is minus relative entropy.
+This proves the inequality, omitting zero coordinates throughout.
+
+Take \(m=\lfloor n^{6\theta}\rfloor\) slots. In each slot sample
+two independent maps \(f_{i,0},f_{i,1}\) of law \(\rho\), independently
+over slots, with fixed representatives through \(L\).
+A schedule uses an initial segment of the slots. In each used slot
+choose \(t,s\) from the two fixed lists in \eqref{eq:flat-menu}.
+The two possible words there are \(t f_{i,b_i}s b'\) for
+\(b_i\in\{0,1\}\), each costing at most \(3L\). A path on this
+schedule chooses one branch at each slot. Its product \(V\) costs
+at most \(3mL=o(B)\), and \(S=RV\) is a history. The law of the
+datum \(\Gamma\) in Lemma~\ref{lem:flat-records} and the two lists
+are fixed before sampling the maps.
+
+\paragraph{Stability on varying one slot.}
+Fix a schedule and all choices and samples except at one slot.
+Let \(v\) be the indicator row of \(R\) transported through the
+product with any fixed additional suffix such that the cost remains
+below \(N\) for all choices. For any column \(J\) satisfying
+\eqref{eq:flat-small-column} independently of the varied draws,
+we compare \(vJ\) under the two samples. If we replace the map
+law at that slot by \(\lambda\) as in
+\eqref{eq:flat-entropy-optimizer}, then
+\[
+ \|\mathbb E_\lambda v-\mathbb E_\rho v\|_2^2
+                       \le 4K D(\lambda\Vert\rho).
+\]
+Indeed consider the arrays of output probabilities, one row for
+each origin in \(R\). Each array has column sums at most one by
+protection. In a given column with entries \(a_i,b_i\) in the two
+arrays, Cauchy's inequality gives
+\[
+ \left(\sum_i(a_i-b_i)\right)^2
+ \le 2\sum_i\frac{(a_i-b_i)^2}{a_i+b_i}
+ \le 4\sum_i(\sqrt{a_i}-\sqrt{b_i})^2
+\]
+with \(0/0=0\). The states entering the varied map are distinct.
+The suffix only groups outputs. Sum over columns, then use the
+square-root bound by divergence and \eqref{eq:flat-entropy-optimizer}.
+
+If \(D(\lambda\Vert\rho)\le n^{9\theta}\), then
+\[
+ |(\mathbb E_\lambda v-\mathbb E_\rho v)J|
+ \le 2\sqrt 2\,n^{(21+9+32.1-110)\theta/2}=o(n^{-20\theta}),
+\]
+since \(\|J\|_2^2\le\|J\|_1\|J\|_\infty\).
+Conditioning on an event of probability at least
+\(\exp(-n^{9\theta})\) has divergence at most \(n^{9\theta}\)
+from \(\rho\). Thus each tail of \(vJ\) beyond \(n^{-20\theta}\)
+from the mean has probability smaller than \(\exp(-n^{9\theta})\).
+The two samples differ in their values of \(vJ\) by at most
+\(2n^{-20\theta}\), except on probability at most
+\(4\exp(-n^{9\theta})\). We can average this conditional bound
+over all other samples.
+
+\paragraph{Two simultaneous conclusions.}
+For a used slot \(j\), let \(H\) be the product of the words
+strictly after it. For fixed \(\Gamma\) set
+\[
+ X=QbHz,\quad x=pHz,\quad v=\mathbf 1_R M_{Vzd}.
+\]
+We have \(|H|+|z|+|d|\le o(B)+2B_1<B/2\).
+Thus \(x\) is private in \(X\) through \(B/2\), and the bit at
+\(xd\) in \(v\) equals the bit \(A_j\) of membership of \(p\)
+just after slot \(j\), even when \(p\) is absent. This uses that
+the word at \(j\) ends in \(b\). By the first test and invariance
+of \(W_\Gamma\), the record \(Z_\Gamma(S)\) determines
+\[
+ \mathbf 1_R M_{Vz} M_d C_{X,x,\Gamma}=A_j+vJ .
+\]
+Here \(J\) depends only on the suffix samples and choices and
+\(\Gamma\). Thus we may vary any slot up to and including \(j\)
+in the preceding comparison. There are \(\exp(O(m\log n))\) possible
+schedules, slots and branch patterns, and at most \(n^2+n+2\)
+data. A union bound and telescoping over at most \(m\) changed bits
+give, except on probability \(\exp(-\Omega(n^{9\theta}))\), diameter
+at most \(2m n^{-20\theta}=o(1)\) for \(vJ\) over prefix choices
+at every fixed suffix and datum. By subtracting the value of \(vJ\)
+for a known reference prefix and rounding, the record and the choices
+strictly after \(j\) therefore recover \(A_j\), given the samples,
+schedule and datum.
+
+Apply the comparison also to \(v=\mathbf 1_R M_{Vd}\) and the
+columns \(J_x\) in the second test, fixed before the samples for each
+\(T,x\). The additional union over these costs a factor at most
+\(\exp(O(n^\theta\log n))\). For any two path endpoints \(S,S'\)
+on a common schedule, let \(T\subseteq S\cup S'\) have at most
+\(n^\theta\) members, each private through \(B/2\) in that union.
+Then \(S,S'\subseteq X_T\).
+Using \eqref{eq:flat-private-group} at both endpoints and telescoping
+the comparison, we get
+\begin{equation}\label{eq:flat-private-difference}
+ |T\cap(S\triangle S')|\le4E+2|T|m n^{-20\theta}\le6E.
+\end{equation}
+Intermediate endpoints in the telescope need only the column bounds
+and protection. They need not lie in \(X_T\). Both conclusions hold
+simultaneously, including at all truncations of a schedule, except
+on probability \(\exp(-\Omega(n^{9\theta}))\).
+
+If \(p_{\max}\) is the largest atom of \(\rho\), then
+\(\mathsf H(\rho)\le\log 2+(1-p_{\max})\log M\), so
+\(1-p_{\max}\ge1/3\) eventually. All pairs of maps within slots
+are distinct with probability at least \((1-p_{\max})^m\), larger
+than the exceptional probability. Fix successful samples with this
+distinctness property.
+
+\paragraph{A schedule carrying independent bits.}
+Set
+\[
+ d_0=\lceil6E\rceil,\qquad j=3d_0+1,\qquad
+ k=\lceil n^{5\theta}\rceil,\qquad \tau=1/(12j).
+\]
+For large \(n\), \(j\le n^\theta,\ kj\le m,\ r>j\), and
+\(3kjL+B/2<B\). Construct \(k\) successive phases of at most
+\(j\) steps each. Only the last step of each phase uses a random
+branch, given by an independent fair bit. The entire schedule,
+including all deterministic branch choices, is constructed with
+the law of the preceding bits before drawing them or the datum.
+At each random step, with bit \(B_i\) and corresponding occupancy
+\(A_i\) (now indexed by phase), the aim is
+\begin{equation}\label{eq:flat-bit-gap}
+ |\Pr[A_i=1\mid B_i=1]-\Pr[A_i=1\mid B_i=0]|\ge\tau.
+\end{equation}
+
+At the beginning of a phase, take an anchor history \(S_*\) in
+the support of the current random history \(\mathcal S\), and start
+with an empty set \(D\) of marked positions. During the deterministic
+steps apply common words to the anchor and the whole law. After
+\(l\) steps of the entire schedule require every mark to be private
+against the union of all histories and \(D\) through
+\(B/2+3(kj-l)L\). Each history itself is protected through this
+length by protection of \(R\). A deterministic step preserves the
+condition with the reduced horizon, and preserves membership of
+each old mark in each history. New marks will be introduced at
+\(p\) after words with image in \(Qb\), so have the required
+privacy. Discard marks between phases.
+
+At the next step let \(\alpha_x=\Pr[x\in\mathcal S]\) for \(x\in D\).
+Choose \(q\in[1/3,2/3]\) at distance at least \(\tau\) from all
+\(\alpha_x\), possible since \(2j\tau<1/3\). Put
+\(c_x=\mathbf 1_{\{\alpha_x>q\}}\) and
+\[
+ U=(S_*\setminus D)\cup\{x\in D:c_x=1\}.
+\]
+This is a nonempty protected set since \(r>j\) and \(S_*\cup D\)
+is protected. By \eqref{eq:flat-menu} the next slot admits words
+\(a^0,a^1\) giving opposite bits \(u_b=\mathbf 1_{\{p\in Ua^b\}}\).
+Put \(\beta_b=\Pr[p\in\mathcal S a^b]\). If
+\(|\beta_1-\beta_0|\ge\tau\), use the random step and end the phase.
+
+Otherwise call branch \(b\) old if \(p\in Da^b\). On such a
+branch a unique mark \(x\) arrives there, \(u_b=c_x\) and
+\(\beta_b=\alpha_x\) by privacy. Both branches cannot be old,
+since opposite bits would then force a gap at least \(2\tau\).
+On each other branch \(u_b\) is the actual anchor bit. If one
+branch is old, both \(\beta_b\)'s are on the same side of \(q\),
+so the other branch has \(|u_b-\beta_b|\ge1/3\).
+If neither is old, at least one has
+\(|u_b-\beta_b|\ge(1-\tau)/2\ge1/3\).
+Use such a branch that is not old deterministically, and replace
+\(D\) by \(Da^b\cup\{p\}\). The distinct new mark contributes at
+least \(1/3\) to the expected number of mismatches between anchor
+and history, and this contribution persists under deterministic steps.
+
+If there were \(j\) deterministic steps in this phase the expected
+count would be at least \(j/3>d_0\). For each path versus the
+anchor use \eqref{eq:flat-private-difference} with
+\(T=D\cap(\mathcal S\cup S_*)\) to bound the count by \(6E\).
+This contradiction ensures the phase ends within \(j\) steps
+and proves \eqref{eq:flat-bit-gap}.
+
+Finally put \(Z=Z_\Gamma(S)\) at the end of the schedule. By
+the chain rule in reverse chronological order and the exact
+recovery above,
+\[
+ \begin{aligned}
+ \mathsf H(Z\mid\Gamma)
+ &\ge\sum_{i=1}^k I(B_i;Z\mid\Gamma,B_{>i})\\
+ &\ge\sum_{i=1}^k I(B_i;A_i\mid\Gamma,B_{>i})
+  =\sum_{i=1}^k I(B_i;A_i)\ge k\tau^2/2 .
+ \end{aligned}
+\]
+The occupancy \(A_i\) depends only on choices through \(i\).
+The two conditional Bernoulli laws in \eqref{eq:flat-bit-gap}
+have total variation distance at least \(\tau\), so each has
+divergence at least \(\tau^2/2\) from their midpoint. Since
+\(j=n^{o(1)}\), the lower bound is \(n^{5\theta-o(1)}\). This
+contradicts \eqref{eq:flat-record-entropy} and proves the lemma.
+\end{proof}

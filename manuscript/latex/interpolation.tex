@@ -1,0 +1,452 @@
+\section{Interpolation from independent suffixes}\label{sec:interpolation}
+
+We show that a small number of ordered maps forces a restriction
+on invariant spaces of rows. The exceptional coordinates in this
+restriction will be the same for every family of tests. The proof uses
+two comparisons of the law of an ordered map after a short insertion.
+One comparison gives linear equations on a space of small codimension.
+The other lets us interpolate a value at any specified state from a
+common set of coordinates. We will choose a basis of equations using
+several groups of independent suffixes and test it on a fresh suffix.
+
+For the coordinate row \(e_q\) we have \(e_qM_w=e_{qw}\).
+Rows on a subset of the state set are extended by zero when necessary.
+For a space \(U\) of rows, \(U|_S\) denotes its projection onto \(S\),
+whereas \(U[S]\) denotes the subspace of rows supported in \(S\).
+The support of a space is the union of the supports of its rows.
+
+\begin{theorem}\label{thm:interpolation}
+Consider a sequence of strongly connected synchronizing automata on
+state sets \(Q\) of size \(n\) tending to infinity, with unit letter
+costs. Let \(a\) be a word, \(Y=Qa\), and \(m=|Y|\ge c n\) for
+a fixed \(c>0\). For fixed \(0<\sigma<\gamma<1\) put
+\(H=\lfloor n^{2-\sigma}\rfloor\). Assume that \(|a|=o(H)\) and
+\begin{equation}\label{eq:interp-ordered}
+ \log\#\{\mathcal A_Y(va): |va|\le H\}=O(n^{1-\gamma}),
+ \qquad m-|Yw|\le d\quad (|w|\le H).
+\end{equation}
+Let \(G\) be a random word ending in \(a\), with
+\begin{equation}\label{eq:interp-mixer}
+ \max_{x,y\in Q} \mathrm{TV}\bigl(\mathcal L(xG),\mathcal L(yG)\bigr)
+ \le n^{-8},\qquad m-|YG|\le D_0
+\end{equation}
+where the loss bound holds for every realization. Suppose \(D_0\ge1\)
+and \(d+D_0=O(n^{1-\delta})\) for a fixed \(\delta>0\).
+
+There is a set \(E\subseteq Y\) of size \(O(D_0)\), determined by
+\(Y\) and the law of \(G\) alone, with the following property.
+For fixed \(c'>0\) and \(K\in\mathbb N\), for all sufficiently large
+\(n\), let \(V\subseteq\mathbb Q^Y\) be any row space satisfying
+\begin{enumerate}
+\item \(V M_{va}\subseteq V\) for every word \(v\).
+\item There are at least \(c'n\) pairwise disjoint nonempty sets
+ \(T\subseteq Y\) of size at most \(K\) such that
+ \(\sum_{y\in T}b(y)=0\) for every \(b\in V\).
+\end{enumerate}
+Then \(\operatorname{supp} V\subseteq E\).
+\end{theorem}
+
+\subsection{Projecting away a fixed exceptional set}
+
+We prove Theorem~\ref{thm:interpolation}. Call an input \(i\in Y\)
+singleton under \(g\) if \(ig\) has just one antecedent in \(Y\).
+If \(m-|Yg|\le D\), at most \(2D\) inputs are nonsingleton. Also, for
+any set of outputs \(A\),
+\begin{equation}\label{eq:interp-preimages}
+ |\{i\in Y:ig\in A\}|\le |A|+D .
+\end{equation}
+Both statements follow by summing the fibre sizes in excess of one
+over the nonempty fibres.
+
+Let \(\pi\) be the output law of \(G\) from an independent uniform
+input in \(Y\), and put \(u_Y=\sum_{i\in Y}e_i\). For each realization,
+the row \(u_Y M_G\) has \(\ell^1\)-distance at most \(2D_0\) from
+\(u_Y\). Consequently \(\|m\pi-u_Y\|_1\le 2D_0\). Put
+\[
+ F=\{i\in Y:m\pi(i)\le2,\quad
+          \Pr[i\text{ is nonsingleton under }G]\le 1/10\}.
+\]
+Take \(E=Y\setminus F\). The preceding estimates give
+\(|E|=O(D_0)\), and every input has
+probability \(O(D_0/m)\) of landing in \(E\) by
+\eqref{eq:interp-mixer}. Suppose the conclusion fails along a
+subsequence, and choose a violating \(V\) for each of its terms.
+Write \(W=V|_F\), extended by zero on \(E\), and \(t=\dim W>0\).
+
+For every \(A\subseteq Y\) we have
+\begin{equation}\label{eq:interp-pivots}
+                  \dim(V[A]|_F)\le 4t|A|/m .
+\end{equation}
+Indeed choose a set \(I\subseteq F\) of coordinate evaluations giving
+a basis of the dual of \(V[A]|_F\). For each \(i\in I\) the probability
+that \(i\) is singleton under \(G\) and \(iG\in F\) is at least \(0.8\)
+for large \(n\). The corresponding output coordinates give independent
+evaluations on \((V[A]M_G)|_F\), since these evaluations pull back to
+the original ones at \(i\). Thus the expected dimension of this image
+is at least \(0.8|I|\). On the other hand choose \(t\) coordinates
+\(P\subseteq F\) determining \(W\). By invariance, \(P\cap AG\)
+determines the projected image. For every \(i\in A\),
+\(\Pr[iG\in P]\le 2t/m+n^{-8}\). Its expected dimension is therefore
+at most \(3t|A|/m\), proving \eqref{eq:interp-pivots}.
+
+In particular for a constant \(C\) we have
+\begin{equation}\label{eq:interp-support}
+       \dim W[S]\le C(t/m)(|S|+D_0)\qquad(S\subseteq Y),
+\end{equation}
+by applying \eqref{eq:interp-pivots} to \(S\cup E\). For a word \(g\)
+ending in \(a\) with \(|g|\le H\) define
+\[
+ I_g=\{i\in F:i\text{ is singleton under }g,\ ig\in F\},
+ \qquad W_g=(V M_g)|_F\subseteq W ,
+\]
+again extending projections by zero. We have
+\(|Y\setminus I_g|=O(d+D_0)\) by \eqref{eq:interp-preimages}.
+Restriction of \(W_g\) to \(I_g g\), pulled back by \(g\), gives
+exactly \(W|_{I_g}\). Thus
+\begin{equation}\label{eq:interp-codim}
+ \kappa:=\max_g\operatorname{codim}_W W_g
+       = O\bigl(t(d+D_0)/m\bigr),
+\end{equation}
+where \(g\) ranges over these words. This uses
+\eqref{eq:interp-support} on \(Y\setminus I_g\) and requires no
+invariance of \(W\). Fix \(0<\beta<\min(\delta,\gamma-\sigma)\) and
+write \(\varepsilon=n^{-\beta}\), so that
+\((d+D_0)/m+n^{\sigma-\gamma}=O(\varepsilon)\).
+
+\subsection{Two comparisons for the same insertion}
+
+Apply Lemma~\ref{lem:insertion-transfer} on \(Y\) with terminal word \(a\),
+insertion length \(2n\), and \(\lfloor H/(4n)\rfloor\) steps.
+The entropy of every ordered array used by the lemma is
+\(O(n^{1-\gamma})\) by \eqref{eq:interp-ordered}, since \(H/2+|a|\le H\).
+We obtain independent random words \(L,R\) with
+\(|L|+|R|\le H/2\). For these same laws, for every fixed \(|h|\le 2n\)
+and either choice \(Z=L\) or \(Z=R\),
+\begin{equation}\label{eq:interp-tv}
+ \mathrm{TV}\bigl(\mathcal L(Z,\mathcal A_Y(LRa)),
+                       \mathcal L(Z,\mathcal A_Y(LhRa))\bigr)
+            =O(\sqrt{\varepsilon}).
+\end{equation}
+Indeed both Jensen--Shannon bounds are
+\(O(n^{1-\gamma}n/H)=O(\varepsilon)\). In particular, the total
+variation distances between the corresponding conditional laws of
+the arrays given \(Z\) average to \(O(\sqrt{\varepsilon})\), since
+the law of \(Z\) is unchanged.
+
+Call a tuple of distinct points in \(Y\) good if the sum of their
+coordinate evaluations vanishes on \(V\). We first choose a fixed tuple
+\(z=(z_1,\ldots,z_k)\) in \(Q\), with \(1\le k\le K\), such that
+with probability at least a constant \(\rho>0\) over \(L\) it has
+a good tuple of antecedents under \(L\).
+
+Among the disjoint sets from the theorem, discard those containing
+any \(y\) with \(|a^{-1}\{y\}|>4/c'\), losing at most \(c'n/4\)
+sets. For each \(L\), at most \(2d\) of the sets have a member with
+other than one antecedent in \(Y\) under \(La\). Thus some fixed
+remaining set, ordered as a tuple \(w\), has unique antecedents with
+probability at least \(0.9\). These antecedents form a good tuple by
+invariance of \(V\) under \(La\). Their \(L\)-images form a tuple
+\(z\) with \(za=w\), with at most \((4/c')^K\) possibilities.
+This proves the assertion by averaging.
+
+For fixed \(R\) call \(h\), with \(|h|\le n\), successful if with
+probability at least \(\rho/4\) over \(L\) the points \(z_i hRa\)
+are distinct, belong to \(F\), and have unique antecedents in \(Y\)
+under \(LRa\) forming a good tuple. We claim for every fixed such \(h\)
+that
+\begin{equation}\label{eq:interp-success}
+                   \Pr_R[h\text{ is unsuccessful}]=O(\sqrt{\varepsilon}).
+\end{equation}
+
+For \(g\) ending in \(a\) with \(|g|\le H\), flag the outputs in
+\(E\) and those in \(Y\) having other than one antecedent in \(Y\)
+under \(g\). There are \(O(d+D_0)\) flags. For fixed \(x\in Q\),
+consider the event that \(x\) has an antecedent in \(Y\) under \(L\)
+and \(xhRa\) is flagged under \(LhRa\). This can be read from \(L\)
+and \(\mathcal A_Y(LhRa)\) by inspecting the output of that antecedent.
+For each \(y\in Y\) route \(xh\) to \(y\) by a word \(v_y\) of
+length at most \(n\), using strong connectivity. Compare the event
+with its analogue at \(hv_y\) via the empty insertion in
+\eqref{eq:interp-tv}, retaining \(L\). The latter event implies
+that \(yRa\) is flagged under \(Lhv_yRa\). This is observable
+retaining \(R\), so we can compare it to the event that \(yRa\) is
+flagged under \(LRa\). The total comparison error is
+\(O(\sqrt{\varepsilon})\). Average over \(y\in Y\). For every \(L,R\),
+only \(O(d+D_0)\) such \(y\) hit the flags under \(LRa\), by
+\eqref{eq:interp-preimages} applied to \(Ra\). Thus our original
+event has probability \(O(\sqrt{\varepsilon})\).
+
+Apply this bound to the \(k\) points \(z_i\). Except on a set of
+\(R\)-probability \(O(\sqrt{\varepsilon})\), the conditional
+probability over \(L\) of any of these events is at most \(\rho/2\).
+The original good lift under \(L\) has conditional probability at
+least \(\rho\) by independence. Hence for these \(R\), with probability
+at least \(\rho/2\) over \(L\) the points \(z_i hRa\) are distinct
+in \(F\) and have unique good antecedents under \(LhRa\). Distinctness
+follows because two coincident outputs from distinct antecedents
+would be flagged. This last event is observable from \(R\) and
+\(\mathcal A_Y(LhRa)\). The conditional distances in \eqref{eq:interp-tv}
+given \(R\) average to \(O(\sqrt{\varepsilon})\), so except with
+probability \(O(\sqrt{\varepsilon})\) the change to \(LRa\) costs
+at most \(\rho/4\) in conditional probability. This proves
+\eqref{eq:interp-success}.
+
+For each \(R\) let
+\[
+ N_R=\left\{b\in W:\sum_{i=1}^k b(z_i hRa)=0
+                       \ \text{for every successful }h\right\}.
+\]
+Then for every \(R\),
+\begin{equation}\label{eq:interp-equations}
+            \operatorname{codim}_W N_R\le 4\kappa/\rho .
+\end{equation}
+Indeed a successful equation annihilates \(W_{LRa}\) with probability
+at least \(\rho/4\) over \(L\). The evaluation points belong to \(F\)
+and the sum on a pushed row is the sum at the good antecedents.
+Choose a maximal independent list of the successful equations on \(W\).
+For any \(L\) at most \(\kappa\) of these can annihilate \(W_{LRa}\)
+by \eqref{eq:interp-codim}. Taking expectations proves the bound.
+
+\subsection{A common set of interpolation coordinates}
+
+Fix a basis of \(W\). Denote by \(c_y\in\mathbb Q^t\) the column
+of values of the basis rows at \(y\in Y\). For \(q\in Q\) put
+\(c_R(q)=c_{qRa}\), and write \(C_R(A)\) for the matrix of these
+columns on a set \(A\subseteq Q\) in a fixed order. Fix
+\(0<\theta<\beta/8\), \(J=\lceil n^\theta\rceil\), and \(\nu=\beta/4\).
+
+\begin{lemma}\label{lem:interp-coordinates}
+There is a deterministic set \(A\subseteq Q\) of size
+\(M=O(t\log n)\) with the following properties.
+\begin{enumerate}
+\item For a random \(R\), except with probability \(o(1)\),
+ \(\operatorname{rank} C_R(A)\ge t-O(t\varepsilon)\).
+\item For each fixed \(q\in Q\), if \(R_1,\ldots,R_J\) are independent
+ copies of \(R\), then except with probability \(O(n^{-\nu})\) there
+ is a \emph{single} \(\alpha\in\mathbb Q^M\) satisfying
+ \begin{equation}\label{eq:interp-fit}
+                   C_{R_j}(A)\alpha=c_{R_j}(q)\qquad(1\le j\le J).
+ \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first record how to remove an additive error in the bound on
+supported dimensions. If \(U\) is a space of rows on \(B\) and
+\[
+         \dim U[S]\le C(t/m)(|S|+e)\qquad(S\subseteq B),
+\]
+choose \(D\subseteq B\) maximizing \(\dim U[D]-2C(t/m)|D|\),
+breaking ties by a fixed rule. Comparing with the empty set shows
+\(|D|\le e\). Restricting \(U\) to \(I=B\setminus D\) thus loses
+at most \(2Cte/m\) dimensions. For \(S\subseteq I\), comparison
+with \(D\cup S\) gives
+\begin{equation}\label{eq:interp-trim}
+ \dim\bigl((U|_I)[S]\bigr)
+     =\dim U[D\cup S]-\dim U[D]\le 2C(t/m)|S|.
+\end{equation}
+
+We will specify \(n+1\) random spaces on subsets of \(Q\), each of
+dimension at most \(2t\) and satisfying \eqref{eq:interp-trim}.
+They will be extended by zero off their domains. For the first,
+choose one representative in \(Y\) for each element of \(YRa\)
+under \(Ra\), and restrict the rows \(i\mapsto b(iRa)\), \(b\in W\),
+to these representatives. They form a space of dimension at least
+\(t-O(t\varepsilon)\) by \eqref{eq:interp-support} on the missing
+outputs. A row supported on \(S\) there comes from a row supported
+on the corresponding \(|S|\) outputs and the at most \(d\) missing
+ones. Thus we can use \eqref{eq:interp-trim} with \(e=d+D_0\).
+Take the restricted space after this deletion. Its dimension is
+still at least \(t-O(t\varepsilon)\).
+
+For the other \(n\) spaces consider first an arbitrary fixed word
+\(h\) of length at most \(n\), and put \(p=Lh\). Use one draw of
+\(L\) and independent suffixes \(R_1,\ldots,R_J\), independent of \(L\).
+Write
+\[
+      g_j=pR_j a,\qquad B=\bigcap_{j=1}^J I_{g_j},\qquad
+      U=\sum_{j=1}^J\{(b(ig_j))_{i\in B}:b\in W\}.
+\]
+Here \(p\) is injective on \(B\) and \(|Y\setminus B|=O(J(d+D_0))\).
+For each \(j\), using \(W_{g_j}\) in place of \(W\) in the summand
+gives \(W|_B\), by the singleton property preceding
+\eqref{eq:interp-codim}. Thus the dimension of \(U\) modulo \(W|_B\)
+is at most \(J\kappa\). Intersecting \(U[S]\) with \(W|_B\)
+and using \eqref{eq:interp-support} gives
+\[
+ \dim U[S]\le C(t/m)(|S|+|Y\setminus B|+D_0)+J\kappa
+                  \qquad(S\subseteq B).
+\]
+We can therefore use \eqref{eq:interp-trim} with
+\(e=O(J(d+D_0))\). We obtain \(I\subseteq B\) with
+\(|Y\setminus I|=O(J(d+D_0))\) and
+\(\dim (U|_I)\le t+J\kappa\le2t\).
+Crucially, \(B,U,I\) are determined by the ordered arrays
+\((\mathcal A_Y(g_j))_{j=1}^J\) alone.
+
+At the empty insertion choose \(x\in Q\) such that
+\begin{equation}\label{eq:interp-route}
+  \Pr_L[x\in YL]\ge m/(2n),\qquad
+  \Pr_{L,\mathbf R}[x\in (Y\setminus I)L]=O(J\varepsilon),
+\end{equation}
+where \(\mathbf R=(R_1,\ldots,R_J)\). Indeed the first probabilities
+sum to at least \(m-d\) over \(x\), so the first inequality holds
+at \(\Omega(n)\) states. The second probabilities sum to
+\(O(J(d+D_0))\). For this same \(x\), at any fixed insertion \(h\)
+the second bound becomes \(O(J\sqrt{\varepsilon})\). To see this,
+retain \(L\) in \eqref{eq:interp-tv}. Given \(L\) the \(J\) arrays
+are independent, so their joint total variation distance is at most
+\(J\) times the one-copy distance, by replacing one factor at a time.
+Average over \(L\) and use observability of \(I\).
+
+For each \(q\in Q\), choose \(h\) taking \(x\) to \(q\) in at most
+\(n\) letters. Except with probability \(O(J\sqrt{\varepsilon})\)
+over \(\mathbf R\), there exists a choice of \(L\) in its support
+such that \(x\in IL\). Indeed if there is none, then conditional on
+that list of suffixes, \(x\in(Y\setminus I)L\) with probability at
+least \(m/(2n)\) by independence and \eqref{eq:interp-route}.
+Choose one such \(L\) by a fixed rule whenever possible. Transport
+\(U|_I\) to \(Ip\) by the injection \(i\mapsto ip\), obtaining
+our random space for \(q\). Use the zero space if no \(L\) exists.
+When \(L\) exists, \(q\in Ip\), and the space contains the restrictions
+to \(Ip\) of all rows
+\[
+                 y\longmapsto b(yR_j a)
+                    \qquad (b\in W,\ 1\le j\le J).
+\]
+
+All \(n+1\) random spaces have now been specified before choosing
+\(A\). For any candidate \(A\), let \(\Phi(A)\) be the sum of the
+expected dimensions of the subspaces vanishing on \(A\). In any
+realization, if such a subspace has dimension \(s\), its support
+has cardinality at least \(sm/(2Ct)\) by \eqref{eq:interp-trim}.
+Adjoining one uniform coordinate of \(Q\) decreases this dimension
+by one with probability at least \(sm/(2Ctn)\). By averaging, some
+coordinate decreases \(\Phi\) by at least \(m\Phi/(2Ctn)\).
+Starting from \(\Phi(\varnothing)\le 2(n+1)t\), we reach
+\(\Phi(A)\le n^{-10}\) with \(O(t\log n)\) coordinates. For each
+random space the probability that its restriction to this fixed \(A\)
+fails to determine its rows is at most \(n^{-10}\).
+
+For the first space this proves the claimed rank bound. For the
+space corresponding to \(q\), when \(L\) exists and restriction
+is determining, evaluation at \(q\) is a linear combination over
+\(\mathbb Q\) of the evaluations on \(A\cap Ip\). Extending the
+coefficients by zero on the rest of \(A\) gives
+\eqref{eq:interp-fit} simultaneously for all \(j\).
+The error probability is \(O(J\sqrt{\varepsilon})+n^{-10}
+=O(n^{-\nu})\).
+\end{proof}
+
+\subsection{Choosing the coefficients before the test}
+
+The bound in Lemma~\ref{lem:interp-coordinates} is for each fixed
+state. We need it for states selected using the fitted coefficients.
+The following choice of groups permits this dependence.
+
+Fix \(A,M\) given by the lemma and an integer \(r>4/\nu\).
+Draw \(r\) independent groups of \(J-1\) independent copies of \(R\),
+denoted by \(R_{\ell,j}\) for \(1\le\ell\le r,\ 1\le j<J\).
+Call these the training data. Use a single additional independent
+copy \(R_*\) as the test for all groups.
+
+For a state \(q\) and group \(\ell\), let \(p_\ell(q)\) be the
+conditional probability, over the test alone, that the equations
+\eqref{eq:interp-fit} for that group together with the test have
+no common solution. The lemma and Markov's inequality give
+\[
+   \mathbb E p_\ell(q)=O(n^{-\nu}),\qquad
+   \Pr[p_\ell(q)>n^{-\nu/2}]=O(n^{-\nu/2}).
+\]
+For fixed \(q\) these conditional probabilities are independent
+across groups, since each is a function only of its own group.
+Let \(\mathcal B\) be the event that for every \(q\in Q\) some
+group has \(p_\ell(q)\le n^{-\nu/2}\). A union bound over \(Q\) gives
+\begin{equation}\label{eq:interp-training}
+     \Pr[\mathcal B^c]=O(n^{1-r\nu/2})=o(1/\log n).
+\end{equation}
+From the training data alone, for each \(q\) choose a minimizing
+group \(\ell(q)\) and a solution \(\alpha_q\) of the equations on
+that group alone. On the event \(\mathcal B\) a
+solution exists because there is positive probability of extending
+the system to the test. Use deterministic choices throughout,
+with arbitrary defaults in case of failure. For \(q\in A\) always
+use the corresponding unit vector. Conditional on training data
+in \(\mathcal B\), for any state \(q\) chosen from
+these data the selected group and the test have a joint solution
+\(\alpha'_q\) except with probability at most \(n^{-\nu/2}\).
+This solution may differ from \(\alpha_q\).
+
+For each \(\ell\) define a subspace of \(\mathbb Q^t\) by
+\[
+ D_\ell=C_{R_*}(A)\left(\bigcap_{1\le j<J}\ker C_{R_{\ell,j}}(A)\right),
+ \qquad D_*=\sum_{\ell=1}^r D_\ell.
+\]
+For a fixed group together with the test, stack the \(J\) matrices
+into one matrix with \(M\) columns. The vectors in its image supported
+on the test block alone form a subspace isomorphic to \(D_\ell\).
+The analogous \(J\) subspaces, one for each block, have direct sum
+inside the image, so their dimensions sum to at most \(M\).
+By unconditional exchangeability of the \(J\) blocks,
+\begin{equation}\label{eq:interp-discrepancy}
+ \mathbb E\dim D_*
+     \le \sum_{\ell=1}^r\mathbb E\dim D_\ell\le r M/J=o(t).
+\end{equation}
+Whenever the joint solution \(\alpha'_q\) exists, its difference
+from \(\alpha_q\) belongs to the common kernel for the selected group.
+Consequently
+\begin{equation}\label{eq:interp-residual}
+              c_{R_*}(q)-C_{R_*}(A)\alpha_q\in D_* .
+\end{equation}
+This single space contains all such discrepancies, even when the
+selected groups differ.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:interpolation}]
+The rows
+\[
+                    \sum_{i=1}^k e_{z_i h},\qquad |h|\le n,
+\]
+span \(\mathbb Q^Q\). Indeed the spans over successive length bounds
+stabilize by \(n\), since equality at one step makes the span
+invariant under each letter. The full orbit contains \(k e_q\)
+for every \(q\), by a reset followed by routing. This is where it
+matters that the length bound counts individual letters.
+
+The map \(e_q\mapsto\alpha_q\) is onto \(\mathbb Q^M\) since it
+fixes the coordinates of \(A\). Using only the training data we can
+therefore select \(M\) words \(h\) of length at most \(n\) such that
+\[
+                         \sum_{i=1}^k \alpha_{z_i h}
+\]
+form a basis of \(\mathbb Q^M\).
+
+Let \(X\) count the selected words that are unsuccessful for
+\(R_*\) or for which \eqref{eq:interp-residual} fails at any
+\(q=z_i h\). The test is independent of the training data, so
+\eqref{eq:interp-success} applies to each selected word conditional
+on those data. On \(\mathcal B\) the conditional probability of
+a discrepancy outside \(D_*\) is at most \(K n^{-\nu/2}\) per
+word. By \eqref{eq:interp-training} and \(M=O(t\log n)\),
+\[
+   \mathbb E X\le O(M\sqrt{\varepsilon})+K M n^{-\nu/2}
+                     +M\Pr[\mathcal B^c]=o(t).
+\]
+
+Identify \(\mathbb Q^t\) with the dual of \(W\) by our chosen basis,
+and write \(N_{R_*}^{\perp}\) for the annihilator of \(N_{R_*}\).
+For each of the nonexceptional basis vectors,
+\[
+ C_{R_*}(A)\sum_{i=1}^k\alpha_{z_i h}
+         \ \in\ \sum_{i=1}^k c_{R_*}(z_i h)+D_*
+         \ \subseteq\ N_{R_*}^{\perp}+D_* .
+\]
+Each exceptional basis vector adds at most one to the rank. Hence
+by \eqref{eq:interp-equations}, \eqref{eq:interp-codim} and the
+unconditional estimate \eqref{eq:interp-discrepancy},
+\[
+ \mathbb E\operatorname{rank} C_{R_*}(A)
+       \le 4\kappa/\rho+\mathbb E\dim D_*+\mathbb E X=o(t).
+\]
+Lemma~\ref{lem:interp-coordinates} bounds this expectation below by
+\((1-o(1))t\), a contradiction.
+\end{proof}

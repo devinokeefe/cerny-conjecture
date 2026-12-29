@@ -1,0 +1,118 @@
+We first give a general observation that we will also use in
+Section~\ref{sec:flat}. A short word inserted between the two players'
+words can be charged to either length budget. Here we apply this
+observation to a truncated sum of error probabilities.
+
+\begin{lemma}\label{lem:flat-clipping}
+In an automaton with unit-cost letters, let \(Z\) be a random row,
+\(P\) an independent random word,
+\(T\subseteq Q\), \(k\in\mathbb R\), and \(B\ge4n\) an integer.
+Suppose for every word \(v\) of length at most \(B\) that
+\[
+ \mathbb E_{Z,P}\big|\{y\in T:(ZM_{vP})_y\ne k\}\big|\le E.
+\]
+For every \(\delta>0\) there are words \(z,h\) with \(|z|+|h|\le B\),
+a realization \(P_0\) of \(P\), a set \(T_0\subseteq T\)
+and a list \(\mathcal C\) of at most \(n\) binary columns with
+the following properties.
+\begin{enumerate}
+ \item \(|T\setminus T_0|\le 10 E(1+n^2/B)/\delta\).
+ \item For \(y\in T_0\) and arbitrary words \(v\), the column
+ \(M_{v h P_0}\mathbf 1_{\{y\}}\) belongs to the span of
+ \(\mathcal C\).
+ \item \(\mathbb E_Z|\{c\in\mathcal C:ZM_zc\ne k\}|\le 2n\delta\).
+ Every \(c\in\mathcal C\) has the form \(M_{g h' P'}\mathbf 1_{\{y\}}\)
+ with \(y\in T\), \(P'\) a realization of \(P\), and
+ \(|z|+|g|+|h'|\le B\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each transformation induced by \(P\), we may place its full
+probability on one of the words inducing it.
+Write \(\rho\) for the law of \(P\), and \(f(p)=\min\{p,\delta\}\).
+At time \(t\in\{0,\ldots,B\}\), maximize over laws \(\mu\) of a
+word \(z\) of length at most \(t\) and minimize over laws \(\nu\)
+of a word \(h\) of length at most \(B-t\). Draw \(z,h,Z,P\)
+independently. Use the score
+\[
+ \Phi(\mu,\nu)=\mathbb E_{h,P}\sum_{y\in T} f(p_y(h,P)),\qquad
+ p_y(h,P)=\Pr_{Z,z}\bigl[(ZM_{zhP})_y\ne k\bigr].
+\]
+The probability inside \(f\) uses the law \(\mu\). In particular
+we average over \(P\) only after clipping.
+
+The score is continuous, concave in \(\mu\) and affine in \(\nu\).
+Both strategy sets are finite-dimensional compact simplexes, so
+the minimax theorem \cite{Sion} gives a value \(V_t\) with both
+optimal laws. The value is nondecreasing in \(t\), since the
+maximizer gains choices and the minimizer loses them. By
+the hypothesis it lies in \([0,E]\). Summing the increments
+at successive multiples of \(n\) gives some \(t\) with
+\(t+n\le B\) and
+\[
+             V_{t+n}-V_t\le E/\lfloor B/n\rfloor\le 2En/B.
+\]
+Fix a maximizing law \(\mu\) at \(t\) and a minimizing law \(\nu\)
+at \(t+n\). In the rest of the proof \(p_y\) uses this fixed \(\mu\).
+
+For each fixed word \(g\) of length at most \(n\), let \(\mu_g\)
+be the law of \(zg\). The scores of \(\mu\) and \(\mu_g\) against
+\(\nu\) are both at least \(V_t\). Indeed \(h\) and \(gh\) both fit
+the earlier minimizer's budget. The equal mixture of \(\mu\) and
+\(\mu_g\) against \(\nu\) has score at most \(V_{t+n}\), since it
+fits the later maximizer's budget. The difference between the
+mixture score and the mean of the two scores is the expected sum
+of the nonnegative midpoint gaps of \(f\) at
+\(p_y(h,P),p_y(gh,P)\). Each gap is at least \(\delta/4\) if
+the first argument is at most \(\delta/2\) and the second at
+least \(2\delta\). Together with the hypothesis this gives
+\begin{align}
+ \mathbb E_{h,P}\bigl|\{y\in T:p_y(h,P)>\delta/2\}\bigr|
+    &\le 2E/\delta, \label{eq:flat-clipping-base}\\
+ \mathbb E_{h,P}\bigl|\{y\in T:p_y(h,P)\le\delta/2,\,
+                       p_y(gh,P)\ge 2\delta\}\bigr|
+    &\le 8En/(B\delta). \label{eq:flat-clipping-shift}
+\end{align}
+The same laws give the second bound for every fixed \(g\).
+
+\paragraph{One family of fibres.}
+Write \(\mathbf 1_F\) for the indicator column of \(F\subseteq Q\).
+Collect the binary columns
+\[
+    M_{ghP}\mathbf 1_{\{y\}}
+   \quad\text{with}\quad |g|\le n,\quad y\in T,\quad p_y(gh,P)<2\delta
+\]
+for all \(h\in\operatorname{supp}\nu\) and \(P\in\operatorname{supp}\rho\).
+Let \(L\subseteq\mathbb R^Q\) be their row annihilator.
+For \(j\ge0\) let \(U_j=\sum_{|g|\le j} LM_g\).
+Equality of two consecutive spaces makes the earlier one invariant
+under every letter, because each letter has unit cost. The dimension
+is at most \(n\), so
+\[
+                U_n=U:=\sum_v LM_v ,
+\]
+where \(v\) ranges over all words. Taking a basis from the union of
+the summands of \(U_n\), fix at most \(n\) words \(g_i\) of length
+at most \(n\) such that \(U=\sum_i LM_{g_i}\).
+The words \(g_i\) must be fixed before drawing \(h,P\).
+For this order of choices we use the short orbit argument
+in \cite[Section~27.1]{WD43}.
+
+Count the labels in \eqref{eq:flat-clipping-base} once, then use
+\eqref{eq:flat-clipping-shift} for each \(g_i\). Some realization
+\(h,P_0\) has \(p_y(g_i h,P_0)<2\delta\) for every \(i\)
+outside at most \((2+8n^2/B)E/\delta\) labels in \(T\). Let \(T_0\)
+be the set satisfying these inequalities. Then
+\[
+ U M_{hP_0}\mathbf 1_{\{y\}}=\{0\}\qquad(y\in T_0).
+\]
+Thus every \(M_{v hP_0}\mathbf 1_{\{y\}}\) for \(y\in T_0\)
+belongs to \(L^\perp\). Take \(\mathcal C\) to be a basis of
+\(L^\perp\) chosen from the collected columns. Their expected
+number of incorrect readings under \(ZM_z\) is at most
+\(2n\delta\). Fix a realization of \(z\) attaining at most this
+mean over \(Z\). These choices satisfy all the length bounds
+since \(z\) has length at most \(t\), \(h,h'\) have length at most
+\(B-t-n\), and \(|g|\le n\).
+\end{proof}

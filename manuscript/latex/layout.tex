@@ -1,0 +1,39 @@
+% Build main.tex with pdfLaTeX until the cross-references stabilize.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,geometry}
+\usepackage{needspace,etoolbox}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+\geometry{left=1in,right=1in,top=.85in,bottom=.85in}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\hypersetup{
+  bookmarksnumbered=true,bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=1,
+  pdfdisplaydoctitle=true,
+  pdftitle={A uniform subcubic bound for the reset thresholds of synchronizing automata},
+  pdfauthor={Devin O'Keefe},
+  pdfsubject={Reset thresholds of synchronizing automata}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\renewcommand{\refname}{Bibliography}
+
+% In this long manuscript, keep the start of each result with its first lines.
+\AddToHook{cmd/section/before}{\Needspace{8\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{7\baselineskip}}
+\renewcommand{\paragraph}[1]{\subsubsection*{#1}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\BeforeBeginEnvironment{theorem}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{proposition}{\Needspace{5\baselineskip}}
+\BeforeBeginEnvironment{lemma}{\Needspace{5\baselineskip}}
+\BeforeBeginEnvironment{corollary}{\Needspace{4\baselineskip}}
+\BeforeBeginEnvironment{proof}{\Needspace{3\baselineskip}}

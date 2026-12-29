@@ -4,6 +4,8 @@ For every real ε > 0 there is an N such that every synchronizing complete deter
 
 This little-o estimate leaves open both a fixed exponent saving and a quadratic bound.
 
+[Read the manuscript (PDF)](manuscript/subcubic-reset-thresholds.pdf) · [LaTeX sources](manuscript/latex)
+
 ## Check the statement
 
 * [Cerny.exists_short_reset](Cerny/Theorems.lean) states the theorem directly in terms of a common word. [Cerny.uniformSubcubic](Cerny/Theorems.lean) states it in terms of the minimum reset length. Neither takes an outstanding mathematical assumption.
@@ -28,5 +30,3 @@ The strict audit scans the project sources, builds the index and inspects declar
 ## Proof outline
 
 The proof reduces a hypothetical failure to a sequence of automata with unusually long reset times. It studies how the minimum attainable rank changes as the word-length budget grows. The final step uses a linear interpolation argument that applies across all rank ratios.
-
-A manuscript with the mathematical argument and references is in preparation.

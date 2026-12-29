@@ -1,0 +1,122 @@
+\section{Introduction}\label{sec:intro}
+
+A complete deterministic automaton consists of a nonempty finite
+set \(Q\) of states, a finite alphabet \(\Sigma\), and an action
+of each letter as a map \(Q\to Q\). Write \(iw\) for the result of
+reading a word \(w\) from state \(i\), with \(i(uv)=(iu)v\).
+The rank of \(w\) is the number of elements of
+\(Qw=\{iw:i\in Q\}\). A word of rank one is a \emph{reset word}.
+An automaton admitting such a word is \emph{synchronizing}, and its
+\emph{reset threshold} is the minimum length of a reset word.
+Every letter costs one step.
+
+Let \(R_n\) be the maximum reset threshold of a synchronizing
+automaton on \(n\) states. The examples of \v Cern\'y~\cite{Cerny}
+attain \((n-1)^2\). The conjecture that this is always an upper
+bound has led to a long series of estimates, including improvements
+in the leading constant of the cubic bound
+\cite{Szykula,Shitov}. See Volkov~\cite{Volkov} for a survey.
+
+\begin{theorem}\label{thm:main}
+For every \(\varepsilon>0\) there is an integer \(n_0\) such that
+for all \(n\ge n_0\), every synchronizing complete deterministic
+automaton with \(n\) states over any finite alphabet has a
+reset word of length at most \(\varepsilon n^3\).
+\end{theorem}
+
+The threshold \(n_0\) is independent of the alphabet. The argument
+does not give a fixed \(\delta>0\) for which \(R_n=O(n^{3-\delta})\).
+In particular, the exact bound \((n-1)^2\) is beyond its scope.
+
+The Lean~4 proof~\cite{OKeefeLean} of Theorem~\ref{thm:main} uses a
+variant of the interpolation argument in Section~\ref{sec:interpolation}.
+
+\subsection{How the proof fits together}
+
+Suppose the reset threshold stays above a fixed positive multiple
+of \(n^3\) along a sequence. The first reduction lets us choose
+the sequence so that the automata are strongly connected and all
+nontrivial quotients have bounded size. On this sequence every
+word of length \(o(n^3)\) has rank at least a fixed positive
+fraction of \(n\). Otherwise we could finish by merging the
+remaining pairs one at a time.
+
+Fix a word \(B\) and its image \(U=QB\). The action of \(fB\)
+on \(U\) is represented by the array \((ifB)_{i\in U}\), with
+one position for each input. A set of outputs alone would forget
+the correspondence with these inputs. The key question is whether
+there can be fixed \(t>2\) and \(\gamma>0\) such that
+\begin{equation}\label{eq:overview}
+\begin{split}
+ &|U|\asymp n,\qquad |U|-|UfB|\le n^{1-\gamma}
+                                    \quad (|f|\le n^t),\\
+ &\log\#\{(ifB)_{i\in U}:|f|\le n^t\}\le n^{1-\gamma}.
+\end{split}
+\end{equation}
+The length restriction here is on \(f\). Both bounds must hold
+for the same \(B\). We derive a contradiction by first excluding
+such an image and then constructing one.
+
+\paragraph{Why the two estimates cannot hold together.}
+Theorem~\ref{thm:low} rules out \eqref{eq:overview}.
+First we compare the effect of inserting a word between a random
+prefix and suffix. A small number of arrays bounds the available
+entropy. We can choose laws for which a short insertion has little
+effect on the observations. This lets us replace \(U\) by an image
+\(Y=Qa\) at a scale below \(n^2\) and mix individual states while
+losing few points of \(Y\) (Theorem~\ref{thm:transfer}).
+
+The next step is linear. Suppose a space of rows is preserved by
+every word ending in \(a\), and every row has sum zero on each of
+linearly many disjoint sets of bounded size. Under the new estimates,
+all such spaces are supported on one small exceptional set
+(Theorem~\ref{thm:interpolation}). The difficulty is to pass from
+one short word at a time to simultaneous linear constraints.
+We use several independent suffixes to choose interpolation
+coefficients and then test them on a fresh suffix. This separates
+the choice of the coefficients from the random test. Length in
+letters enters here because the span of the translates of a row
+stabilizes within \(n\) steps.
+
+The support conclusion gives a way to encode an integer row using
+few bits on average (Proposition~\ref{prop:record}). We apply this
+to a product of random words, stopping when a row of masses can be
+rounded with small error. Before stopping, fluctuations of the
+entries force more information than this encoding can carry.
+
+\paragraph{Why both estimates must hold.}
+We consider the limiting minimum rank divided by \(n\) at lengths
+\(n^x\), \(2<x<3\). The profile has finitely many open intervals
+of constancy (Proposition~\ref{prop:profile}). If the profile is
+constant, Section~\ref{sec:flat} bounds the number of short
+transformations on all of \(Q\). Splitting words into blocks
+extends this bound past the quadratic scale. Rank iteration on
+one short interval then gives \eqref{eq:overview}.
+Otherwise, Section~\ref{sec:first} finds a single image with the
+required loss bound on the first interval. Section~\ref{sec:growth}
+shows that many distinct arrays on this image would force
+incompatible estimates on the sizes of classes distinguished by
+membership in a few word images. This proves the count bound there.
+Both cases contradict Theorem~\ref{thm:low}.
+
+\subsection{Conventions}
+
+All limits refer to sequences with \(n=|Q|\to\infty\). We often
+suppress the sequence index. Length budgets are rounded down.
+The constants in \(O(\cdot)\), \(\ll\) and \(\lesssim\) may depend
+on fixed parameters and the chosen sequence, and are uniform in
+the words in the specified ranges. The notation \(f\asymp g\)
+means \(f\ll g\) and \(g\ll f\). Unless a base is specified,
+logarithms and entropies use natural logarithms.
+A property of a random word asserted for every realization holds
+throughout its support.
+
+For \(i,j\in Q\) write \(M_w(i,j)=\mathbf1_{\{iw=j\}}\).
+Thus \(M_{uv}=M_uM_v\), a row of masses \(x\) evolves to \(xM_w\),
+and \(M_w\mathbf1_A\) is the indicator column of the inverse
+image of \(A\). All distances in total variation are half the
+\(\ell^1\) distance. For a probability row \(x\), the law after
+an independent random word \(W\) is \(x\,\mathbb E M_W\).
+We use the word \emph{chart} for a chosen image together with
+the word defining it. Words, laws, sets and local parameters can
+vary with \(n\) unless specified as fixed.

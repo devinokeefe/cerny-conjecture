@@ -1,0 +1,193 @@
+\section{Rank iteration and the limiting profile}\label{sec:profile}
+
+We use the rank product and finite iteration of \cite{WD}
+with an explicit comparison length.
+Write \(r(t)=\min_{|v|\le t}|Qv|\), with floors understood.
+A comparison length \(L_0>0\) means that for any two probability
+rows \(x,y\) there is a random word \(V\) of length at most \(L_0\)
+such that \(x\mathbb E M_V\ge \tfrac12 y\mathbb E M_V\)
+coordinatewise. For a strongly connected automaton we may take
+\(L_0=n^2\) by
+Lemma~\ref{lem:domination} with \(n\) steps.
+
+\begin{lemma}\label{lem:iteration}
+Let \(L_0\) be a comparison length. For \(a,h\ge0\) put
+\(L=2a+L_0\), \(h'=2h+L\),
+\(r_h=r(h)\), and \(d_h=r_h-r(h')\). Then
+\begin{equation}\label{eq:rank-product}
+ r(L)-r_h\le d_h+\frac{(r(a)-r_h+d_h)^2}{r_h/2}.
+\end{equation}
+For \(0\le s\le H\), \(H>0\), put \(U=r(H)/2\),
+\(D=r(s)-r(H)\), and \(t_i=2^i(s+L_0)-L_0\). If \(D\le U/64\),
+then for every integer \(i\ge0\),
+\begin{equation}\label{eq:rank-iteration}
+ r(t_i)-r(h)\le \frac U8(8D/U)^{2^i}+10D h/H
+                    \qquad(t_i\le h\le H).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose \(b,u\) of lengths at most \(a,h\) attaining \(r(a),r_h\)
+respectively, and set \(X=Qb,\ Z=Qu,\ E=X\setminus Zb\).
+We have \(|E|\le r(a)-r_h+d_h\) and
+\(m:=r_h-|Xu|\in[0,d_h]\) by the length bound \(h'\).
+Let \(A\) be the union of the \(j\) fibres of \(u\) meeting \(X\)
+at least twice. Counting excess inputs gives
+\(j\le r(a)-r_h+m\).
+
+For any word \(v\) of length at most \(L\), at most \(j+d_h\)
+points of \(Z\) enter \(A\) under \(v\). Indeed \(Zvu\) has
+size at least \(r_h-d_h\), and these points contribute at most
+\(j\) outputs. When \(E\ne\varnothing\) compare uniform \(Z\)
+against uniform \(E\) using \(V\) as above, then append \(b\).
+The expected number of points of \(E\) entering \(A\) under
+\(Vb\) is at most \(q(j+d_h)\), where \(q=2|E|/r_h\).
+This also holds for empty \(E\) with \(V\) empty.
+Within \(A\), the other part \(ZbVb\) of \(XVb\) contributes
+at most \(j+d_h\) points by the same bound with \(v=bVb\).
+Outside \(A\) there are only \(|Xu|-j\) points of \(X\),
+which contains \(XVb\). Therefore
+\[
+ r(L)-r_h\le \mathbb E|XVb|-r_h
+       \le d_h-m+q(j+d_h).
+\]
+For \(q\le1\) the right side is at most
+\(d_h+q(r(a)-r_h+d_h)\), proving \eqref{eq:rank-product}.
+For \(q>1\) use \(r(L)\le r(a)\) and
+\(r(a)-r_h+d_h\ge |E|>r_h/2\).
+
+Now take \(a\ge s\) with \(L\le H\), put \(d=r(a)-r(L)\),
+and define \(F(h)=r(L)-r(h)\) for \(L\le h\le H\).
+If \(h'\le H\) then
+\[
+ F(h')\ge 2F(h)-2d^2/U-8F(h)^2/U.
+\]
+This follows from \(F(h')=F(h)+d_h\) if \(d_h\ge F(h)\).
+Otherwise apply \eqref{eq:rank-product} using \(r_h/2\ge U\)
+and \((d+F(h)+d_h)^2\le2d^2+8F(h)^2\).
+Write \(B=4d^2/U\) and \(W=F-B\). Since \(B\le U/32\),
+substitution of \(F^2\le2W^2+2B^2\) gives
+\[
+             W(h')\ge 2W(h)(1-8W(h)/U).
+\]
+If \(W(h)>0\), iterate \(h_0=h,\ h_{j+1}=2h_j+L\) to the
+last \(h_J\le H\). As \(W\le D\le U/64\), the growth factor
+is at least \(7/4\), so
+\[
+  \sum_{j<J}8W(h_j)/U\le (8D/U)\sum_{l\ge1}(4/7)^l\le 1/6 .
+\]
+The product of the factors \(1-8W(h_j)/U\) is at least \(5/6\).
+Thus \(D\ge (5/6)2^J W(h)\). Since \(H<h_{J+1}\le 2^{J+2}h\),
+we get \(W(h)\le 5Dh/H\), also valid if \(W(h)\le0\).
+
+Finally induct on \(i\) in \eqref{eq:rank-iteration}. The case
+\(i=0\) follows from monotonicity. For \(i\ge1\) take
+\(a=t_{i-1},\ L=t_i,\ z=8d/U,\ v=(8D/U)^{2^{i-1}}\).
+Both \(z,v\) lie in \([0,1/8]\), and the induction hypothesis
+at \(L\) gives \(z-v\le80DL/(UH)\). As the derivative of
+\(z^2/2\) is at most \(1/8\) on this interval,
+\[
+ \frac{8F(h)}U\le \frac{z^2}{2}+\frac{40Dh}{UH}
+       \le \frac{v^2}{2}+\frac{10DL+40Dh}{UH}
+       \le v^2+\frac{80Dh}{UH}.
+\]
+This proves the iteration.
+\end{proof}
+
+\begin{proposition}\label{prop:profile}
+On a subsequence of the sequence in Proposition~\ref{prop:records},
+the limits of \(r(n^x)/n\) exist simultaneously at all rational
+\(2<x<3\). There are constants \(\alpha_*>0\) and \(P_0>0\)
+with the following properties.
+\begin{enumerate}
+\item Every sequence of words of length \(o(n^3)\) has lower
+ limiting rank density at least \(\alpha_*\). For every fixed
+ \(P>P_0\), put \(\lambda=P/n^2\) and take any minimizer \(w\)
+ of \(|Qv|+\lambda |v|\). Then
+ \begin{equation}\label{eq:profile-price}
+      S_*=Qw,\qquad |S_*|/n\longrightarrow\alpha_*,
+      \qquad \lambda |w|=o(n).
+ \end{equation}
+ In particular all words of length at most \(n^2/(2P)\)
+ act injectively on \(S_*\).
+\item Finitely many cut points divide \((2,3)\) into open
+ intervals with strictly decreasing densities. In any such
+ interval of density \(\mu\), for every fixed \(x\) in the
+ interval and every \(l=n^{x+o(1)}\) one has \(r(l)/n\to\mu\).
+ Each density is an integer multiple of \(\alpha_*\) and of
+ every later density. If the rational limits are not all equal,
+ the first interval is \((2,p)\) for some \(2<p<3\) and its
+ density satisfies \(\mu/\alpha_*\in\{2,3,\ldots\}\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Extract simultaneous limits at the rational exponents and also
+\(\alpha_j=\lim r(n^3/j)/n\) for all positive integers \(j\).
+Put \(\alpha_*=\lim_{j\to\infty}\alpha_j\), an increasing limit.
+Every sequence of subcubic lengths has lower limiting rank
+density at least \(\alpha_*\), by comparison with each fixed \(j\).
+Taking \(j=j(n)\to\infty\) sufficiently slowly gives a sequence
+\(s=o(n^3)\) with \(r(s)/n\to\alpha_*\). In particular
+\(\alpha_*>0\) by Proposition~\ref{prop:records}.
+
+Fix \(c=1/j\) with \(\alpha_j\ge (1-1/1024)\alpha_*\), and
+take \(H=\lfloor cn^3\rfloor\). For the preceding \(s\) we have
+\(D=r(s)-r(H)\le U/64\) eventually, where \(U=r(H)/2\).
+Choose \(P_0=40/c\). For fixed \(P>P_0\) the minimizing length
+\(l=|w|\) is at most \(n^3/P\le H\) by comparison with the empty word.
+Also \(|Qw|=r(l)\). Use Lemma~\ref{lem:iteration} with \(L_0=n^2\).
+For each fixed \(i\), \(t_i=o(n^3)\). Comparing with a rank
+minimizer through \(t_i\) and applying \eqref{eq:rank-iteration}
+when \(l\ge t_i\) gives
+\[
+       \lambda l \le \lambda t_i + (U/8)(8D/U)^{2^i}
+                                      +10Dl/H .
+\]
+For \(l<t_i\) this holds directly. The last term is at most
+\(\lambda l/2\) since \(10D/H\le20/(cn^2)\). Divide by \(n\),
+take the upper limit, then let \(i\to\infty\). This gives
+\(\lambda l=o(n)\), so \(l=o(n^3)\). Comparison with a rank
+minimizer through \(s\) yields \(|Qw|\le r(s)+\lambda s\),
+proving \eqref{eq:profile-price}. Injectivity follows from
+Lemma~\ref{lem:price} and integrality.
+
+Extend the nonincreasing rational limits to a nonincreasing
+function on \((2,3)\). At each continuity point \(x\) with
+value \(\mu_x\), squeezing between rational powers gives
+\(r(n^{x+o(1)})/n\to\mu_x\).
+We apply the integer ratio argument of \cite{WD}.
+Let \(X=Qa\) attain \(r(n^x)\) with \(|a|\le n^x\).
+Take \(Z=Qb\) similarly at a later continuity point \(y\), or
+take \(Z=S_*,\ b=w\). Use the random word \(G\) of
+Lemma~\ref{lem:route}, of length \(O(n^2\log n)\) with point
+laws of total variation diameter at most \(n^{-12}\).
+
+For every realization, \(XGa\subseteq X\) misses \(o(n)\)
+points by the rank bound at \(2n^x+O(n^2\log n)\).
+The uniform law on \(X\) pushed through \(Ga\) is therefore
+within \(o(1)\) of uniform on \(X\) in total variation, by
+counting excess inputs. After averaging over \(G\), the same
+holds starting from uniform \(Z\), by the diameter bound.
+Also \(ZGab\subseteq Z\) misses \(o(n)\) points, by the rank
+bound at \(2n^y+n^x+O(n^2\log n)\) in the first case.
+In the second case use
+\(|S_*|-|S_*Gab|\le\lambda |Gab|=o(n)\)
+from Lemma~\ref{lem:price} and \eqref{eq:profile-price}.
+Consequently uniform \(Z\) pushed through \(Gab\) is within
+\(o(1)\) of uniform on \(Z\). Since \(b\) cannot increase
+total variation distance, the push of uniform \(X\) through
+\(b\) is also within \(o(1)\) of uniform on \(Z\). Thus
+\[
+ \sum_{z\in Z}\left||X\cap b^{-1}\{z\}|-\frac{|X|}{|Z|}\right|
+                       =o(n).
+\]
+As \(|Z|\) is of order \(n\), the limiting ratio is an integer.
+
+The continuity points are dense, and their values lie in the
+finite set of positive multiples of \(\alpha_*\) by integers
+at most \(1/\alpha_*\). Monotonicity therefore gives the asserted
+finite intervals. If two rational limits differ, take continuity
+points to the left of both exponents and to the right of both.
+Their values differ, so the first density exceeds \(\alpha_*\).
+\end{proof}

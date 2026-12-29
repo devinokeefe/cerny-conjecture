@@ -1,0 +1,291 @@
+\subsection{Short alternatives for every pair}\label{subsec:flat-fans}
+
+A \emph{fan} for an ordered pair is a family of words giving
+a common first output and distinct second outputs.
+
+\begin{lemma}\label{lem:flat-fans}
+Fix \(\alpha,\beta>0\). There is a constant \(C\) such that for
+all sufficiently large \(n\) and every integer \(s\ge2\) the
+following holds. Suppose a strongly connected synchronizing automaton
+on \(n\) states has every class of each congruence other than equality
+of size at least \(\beta n\). Let \(R\) be any set of at least
+\(\alpha n\) states protected through \(T_*=n(Cs\log(2n))^C\).
+For every ordered pair \(x\ne y\) there are \(s\) words of length
+at most \(T_*\) sending \(x\) to one common state and \(y\) to
+distinct members of \(R\).
+In particular, for any fixed \(\sigma>0\), protection through
+\(n^{1+\sigma}\) suffices for a fan of size at least \(n^\xi\)
+through that length, with \(\xi>0\) depending only on
+\(\alpha,\beta,\sigma\).
+\end{lemma}
+
+\begin{proof}
+Call a nonempty set a cell through \(H\) if a word of length at
+most \(H\) sends it to one state. A row is feasible through \(H\)
+if it is nonnegative and assigns mass at most one to each such cell.
+Denote the maximum total mass of a feasible row by \(A_H\).
+Throughout the protection horizon \(\alpha n\le A_H\le n\), using
+\(\mathbf 1_R\) and the singleton constraints. By linear programming
+duality \(A_H\) is also the minimum total weight of a fractional
+cover of \(Q\) by these cells. There is an optimal cover giving
+weight exactly one at each state. In fact one can remove each
+overcovered state from suitable portions of its cells, preserving
+all other incidences. Nonempty subsets are still cells, and any
+weight discarded on empty sets would contradict optimality.
+
+\paragraph{Parameters.}
+Take \(\alpha\le1\) and put
+\[
+ \begin{gathered}
+ d=\lceil10s/\alpha^2\rceil+10,\quad K=\lceil8/\alpha\rceil,\quad
+ J_*=\sum_{j=0}^K d^j,\qquad \zeta=\alpha/(8J_*),\\
+ \epsilon=\min\left\{\frac{\alpha}{4d},
+     \frac{\alpha\zeta}{8d\sum_{j=0}^{2K}(2d)^j}\right\},
+ \qquad U=\left\lceil1000 d^4(K+2)/\epsilon\right\rceil .
+ \end{gathered}
+\]
+Fix \(l\) with \((3/2)^l>1/\alpha\), and set
+\[
+ \begin{gathered}
+ J=1+\lceil\log n/\log(9/8)\rceil,\qquad L_1=n,\\
+ B_i=2J L_i,\quad T_i=U B_i,\quad L_{i+1}=2T_i
+               \quad(1\le i\le l),\qquad L_{\max}=100dT_l .
+ \end{gathered}
+\]
+Since \(K,l\) are fixed and \(U\) is polynomially bounded in \(s\),
+we can take \(C\) so large that
+\(n+(4K+1)L_{\max}\le T_*\).
+Some \(i\) satisfies \(A_{L_i}<(3/2)A_{2T_i}\) by multiplication
+of the contrary inequalities. Write \(L_0=L_i,\ B=B_i,\ T=T_i\)
+locally in this proof.
+
+\paragraph{Increasing the merger distance.}
+We claim that in length at most \(B\) every pair can be merged or
+brought to merger distance greater than \(T\). Consider a pair
+\(a,b\) of distance greater than \(B\) and suppose no word through
+\(B\) gives distance greater than \(T\). For a state \(x\) call
+\(\{bv:av=x,\ |v|\le t\}\) a star at time \(t\), allowing also the
+reverse orientation. Let \(D(t)\) be the greatest mass of a row
+supported in one star and feasible through \(B-t\).
+This is nondecreasing, \(D(0)=1\), and \(D(B)\le n\).
+For some \(t=2jL_0\), \(0\le j<J\), we therefore have
+\(D(t+2L_0)\le(9/8)D(t)\).
+
+Take a maximizing row \(p\) at root \(x\) and orient \(a,b\)
+accordingly. Write \(D=D(t)\). For each \(q\), route \(x\) to
+\(q\) by \(g_q\) of length below \(n\). The row \(p_q=pM_{g_q}\)
+has mass \(D\), is feasible through \(L_0\) since \(B-t\ge2L_0\),
+and is supported in the star at \(q\) through \(t+n\).
+For a row \(m\) attaining \(A_{T+B}\), form
+\[
+ m'=m+D^{-1}\sum_q m_q p_q.
+\]
+Its mass is twice that of \(m\).
+Fix a cell \(C'\) sent to \(y\) by \(h\) through \(L_0\).
+Let \(I=\{q:p_q(C')>0\}\). Then \(I\cap C'=\varnothing\),
+since otherwise a witness followed by \(h\) would merge \(a,b\)
+within \(t+n+L_0\le B\). The row \(z=(m|_I)M_h\) lies in the
+reverse star at \(y\) through \(t+2L_0\).
+For a cell \(F\) merged by \(u\) through \(B-t-2L_0\), put
+\(I_F=I\cap h^{-1}F\). If this is nonempty take \(q\in I_F\)
+and a witness \(v\) with \(av=q,\ bv\in C',\ |v|\le t+n\).
+The outputs under \(vhu\) are the common images under \(hu\) of
+\(I_F\) and of \(C'\). As \(|vhu|\le B\), they merge within \(T\).
+Thus \(I_F\cup C'\) is a cell through \(T+B\). In all cases
+\[
+ z(F)=m(I_F)\le1-m(C').
+\]
+Rescaling \(z\), or using singletons when \(m(C')=1\), gives
+\(m(I)\le(1-m(C'))D(t+2L_0)\).
+Since \(p_q(C')\le1\), we get
+\(m'(C')\le m(C')+(9/8)(1-m(C'))\le9/8\).
+Consequently \(A_{L_0}\ge(16/9)A_{T+B}\ge(16/9)A_{2T}\),
+a contradiction proving the claim.
+
+\paragraph{Obtaining a distant starting pair.}
+Join \(xv\) to \(yv\) by an undirected edge for every \(|v|\le n\),
+omitting loops. By the component argument in the proof of
+Lemma~\ref{lem:transfer-hamming}, the component partition is a
+congruence other than equality. Each component therefore has at
+least \(\beta n>K+1\) vertices. Two states of \(R\) are within
+graph distance \(2K\). Otherwise their radius-\(K\) balls would be
+disjoint, each with at least \(K+1\) vertices, exceeding \(n\) in
+total.
+
+Process the edges of a path of length at most \(2K\) between such
+states, each time appending a merger of the current endpoints if
+one exists within \(2L_{\max}\) letters. They cannot all merge
+because the total cost would be at most \(4K L_{\max}\) and the
+two endpoints in \(R\) are protected. For the first failure,
+use the original word giving that edge followed by the common
+word constructed so far. This sends \(x,y\) to an ordered pair
+\(a,b\) with \(\mu(a,b)>2L_{\max}\) in length at most
+\(n+4K L_{\max}\). It remains to construct \(s\) alternatives for
+this pair in length \(L=100dT\le L_{\max}\).
+
+\paragraph{Small stars in both directions.}
+Suppose these alternatives do not exist. Write
+\[
+ D_t(x)=\{bv:av=x,\ |v|\le t\},\qquad
+ V_t(y)=\{av:bv=y,\ |v|\le t\}.
+\]
+Then \(|D_L(x)\cap R|<s\) for every \(x\). Counting incidences gives
+\(y_*\in R\) with \(|V_L(y_*)|\le s/\alpha\). Routing \(y\)
+to \(y_*\) preserves distinction on \(R\), whence
+\(|V_{L-n}(y)\cap R|\le s/\alpha\) for every \(y\). Counting again
+gives \(x_*\in R\) with \(|D_{L-n}(x_*)|\le s/\alpha^2\).
+Both of these stars are nonempty by time \(n\), with combined
+final size below \(d\). Of \(d+1\) successive intervals of width
+\(6T\) starting at \(n\), all within \([n,L-n]\), some
+\([t_0,t_0+6T]\) has both stars constant. Write
+\[
+ A_+=D_{t_0}(x_*),\qquad A_-=V_{t_0}(y_*).
+\]
+Process all pairs of each set, separately for the two sets. At
+each step merge the current pair through \(B\) if possible, and
+otherwise bring its merger distance above \(T\) by the claim.
+The two resulting words \(c_+,c_-\) each cost at most
+\(\Delta=d^2 B\). Previous mergers persist and raised pairs
+retain distance above \(T-\Delta\).
+Thus \(P_+=A_+c_+\) and \(P_-=A_-c_-\) are protected through
+\(T-\Delta\), with respective sizes \(M,N'\in[1,d]\).
+For \(u=\Delta+n\) the choice of \(U\) and \(u\le2d^2 B\) give
+\begin{equation}\label{eq:flat-fan-budget}
+ \Delta+n+du+2n<T/4,\qquad
+ 1+\lceil2/\epsilon\rceil(2K+2)u<T/2 .
+\end{equation}
+
+Write \(D=D_{t_0+T}\), \(V=V_{t_0+T}\) for the relation and its
+reverse. For a cell \(C'\) through \(H'\le T/2\) its predecessor set
+\[
+ \{x:D(x)\cap C'\ne\varnothing\}
+\]
+can be sent to at most \(N'\) states within \(H'+u\) letters.
+Merge \(C'\), route its image to \(y_*\), then apply \(c_-\).
+Just before \(c_-\) the predecessor images lie in \(A_-\) by
+\(t_0+T+H'+n\le t_0+6T\). Reversing directions gives the
+corresponding bound with \(M\).
+
+\paragraph{Reciprocal incidences.}
+At each \(x\) we will use subsets of \(D(x)\) of size \(M\)
+protected through \(T/2\), called forward sets at \(x\), and
+similarly reverse sets of size \(N'\) in \(V(y)\). Such sets
+are available at every root. Initially take \(P_+\) at
+\(x_*c_+\) and \(P_-\) in reverse at \(y_*c_-\), then route either
+root to any state in fewer than \(n\) steps, transporting its set
+by the same word.
+
+We construct a special forward set \(P\) at \(p\) such that for
+every \(|h|\le2n\), \(Ph\) is a forward set at \(ph\), and every
+\(y\in Ph\) has a reverse set containing \(ph\).
+Start from \(P_+\) and its root. In turn track each member \(y\)
+of the current set with current root \(x\). At \(y\) take a reverse
+set \(S_y\) obtained by routing \(P_-\) as above.
+Apply to all the states under consideration a route from \(y\) to
+\(y_*\) followed by \(c_-\). This costs at most \(u\) and sends
+\(S_y\cup\{x\}\) to at most \(N'\) states by the predecessor
+argument for \(\{y\}\). The \(N'\) members of \(S_y\) remain
+distinct, so the new root belongs to the transported reverse set.
+Keep applying the common words to all earlier reverse sets to
+preserve these memberships. Each reverse set has its own initial
+witness and route, followed by at most \(d\) shared steps and
+the final arbitrary \(h\). By \eqref{eq:flat-fan-budget} these
+fit \(t_0+T\) for each set, and all sets retain protection through
+\(T/2\). This proves the stated reciprocity.
+
+\paragraph{Transporting feasible rows.}
+Among \(\lceil2/\epsilon\rceil\) consecutive intervals of width
+\((2K+2)u\) starting at \(1\), all below \(T/2\) by
+\eqref{eq:flat-fan-budget}, take \([H,H_0]\) with
+\(A_H-A_{H_0}\le\epsilon n\). Such an interval exists by
+monotonicity. Let \((a_C)\) be an optimal exact cover by cells
+through \(H\) and let \(\lambda\) attain \(A_{H_0}\).
+Each cover cell meets any forward set in at most one state.
+Since every \(D(x)\) contains such a set, the cover weight hitting
+\(D(x)\) is at least \(M\). By the predecessor bound,
+\[
+ M\lambda(Q)\le
+ \sum_C a_C\lambda\{x:D(x)\cap C\ne\varnothing\}\le N' A_H .
+\]
+Indeed the predecessor set splits into at most \(N'\) cells
+through \(H+u\le H_0\). Reversing directions gives
+\(N'\lambda(Q)\le M A_H\). Since \(A_H\le\lambda(Q)+\epsilon n\),
+\(\lambda(Q)\ge\alpha n\) and \(d\epsilon\le\alpha/4\), integrality
+implies \(M=N'\).
+
+For \(H\le H'\le H_0-u\), transport a feasible row through
+\(H'+u\) by sending each state's mass uniformly to any one forward
+set there. The result is feasible through \(H'\), since a cell
+through \(H'\) catches at most \(1/M\) of each source, and the
+possible sources have mass at most \(M\). The same holds taking
+reverse sets throughout. Thus every row \(m\) reached from
+\(\lambda\) by at most \(2K\) such steps retains its mass and is
+feasible through at least \(H+u\). Put
+\[
+ d_x=\sum_{C:C\cap D(x)\ne\varnothing}a_C-M\ge0 .
+\]
+Applying the predecessor calculation to \(m\) gives
+\(\sum_x m_x d_x\le M\epsilon n\).
+
+Call a state good if \(d_x\le\zeta\) and safe if all states
+reachable in at most \(2K\) steps from it are good, allowing
+a step from a root to any member of a forward or reverse set there.
+For fixed directions of \(j\) steps one can choose sets backwards,
+at each time and state selecting a set containing a successful next
+state whenever possible. A state from which a bad state is reachable
+in these directions then reaches one with probability at least
+\(M^{-j}\) by uniform transport. Summing over the \(2^j\)
+possible direction sequences for each \(j\) therefore gives
+\[
+ \lambda(\text{unsafe})\le
+ (M\epsilon n/\zeta)\sum_{j=0}^{2K}(2M)^j\le\alpha n/8 .
+\]
+Cells meeting the safe set have cover weight at least
+\(\lambda(\text{safe})\), since each has \(\lambda\)-mass at most
+one. As \(\sum_C a_C |C|=n\), cells larger than \(K\) cost at most
+\(n/K\) in weight. Thus cells of size at most \(K\) meeting the
+safe set have total weight at least \(3\alpha n/4\).
+
+\paragraph{Finding and counting misses.}
+For each such cell \(C\), call \(Ph\), \(|h|\le2n\), a presentation
+at \(ph\). Link two members of \(C\) if they occur in two
+presentations at the same root. Let \(Z\) be the component in \(C\)
+of a safe member.
+Some root admits both a presentation meeting \(Z\) and a presentation
+missing it. Otherwise let \(I\) be the roots whose presentations
+meet \(Z\). Since a presentation meets \(C\) in at most one state,
+\[
+ \mathbf 1_P M_h\mathbf 1_Z=e_pM_h\mathbf 1_I\qquad(|h|\le2n).
+\]
+The identity extends to every word by stabilization in dimension
+\(2n\). Even if \(M=1\), \(I\) is disjoint from \(Z\). In fact
+each root and each member of its presentation are reached from
+\(a,b\) through \(t_0+T\le L_{\max}\), so their distance exceeds
+\(L_{\max}\), whereas any two states in \(C\) merge through \(H\).
+Resetting and routing to \(Z\) would give \(M\) on the left and
+zero on the right.
+
+Choose a witnessing root \(x\). The missing presentation misses
+\(C\) itself, as any hit in \(C\) would be linked to \(Z\).
+Moreover \(x\) is good. Each link within \(Z\) can be traversed
+by a reverse step to a common root, by reciprocity, followed by a
+forward step. From the safe member at most \(2(K-1)\) steps lead
+to the member in a presentation at \(x\), and one more reverse
+step reaches \(x\). Assign \(C\) to this good root.
+
+At each \(x\), at most \(J_*\) presentations suffice to witness
+all assigned misses. At a node with \(j\) previously selected states,
+\(0\le j\le K\), choose a presentation avoiding those states if
+possible. Branch by adding any one of its at most \(d\) members.
+For an assigned \(C\) follow the branch inside \(C\) until a miss
+occurs. At each stage a presentation avoiding all previous states
+exists since one misses \(C\). As the selected states are distinct,
+a miss occurs by depth \(K\), giving the list bound.
+For each presentation at \(x\), the cover weight hitting \(D(x)\)
+but missing that presentation is exactly \(d_x\), by protection
+and exact coverage. Every assigned cell hits \(D(x)\). The total
+weight assigned is consequently at most
+\(n J_*\zeta=\alpha n/8\), contradicting \(3\alpha n/4\).
+This proves the lemma, with the last assertion obtained by taking
+\(s=\lceil n^\xi\rceil\) for sufficiently small \(\xi>0\).
+\end{proof}

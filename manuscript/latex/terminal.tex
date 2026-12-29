@@ -1,0 +1,176 @@
+\section{A fixed terminal word after mixing}\label{sec:terminal}
+
+Using the price inequality of Lemma~\ref{lem:price}, we choose
+one terminal word for an entire family of rows. We separate the
+cost of choosing its fibre partition from the cost of each test.
+
+For \(s,t\ge0\) put
+\[
+ \phi(s)=\frac{s^2}{1+s},\qquad
+ D_\phi(s,t)=\phi(s)-\phi(t)-\phi'(t)(s-t)
+              =\frac{(s-t)^2}{(1+s)(1+t)^2}.
+\]
+Then \(\phi(0)=0\) and \(\phi'(s)=1-(1+s)^{-2}\), so \(\phi\) is
+convex and \(1\)-Lipschitz. For \(0\le t\le A\) we have
+\(1+s\le(2+A)\max\{1,|s-t|\}\). Thus with \(c_A=1/((2+A)(1+A)^2)\),
+\begin{equation}\label{eq:terminal-curvature}
+ D_\phi(s,t)\ge c_A\min\{(s-t)^2,|s-t|\}
+ \qquad (s\ge0,\ 0\le t\le A).
+\end{equation}
+
+\begin{lemma}[A fixed terminal word]\label{lem:stationary-terminal}
+Let \(R=Qw\), \(r=|R|\), and suppose for some \(\lambda>0\) that
+\[
+                 r-|Rv|\le\lambda |v|\qquad\text{for every word }v.
+\]
+Let \(F\) be a random word of length at most \(L\) and let \(\pi\)
+be a probability row with
+\[
+ \max_{x\in Q}\operatorname{TV}(e_x\mathbb E M_F,\pi)\le n^{-8}.
+\]
+Put \(p=r\pi\). For every word \(v\),
+\begin{equation}\label{eq:terminal-excess}
+ \sum_{y\in Q}\big((pM_v)_y-1\big)_+
+       \le \lambda(L+|v|)+2n^{-7}.
+\end{equation}
+There is a deterministic word \(u\) satisfying
+\begin{equation}\label{eq:terminal-total}
+ \lambda|u|+\big||Qu|-r\big|+
+      \sum_{y\in Qu}|(pM_u)_y-1|
+           \le C\big(\lambda(|w|+L)+n^{-7}\big)
+\end{equation}
+for an absolute constant \(C\). With this same \(u\), for every physical
+word \(v\),
+\begin{equation}\label{eq:terminal-fresh}
+ \mathbb E_F\sum_{y\in Qu}
+ D_\phi\big((pM_{vFu})_y,(pM_u)_y\big)
+             \le 5\lambda(|v|+L)+2n^{-7}.
+\end{equation}
+Here \(F\) is drawn independently after fixing \(v\).
+\end{lemma}
+
+\begin{proof}
+Write \(\overline M=\mathbb E M_F\). For any nonnegative row \(b\),
+\begin{equation}\label{eq:terminal-mixing}
+ \|b\overline M-\|b\|_1\pi\|_1\le2n^{-8}\|b\|_1.
+\end{equation}
+In particular we may replace \(p\) by \(\mathbf 1_R\overline M\)
+at cost \(2n^{-7}\) in \(\ell^1\), also after any deterministic
+pushforward. For each realization the row \(\mathbf 1_R M_{Fv}\)
+has mass \(r\), integer entries, and support of size \(|RFv|\).
+Its total excess above one is \(r-|RFv|\le\lambda(L+|v|)\).
+Convexity and the replacement bound prove \eqref{eq:terminal-excess}.
+
+Minimize over all words \(v\) the quantity
+\[
+ \mathcal V(v)=|Qv|-\sum_{y\in Q}\phi\big((pM_v)_y\big)
+                                 +5\lambda|v|.
+\]
+The sum has magnitude at most \(r\), so a minimizer \(u\) exists.
+At \(w\) Jensen's inequality on the \(r\) output labels gives
+\(\mathcal V(w)\le r-r\phi(1)+5\lambda|w|\).
+On \([0,1]\) convexity gives \(\phi(s)\le s\phi(1)\).
+For all \(s\ge0\) the Lipschitz bound then gives
+\(\phi(s)\le s\phi(1)+2(s-1)_+\).
+Since \((r-|Qv|)_+\le\lambda |v|\), \eqref{eq:terminal-excess}
+implies
+\[
+ \mathcal V(v)\ge r-r\phi(1)+(|Qv|-r)_+ +2\lambda|v|
+                               -2\lambda L-4n^{-7}.
+\]
+Compare at \(u\) and \(w\). This bounds \(\lambda|u|\) and
+\(\big||Qu|-r\big|\) as asserted. The sum of absolute errors on
+\(Qu\) equals twice the excess plus \(|Qu|-r\), proving
+\eqref{eq:terminal-total}.
+
+Finally compare \(u\) with \(vFu\) for each realization of \(F\).
+The rank can only decrease. Thus optimality bounds the increase in
+the sum of \(\phi\) by \(5\lambda(|v|+L)\). We may take both sums
+over \(Qu\), since \(\phi(0)=0\). The absolute value of the expected
+sum of the linear terms in the definition of \(D_\phi\) is at most
+\[
+ \|(pM_v\overline M-p)M_u\|_1\le2n^{-7}
+\]
+by \eqref{eq:terminal-mixing}. This proves \eqref{eq:terminal-fresh}.
+\end{proof}
+
+\subsection{A lower bound on every positive entry}
+
+The next step makes it possible to detect a relative error at an
+individual coordinate. The number of additional factors is bounded
+independently of \(n\).
+
+\begin{lemma}\label{lem:floor}
+Suppose \(Y\subseteq Q\), \(m=|Y|\ge c_0n\), and \(G\) is a random
+word with \(QG\subseteq Y\) in every realization. Assume that its
+point laws have total variation diameter at most \(n^{-8}\) and that
+\[
+ m-|YG|\le D_0,\qquad 1\le D_0\le n^{1-c}
+\]
+in every realization, with \(c_0,c>0\) fixed. For all sufficiently
+large \(n\) there is a random word
+\(F=GT\), with \(G\) and \(T\) independent, where \(T\) has bounded
+support and is a product of a bounded number of realizations of \(G\).
+Writing
+\[
+ P_0=\mathbf 1_Y\mathbb E M_F,\qquad U=\operatorname{supp}P_0,
+\]
+we have, for a constant \(c_*>0\) independent of \(n\),
+\begin{equation}\label{eq:terminal-floor}
+ U\subseteq Y,\qquad
+ P_0\ge c_*\mathbf 1_U,\qquad
+ \|P_0-\mathbf 1_Y\|_1=O(D_0).
+\end{equation}
+The point laws of \(F\) have total variation diameter at most \(n^{-8}\).
+In particular
+\begin{equation}\label{eq:terminal-drift}
+ \max_{x\in Q}\operatorname{TV}(e_x\mathbb E M_F,P_0/m)\le n^{-8},
+ \qquad
+ \|P_0\mathbb E M_F-P_0\|_1\le2mn^{-8}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any deterministic map \(g\) into \(Y\),
+\(\|\mathbf 1_YM_g-\mathbf 1_Y\|_1=2(m-|Yg|)\).
+Thus \(z=\mathbf 1_Y\mathbb E M_G\) has distance at most \(2D_0\)
+from \(\mathbf 1_Y\) in \(\ell^1\). Each point law under \(G\)
+is within \(n^{-8}\) of \(z/m\) in total variation. Hence for any
+\(A\subseteq Y\) with \(|A|=O(D_0)\), uniformly in \(x\),
+\begin{equation}\label{eq:terminal-small-set}
+              \Pr[xG\in A]\le (|A|+D_0)/m+n^{-8}=O(D_0/m).
+\end{equation}
+
+Start with the row \(z\) and threshold \(1/2\). Call a label
+good if its entry is at least the current threshold, and small if
+its entry is positive but below the threshold. Initially all but
+\(O(D_0)\) labels of \(Y\) are good. At a step, draw two independent
+copies \(G',G''\), replace the current row \(b\) by
+\[
+                 (bM_{G'}+bM_{G''})/2
+\]
+and halve the threshold. For every choice of the two words, the
+new good labels include the image under \(G'\) of the old good labels.
+Their number therefore decreases by at most \(D_0\). Throughout any
+fixed number of steps all but \(O(D_0)\) labels are good.
+
+A new small label must have an old small antecedent in one of the
+two words and no old good antecedent in the other word. For an old
+small label \(x\), condition on \(G''\). The complement in \(Y\)
+of the image of the old good set under \(G''\) has size \(O(D_0)\).
+By \eqref{eq:terminal-small-set}, \(xG'\) lies in this complement
+with probability \(O(D_0/m)\). Interchanging the copies proves that
+the expected new number of small labels is \(O(D_0/m)\) times the
+old number. At each step fix a pair attaining at most this average.
+After any fixed number \(j>2/c\) of steps the integer count is zero,
+since it is \(O(n^{1-cj})\).
+
+The resulting row is \(\mathbf 1_Y\mathbb E M_{GT}\), where a fresh
+\(G\) is followed by independent fair choices from the fixed pairs,
+in order. Every product of \(j+1\) factors loses at most
+\((j+1)D_0\) labels on \(Y\), so the initial counting identity gives
+\eqref{eq:terminal-floor} with \(c_*=2^{-j-1}\).
+Postcomposition by the independent \(T\) contracts total variation.
+Averaging first over uniform \(Y\) and then over the probability row
+\(P_0/m\) gives \eqref{eq:terminal-drift}.
+\end{proof}

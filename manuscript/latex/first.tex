@@ -1,0 +1,443 @@
+\section{The first rank interval and its time scales}\label{sec:first}
+
+Work on the record sequence of Proposition~\ref{prop:records}.
+By Corollary~\ref{cor:flat-profile} and Proposition~\ref{prop:profile},
+the first open interval of constant limiting rank density is
+\((2,p)\) with \(2<p<3\). Denote its density by \(\mu\).
+We choose one image \(Y=QB\), called the first chart, for use
+throughout this interval. A \emph{return} is the empty word or a
+word ending in \(B\). In particular it sends \(Y\) into \(Y\).
+We count the whole length of a nonempty return, including \(B\).
+
+\begin{proposition}\label{prop:first-chart}
+After further extraction there are words \(B\) and numbers \(D_0\ge1\)
+with
+\[
+ |B|\le n^{2+o(1)},\qquad m=|Y|\sim\mu n.
+\]
+For \(2<h<p\) put \(H(h)=\lfloor n^h\rfloor\) and
+\[
+ d(h)=\max\{m-|Yv|: v\text{ a return},\ |v|\le 2H(h)\}.
+\]
+For each fixed such \(h\), every word \(v\) of length at most
+\(H(h)\) satisfies \(m-|Yv|\le d(h)\) for large \(n\). Moreover,
+for some fixed \(\xi>0\),
+\begin{equation}\label{eq:first-loss}
+ n^{h-2+\xi+o(1)}\le d(h)\le n^{1+h-p+o(1)},\qquad
+ D_0/d(h)\le n^{2-h+o(1)}.
+\end{equation}
+For each fixed pair \(2<h_1<h_2<p\),
+\begin{equation}\label{eq:first-scale}
+ d(h_2)\gtrsim n^{h_2-h_1}d(h_1).
+\end{equation}
+The limits \(\alpha(h)=\lim\log_n d(h)\) exist for all rational
+\(h\in(2,p)\). Taking the following limit along these rationals gives
+\[
+ \alpha=\lim_{h\downarrow2}\alpha(h),\qquad
+ 0<\xi\le\alpha\le3-p<1.
+\]
+In particular \(h+1-\alpha(h)\) is nonincreasing and lies between
+\(p\) and \(3-\xi\).
+
+There is a random return \(G\) ending in \(B\), of length at most
+\(n^{2+o(1)}\), such that \(m-|YG|\le D_0\) on every realization.
+The laws of \(xG\), for \(x\in Q\), have total variation diameter
+at most \(n^{-12}\) and each is within \(D_0/m+n^{-12}\) of uniform
+on \(Y\).
+\end{proposition}
+
+\begin{proof}
+We use Lemma~\ref{lem:iteration} with comparison length \(n^2\).
+In each application \(n^2\le s<H\), \(r(H)\asymp n\) and
+\(\Delta=r(s)-r(H)=o(n)\). Taking \(2^i\) of order a sufficiently
+large multiple of \(\log n\) gives \(t_i=O(s\log n)\) and
+\begin{equation}\label{eq:first-iteration}
+ r(t_i)-r(l)\le n^{-3}+10\Delta l/H\qquad (t_i\le l\le H).
+\end{equation}
+
+Choose \(\epsilon=\epsilon_n\downarrow0\) sufficiently slowly that
+\[
+ H_0=\lfloor n^{2+2\epsilon}\rfloor,\quad
+ s_j=\lfloor n^{2+\epsilon}(\log n)^{3j}\rfloor,\quad
+ J=\lceil8/\epsilon\rceil
+\]
+satisfy \(J\log\log n=o(\epsilon\log n)\) and
+\(r(s_0)/n,r(H_0)/n\to\mu\). This diagonal choice uses convergence
+at pairs of fixed interior exponents \(2+\epsilon,2+2\epsilon\).
+For \(0\le j\le J\) we have \(s_j\log n<H_0\) eventually, so
+Proposition~\ref{prop:flat-local} gives
+\[
+ n^{\xi_0}\le\Delta_j=r(s_j)-r(H_0)=o(n)
+\]
+for a fixed \(\xi_0>0\). For some \(j<J\),
+\(\Delta_j\le n^{\epsilon/4}\Delta_{j+1}\), since otherwise
+\(\Delta_0>n^2\Delta_J\). Put \(s=s_j,\ t=s_{j+1}\), and take
+\(B\) of length at most \(t\) attaining \(m=r(t)\). Write
+\[
+ d_*=m-r(H_0),\qquad D_0=1+m-r(t\log^2 n).
+\]
+In \eqref{eq:first-iteration} from \(s\) to \(H_0\) we have
+\(t_i\le t\). Thus
+\[
+ D_0\le 1+n^{-3}+10n^{\epsilon/4}d_*\,t\log^2 n/H_0=o(d_*).
+\]
+Here \(t\log^2 n/H_0=n^{-\epsilon+o(\epsilon)}\).
+
+For fixed \(2<h<p\) and \(H=H(h)\),
+\[
+ m-r(H)\le d(h)\le m-r(3H).
+\]
+For the lower bound append \(B\) to a rank minimizer through \(H\).
+For the upper bound prepend \(B\) to the return being tested.
+Appending \(B\) to any word through \(H\) also proves the assertion
+about words without a prescribed ending.
+Now apply \eqref{eq:first-iteration} from \(t\) to \(H\).
+Its starting time is at most \(t\log^2 n\), hence
+\[
+ m-r(l)\le D_0+n^{-3}+10d(h)l/H
+ \qquad(t\log^2 n\le l\le H).
+\]
+Taking \(l=H_0\) gives \(d(h)\gtrsim d_*H/H_0\), which yields both
+the lower bound and the ratio bound in \eqref{eq:first-loss}.
+Taking \(h=h_2,\ l=3H(h_1)\) gives \eqref{eq:first-scale}, since
+\(d(h_1)\ge d_*\). The bound \(d(h_2)\le n\), with \(h_2\)
+arbitrarily close to \(p\), gives the remaining upper bound in
+\eqref{eq:first-loss}. We can take \(\xi=\xi_0\).
+Diagonal extraction on the rationals and \eqref{eq:first-scale}
+now give the assertions about the exponents.
+
+Finally append \(B\) to the random word of Lemma~\ref{lem:route}.
+The whole word including an initial copy of \(B\) costs at most
+\(t\log^2 n\), so the claimed loss holds. Total variation diameter
+cannot increase under \(B\). For each realized \(G\), the push of
+uniform \(Y\) differs from uniform \(Y\) in total variation by
+exactly \((m-|YG|)/m\), by counting missing outputs. Averaging and
+using the diameter bound proves the last assertion.
+\end{proof}
+
+\subsection{Distinguishing labels by images of a set}
+
+A return losing \(d\) labels can be repeated with independent copies
+of \(G\) between repetitions. We prepend the copies so that a missing
+output stays missing. The construction loses a fixed proportion of
+the labels in expectation within time of order \(H(h)n/d\).
+
+\begin{lemma}\label{lem:first-pulse}
+For fixed \(2<h<p\) and \(d=d(h)\) there are \(O(\log n)\) returns
+\(T_j\) of length at most \(3n^{h+1}/d\) such that the partition of
+\(Y\) by the membership bits
+\[
+ \big(\mathbf 1_{YT_j}(x)\big)_j,\qquad x\in Y,
+\]
+has a fixed positive fraction of its labels in cells of size \(O(d)\).
+\end{lemma}
+
+\begin{proof}
+Take a return \(u\) attaining \(d\). Set \(c=1/100\) and
+\(l=\lfloor cm/d\rfloor\), and for independent copies \(G_i\)
+of \(G\) form
+\[
+ V_0=1,\quad V_i=uG_iV_{i-1},\qquad
+ B_i=Y\setminus YV_i,\quad J_i=B_i\setminus B_{i-1}.
+\]
+Here \(1\) denotes the empty word. The \(B_i\) increase and
+\(|V_l|\le 3n^{h+1}/d\). For a fresh copy \(G\) the set
+\(Z=Y\setminus YuG\) has size at least \(d\) and lies in
+\((Y\setminus Yu)G\cup(Y\setminus YG)\), so
+\(|Z|\le d+D_0\). By the marginal bound in
+Proposition~\ref{prop:first-chart}, for every \(U\subseteq Y\),
+\begin{equation}\label{eq:first-hole}
+ \mathbb E|Z\cap U|\le (d/m)|U|+O(D_0).
+\end{equation}
+In particular the sum over \(Y\) of the positive parts of
+\(\Pr(x\in Z)-d/m\) is \(O(D_0)\).
+
+Condition on \(G_1,\ldots,G_{i-1}\). For each output of \(YV_{i-1}\)
+choose one antecedent in \(Y\). A new missing output requires that
+this antecedent belong to \(Y\setminus YuG_i\). Distinct outputs
+have distinct chosen antecedents. Thus \(|J_i|\le d+D_0\) and
+\begin{equation}\label{eq:first-conditional}
+ \Pr_{i-1}(x\in J_i)\le d/m+e_{i,x},\qquad
+ e_{i,x}\ge0,\qquad \sum_xe_{i,x}=O(D_0).
+\end{equation}
+Conversely, at most \(2|B_{i-1}|\) points of \(Y\) belong to
+nonsingleton fibres of \(V_{i-1}\) on \(Y\). Each missing point
+outside these fibres creates a new missing output. Applying
+\eqref{eq:first-hole} to their union gives
+\[
+ \mathbb E_{i-1}|J_i|
+ \ge d-(2d/m)|B_{i-1}|-O(D_0).
+\]
+Put \(E_x=\sum_i\mathbb E e_{i,x}\). Since \(D_0=o(d)\),
+\(|B_i|\le i(d+D_0)\) and \(d=o(m)\), summing these bounds gives
+\[
+ \mathbb E|B_l|\ge cm(1-2c-o(1)),\qquad
+ \Pr(x\in B_l)\le c+E_x,\qquad
+ \sum_x E_x=o(n).
+\]
+
+Keep the labels with \(E_x\le c^2\), removing \(o(n)\) labels.
+A positive fraction are kept and have \(\Pr(x\in B_l)\ge c/2\).
+For kept \(x,y\), the probability of their first becoming missing
+at different steps is at most
+\[
+ c\big(\Pr(x\in B_l)+\Pr(y\in B_l)\big)+E_x+E_y\le5c^2.
+\]
+Indeed sum \eqref{eq:first-conditional} for \(y\) on the histories
+where \(x\) is already missing, and then reverse the roles.
+For fixed \(x\), the sum over \(y\) of the same-step probabilities
+is at most \(d+D_0\), since \(x\) enters at most one \(J_i\).
+Consequently for each kept \(x\) with \(\Pr(x\in B_l)\ge c/2\),
+all but \(O(d)\) kept \(y\) satisfy
+\[
+ \Pr(x\in B_l,\ y\notin B_l)\ge c/4.
+\]
+A union bound over ordered pairs gives \(O(\log n)\) realizations
+\(T_j\) of \(V_l\) separating all such pairs. Each of these \(x\)
+therefore lies in a cell containing \(O(d)\) kept labels.
+Cells in which removed labels are a majority contain \(o(n)\)
+labels in total, which proves the assertion.
+\end{proof}
+
+\subsection{A common law dispersing ordered pairs}
+
+We next construct a return that works for all ordered pairs and
+all prescribed lists of a small power of \(n\) partners per label.
+The proof uses the alternatives of Lemma~\ref{lem:flat-fans} and a
+short path argument. We first give the finite graph estimate.
+
+\begin{lemma}\label{lem:first-path}
+Fix \(c,\eta>0\). In a loopless undirected graph on at most \(n\)
+vertices with edge capacities of sum at least \(cn\), there are
+vertices \(x\ne y\) and a probability law on paths from \(x\) to
+\(y\) of length at most \(L=L(\eta)\) such that the expected number
+of uses of each edge is at most \(O_{c,\eta}(n^\eta)\) times its
+capacity. Parallel edges may carry different labels.
+\end{lemma}
+
+\begin{proof}
+Combine parallel edges, splitting uses proportionally afterwards,
+and omit edges of capacity zero. Take \(L=2k\) with \(1/k<\eta\).
+It suffices to pack paths between some two points, respecting
+capacities, to total weight \(n^{-\eta}/(2L)\) and then normalize.
+An edge of capacity at least \(n^{-\eta}\) suffices alone.
+
+Otherwise order the edges and retain them independently with
+probabilities \(n^\eta w_e\), where \(w_e\) is the capacity.
+Suppose the packing is impossible. For each edge, in the graph of
+earlier edges pack paths of length at most \(L\) between its
+endpoints, sending the largest possible weight on each selected
+path until none remains with positive residual capacities.
+The saturated edges hit every such path. Their original capacities
+sum to less than \(n^{-\eta}/2\), by summing the path weights times
+their lengths. With probability at least \(1/2\) none of these
+saturated edges is retained.
+
+Hence the expected number of retained edges having no earlier
+retained alternate path of length at most \(L\) is at least
+\(cn^{1+\eta}/2\). These edges form a graph of girth greater than
+\(2k+1\), by considering the last edge of any shorter cycle.
+Such a graph with \(M>0\) edges has a nonempty subgraph of minimum
+degree at least \(M/n\), obtained by deleting vertices of smaller
+degree. Breadth-first exploration to depth \(k\) gives at least
+\((M/n-1)^k\) vertices when \(M/n\ge2\), since any repetition
+would give a cycle of length at most \(2k+1\).
+Thus \(M=O(n^{1+1/k})\), a contradiction for large \(n\).
+Increasing the implicit constant handles the bounded values of \(n\).
+\end{proof}
+
+\begin{lemma}\label{lem:first-fast}
+For each fixed \(2<a<p\) there are \(\gamma>0\) and a random
+return \(F\) ending in \(B\), with \(|F|\le n^a\), such that the
+laws of \(iF\), \(i\in Q\), have total variation diameter at most
+\(n^{-12}\) and are within \(n^{-\gamma}\) of uniform on \(Y\).
+For all \(i,j\in Q\) and every relation \(D\subseteq Y^2\) having
+at most \(n^\gamma\) entries per row,
+\begin{equation}\label{eq:first-fast}
+ \Pr\big(iF\ne jF,\ (iF,jF)\in D\big)\le n^{-\gamma}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose \(0<\epsilon<a-2\) and put \(\lambda=n^{-2-\epsilon}\).
+We will use words of the form \(GuhB\), with \(G\) as in
+Proposition~\ref{prop:first-chart} and \(|u|,|h|\le1/\lambda\).
+All these words have length at most \(n^a\) for large \(n\).
+For fixed such \(u,h\), the laws of \(iGuhB\) have diameter at
+most \(n^{-12}\). By averaging over uniform starts in \(Y\) and
+using \eqref{eq:first-loss}, they are within \(n^{-\kappa}\) of
+uniform on \(Y\), for a fixed \(0<\kappa<(p-a)/2\). Also
+\(m-|YhB|\le n^{1-\kappa}\). These estimates are uniform and
+continue to hold for \(u\) sampled independently of \(G\).
+
+For every \(x\ne y\) in \(Q\) and \(z\in Y\), we have a list of
+\(s=\lfloor n^b\rfloor\) words \(g\) of length at most
+\(n^{1+\epsilon/4}\) with \(xg=z\) and the \(s\) values \(yg\)
+distinct, for some fixed \(b>0\). Indeed the linear-size
+\(S_*\) of Proposition~\ref{prop:profile} is protected up to a
+constant times \(n^2\) by Lemma~\ref{lem:price}.
+Take \(b\) sufficiently small in
+Lemma~\ref{lem:flat-fans} to obtain \(s\) distinct second outputs
+in \(S_*\) with one common first output, leaving room for one
+route of length below \(n\). Routing the first output to \(z\)
+preserves all the distinctions.
+
+Set \(\eta=\epsilon/4\) and let \(L\) be given by
+Lemma~\ref{lem:first-path}. Choose positive constants
+\[
+ 2\sigma<\min(\kappa,b),\qquad
+ 7\delta L<\sigma,\qquad 7\delta<\epsilon/2.
+\]
+We use a convex measure of concentration at scale \(A=n^{1+\delta}\).
+For a law \(P\) on \(Y^2\) put
+\[
+ C(P)=A^{-1}\sum_{v\ne w}\phi(AP(v,w)),\qquad
+ \phi(t)=\frac{t^2}{1+t}.
+\]
+Both \(C(P)\) and every coordinate of its gradient belong to
+\([0,1]\).
+
+\paragraph{An insertion estimate.}
+As in Lemma~\ref{lem:flat-clipping}, either player can pay for
+a short word inserted between the two sampled words.
+Fix any law \(q\) of ordered pairs \(e=(i,j)\) in \(Q^2\).
+For a prefix law \(\pi\) of \(u\), put
+\[
+ P_e^h=\mathcal L(iGuhB,jGuhB),\qquad
+ P_e=\mathcal L(iGu,jGu),
+\]
+where \(h\) is fixed and the randomness is in \(G,u\).
+Minimize over \(\pi\) and maximize over a law \(\nu\) of \(h\)
+the payoff
+\[
+ \mathbb E_{e,h} C(P_e^h)
+   +\lambda\big(\mathbb E|u|-\mathbb E|h|\big).
+\]
+Use one shortest word for each transformation. The game is convex
+in \(\pi\) and affine in \(\nu\), so a saddle exists by
+\cite{Sion}. At a saddle, supported words on either side have length
+at most \(1/\lambda\). On the maximizing side compare with the empty
+word. On the minimizing side linearize in \(\pi\) at the optimum.
+Every supported word minimizes the linearized score including its
+length charge, and the part from the gradient lies in \([0,1]\).
+The same comparison applies.
+
+Write
+\[
+ D_C(P',P)=C(P')-C(P)-\langle\nabla C(P),P'-P\rangle.
+\]
+For any fixed word \(g\),
+\begin{equation}\label{eq:first-insert}
+ \mathbb E_{e,h} D_C(P_e^{gh},P_e^h)\le 2\lambda|g|.
+\end{equation}
+Indeed, replacing \(h\) by \(gh\) increases the mean \(C\) by at
+most \(\lambda|g|\). Replacing \(u\) by \(ug\) gives the same
+changed laws for each \(e,h\), and the minimizing first variation
+bounds the mean linear term below by \(-\lambda|g|\).
+Shortening either competitor can only improve its length charge.
+
+\paragraph{From concentration to paths.}
+Suppose that \(\mathbb E_{e,h}C(P_e^h)\ge n^{-\delta}\).
+The off-diagonal entries of \(P_e^h\) of size at least
+\(n^{-1-2\delta}/2\) have mean total mass at least
+\(n^{-\delta}/2\), since smaller entries contribute at most
+\(n^{-\delta}/2\) to \(C\). Discard entries with either terminal
+coordinate having more than \(n^{2\delta}\) antecedents in \(Q\)
+under \(hB\). This costs \(O(n^{-2\delta}+n^{-\kappa})\) in
+mass by the marginal estimate. Each remaining entry has at most
+\(n^{4\delta}\) antecedent positions, so at most \(n^{-1-3\delta}\)
+of its mass comes from entries of \(P_e\) below
+\(\rho=n^{-1-7\delta}\). For each retained output this loss
+is at most \(2n^{-\delta}\) times its mass. Summing, the mean
+over \(e\) of the total
+mass of \(P_e(s_1,s_2)\ge\rho\) with \(s_1\ne s_2\) is
+\(\gtrsim n^{-\delta}\).
+
+For every such entry put an edge between \(s_1,s_2\) with capacity
+\[
+ n^{1+\delta}q(e)P_e(s_1,s_2),
+\]
+retaining \(e\) and the ordered endpoints as labels.
+Total capacity is \(\gtrsim n\). Lemma~\ref{lem:first-path}
+gives \(x\ne y\) and a law of paths of length at most \(L\)
+between them. Sample the path independently of \(h\).
+For each \(e,h\), let \(D_e^h\) consist of the diagonal and
+all entries of \(P_e^h\) at least \(\rho/2\).
+For fixed \(g\) call an edge a failure if
+\((s_1ghB,s_2ghB)\notin D_e^h\).
+
+At an output of a failing edge, \(t=AP_e^{gh}(v,w)\ge A\rho
+=n^{-6\delta}\) and \(r'=AP_e^h(v,w)<A\rho/2\).
+Use
+\[
+ \phi(t)-\phi(r')-\phi'(r')(t-r')
+       =\frac{(t-r')^2}{(1+t)(1+r')^2}
+       \gtrsim n^{-6\delta}t
+\]
+in this range. The sum of the \(P_e\)-masses of all failing
+edges with the same \(e\) and output is at most \(t/A\).
+Summing by outputs, then using the edge usage bound and
+\eqref{eq:first-insert}, bounds the expected number of failures
+for fixed \(g\), averaging over the independent path and suffix
+\(h\), by
+\[
+ O\big(n^{1+7\delta+\eta}\lambda|g|\big)
+       =O(n^{7\delta-\epsilon/2})=o(1)
+       \qquad (|g|\le n^{1+\epsilon/4}).
+\]
+
+\paragraph{Counting successful choices.}
+Fix \(h\) and a labelled path. If it has no failure, \(xghB\)
+is joined to \(yghB\) by a chain of the prescribed relations
+\(D_e^h\) or their transposes, according to the edge orientations.
+In each relation delete the off-diagonal entries incident to a
+row or column whose corresponding marginal exceeds \(2/m\).
+The total probability in these rows and columns is
+\(O(n^{-\kappa})\), by comparison with the uniform marginals.
+Thus \(O(n^{1+7\delta-\kappa})\) entries are deleted per relation.
+The remaining in-degrees and out-degrees are both \(O(n^{7\delta})\).
+
+There are \(O(n^{1+7\delta L-\kappa})=o(n)\) possible initial
+labels of chains using a deletion. Count backwards from the first
+deleted entry, using the degree bound for all preceding steps.
+Counting backwards from terminal labels with more than
+\(n^\sigma\) antecedents under \(hB\) adds at most
+\(O(n^{1-\sigma+7\delta L})=o(n)\) initial labels for chains
+without deletions. Since \(m-|YhB|\le n^{1-\kappa}\), all these
+exceptional initial labels together account for only \(o(n)\)
+choices of \(z\in Y\) with \(xg=z\).
+
+For each remaining \(z\), counting forwards from \(zhB\) leaves
+\(O(n^{7\delta L})\) terminal choices for \(yghB\). Each has at
+most \(n^\sigma\) antecedents under \(hB\). In the list of \(s\)
+words constructed for \(x,y,z\), the values \(yg\) are distinct,
+so at most \(O(n^{\sigma+7\delta L})=o(s)\) choices can succeed.
+These estimates are uniform in \(h\) and the path. Choosing \(z\)
+and then a word from its list uniformly, independently of both,
+gives success probability \(o(1)\), contradicting the failure
+bound. This proves \(\mathbb E_{e,h}C(P_e^h)<n^{-\delta}\).
+
+\paragraph{One law for every pair.}
+The empty suffix is available to the maximizing player.
+Comparing it to the maximizing law cancels the prefix charge, so
+for each \(q\) the minimizing law satisfies
+\[
+ \mathbb E_e C(P_e^{1})\le
+ \mathbb E_{e,h} C(P_e^h)-\lambda\mathbb E|h|<n^{-\delta}.
+\]
+Apply convex minimax once more, now to \(q\) and prefix laws
+supported on words through \(1/\lambda\), to find a common
+prefix law with \(C(P_e^{1})\le n^{-\delta}\) for every \(e\).
+Take \(F=GuB\) with this law of \(u\). The off-diagonal mass of
+entries at least \(1/A\) is at most \(2n^{-\delta}\). Smaller
+entries in a relation with at most \(n^\gamma\) entries per row
+contribute at most \(mn^\gamma/A\). Taking
+\(0<\gamma<\min(\kappa,\delta/2)\) proves \eqref{eq:first-fast}
+and the marginal assertions.
+\end{proof}
+
+In Proposition~\ref{prop:growth} we count the maps induced on
+\(Y\) by \(fB\) with \(|f|\le n^\tau\), where \(2<\tau<p\).
+This includes all nonempty returns through \(n^\tau\). Conversely,
+for any fixed \(\tau<\tau'<p\) we have \(|fB|\le n^{\tau'}\)
+for all large \(n\).

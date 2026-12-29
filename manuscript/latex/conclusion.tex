@@ -1,0 +1,29 @@
+\section{Conclusion}\label{sec:conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose the conclusion fails. Take a record sequence by
+Proposition~\ref{prop:records}, then the subsequence of
+Proposition~\ref{prop:profile}. Corollary~\ref{cor:flat-profile}
+rules out equal limiting densities at all rational exponents
+in \((2,3)\). Thus there is a first open interval \((2,p)\)
+with \(2<p<3\). On a further subsequence take \(Y=QB\)
+from Proposition~\ref{prop:first-chart}.
+
+Fix \(2<t<h<p\). For every \(|f|\le n^t\) we have
+\(|fB|\le n^h\) for large \(n\), since \(|B|\le n^{2+o(1)}\).
+Consequently
+\[
+             |Y|-|YfB|\le d(h)\le n^{1+h-p+o(1)} .
+\]
+At the same \(t\), Proposition~\ref{prop:growth} bounds the
+logarithm of the number of arrays \((ifB)_{i\in Y}\) by
+\(n^{1-\gamma}\) for some fixed \(\gamma>0\). With
+\(0<\gamma_0<\min\{\gamma,p-h\}\) these give
+\eqref{eq:transfer-input} on \(U=Y\). The reset lower bound
+and the bound on the number of congruence classes still hold
+on this subsequence. This contradicts Theorem~\ref{thm:low}.
+\end{proof}
+
+\section*{Development}
+The mathematical arguments, Lean development and exposition were
+produced with substantial assistance from AI systems.

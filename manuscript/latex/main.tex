@@ -1,0 +1,46 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\input{layout}
+
+\title[Subcubic reset thresholds of synchronizing automata]
+  {A uniform subcubic bound for the\\
+       reset thresholds of synchronizing automata}
+\author{Devin O'Keefe}
+
+\begin{document}
+
+\begin{abstract}
+We prove that the maximum reset threshold \(R_n\) among synchronizing
+complete deterministic automata on \(n\) states is \(o(n^3)\), uniformly
+over finite alphabets. \v Cern\'y's conjecture predicts \(R_n=(n-1)^2\).
+Suppose that \(R_n\ge cn^3\) for some \(c>0\) and infinitely many \(n\).
+By studying how the minimum attainable rank varies with word length,
+we obtain a sequence of automata, each admitting a word \(B\) whose
+image \(U\) contains a positive fraction of the states. For some fixed
+\(\delta,\gamma>0\),
+the words \(wB\) with \(|w|\le n^{2+\delta}\) induce at most
+\(\exp(n^{1-\gamma})\) distinct maps \(U\to U\), each of rank at least
+\(|U|-n^{1-\gamma}\). We derive a contradiction by tracking how random
+words redistribute mass among the states. Linear interpolation from
+independent suffixes gives a partial record of the masses at a stopping
+time. Its entropy is sublinear in the expected stopping time, yet
+fluctuations before stopping force a linear lower bound. A separate
+Lean~4 proof verifies the main theorem.
+\end{abstract}
+
+\maketitle
+
+\input{introduction}
+\input{records}
+\input{profile}
+\input{terminal}
+\input{transfer}
+\input{interpolation}
+\input{record}
+\input{stopping}
+\input{flat}
+\input{first}
+\input{growth}
+\input{conclusion}
+\input{bibliography}
+
+\end{document}

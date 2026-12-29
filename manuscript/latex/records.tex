@@ -1,0 +1,141 @@
+\section{Strict records, comparison and price}\label{sec:records}
+
+\subsection{Reduction to strongly connected automata}
+
+A congruence is an equivalence relation on \(Q\) preserved by
+every letter. It induces a complete automaton on the classes.
+
+\begin{proposition}\label{prop:records}
+If Theorem~\ref{thm:main} fails, there are constants
+\(\zeta,\beta>0\) and a sequence of strongly connected synchronizing
+automata, with \(n\to\infty\), having the following properties.
+\begin{enumerate}
+\item The reset threshold is at least \(\zeta n^3\).
+\item Every class of every congruence other than equality has
+size at least \(\beta n\). In particular, each such congruence has
+at most \(1/\beta\) classes.
+\item For any sequence of lengths \(s=o(n^3)\), the minimum rank
+\(r(s)=\min_{|v|\le s}|Qv|\) satisfies
+\(\liminf r(s)/n\ge 2\zeta\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Any pair of states of a synchronizing automaton can be merged
+in at most \(\binom n2\) letters. A shortest path from that unordered
+pair to the diagonal visits no off-diagonal pair twice. Thus a word
+of rank \(r\) extends to a reset word at additional cost at most
+\((r-1)\binom n2\).
+
+Let \(S_n\) be the largest reset threshold among strongly connected
+synchronizing automata on \(n\) states, so \(S_1=0\).
+The maximum exists since we can identify letters having the same
+action, leaving a subset of the finite set of maps \(Q\to Q\).
+Every synchronizing automaton has just one sink strongly connected
+component, since every such component contains the output of a
+reset word. Its restriction to that component is synchronizing.
+A state outside it has a path of length at most \(n-1\) into it.
+By repeatedly routing one state of the current image into the
+component we put the whole image there in at most \(n(n-1)\)
+steps. If the component has size \(m\), this gives the upper
+bound \(n(n-1)+S_m\). Thus failure of the theorem implies
+\(\limsup S_n/n^3>0\). Indeed along counterexamples with a fixed
+positive cubic lower bound the sink sizes tend to infinity and
+are at most the original state counts.
+
+Choose \(\zeta>0\) strictly below this limsup. Then
+\(S_n-\zeta n^3\) is unbounded above. Take successive strict
+records tending to infinity and automata attaining \(S_n\).
+Discarding finitely many terms ensures the first assertion.
+Let a congruence with \(j<n\) classes have smallest class size
+\(b\). The quotient is strongly connected and synchronizing.
+Reset the quotient, move its output to a smallest class in at most
+\(j-1\) further steps, and merge the remaining pairs. Thus
+\[
+ \zeta(n^3-j^3)<S_n-S_j
+       \le j-1+(b-1)\binom n2.
+\]
+If \(j>n/2\), then \(b=1\). Even \(j=n-1\) makes the lower
+bound exceed \(n\) for large \(n\), a contradiction. Hence
+\(j\le n/2\), and the inequality gives \(b\ge\beta n\) for
+a fixed \(\beta>0\), uniformly in the congruence.
+Finally \(\zeta n^3\le s+(r(s)-1)\binom n2\) proves the last
+assertion.
+\end{proof}
+
+We call a sequence provided by Proposition~\ref{prop:records}
+a \emph{record sequence}. Its three conclusions persist on every
+subsequence. We distinguish these records of the reset threshold
+from the finite data used to encode a random row later in the proof.
+
+\subsection{Comparing two distributions}
+
+Suppose the automaton is strongly connected. We give two ways
+of choosing a random word. In the first, the law may depend on
+a given pair of distributions but the comparison is coordinatewise.
+The second uses a single law for every pair of starting states.
+
+\begin{lemma}\label{lem:domination}
+Given probability rows \(x,y\) and an integer \(J\ge1\), there
+is a random word \(V\) of length at most \(J(n-1)\) satisfying
+\[
+ x\,\mathbb E M_V\ \ge\
+ \bigl(1-(1-1/n)^J\bigr)y\,\mathbb E M_V
+\]
+coordinatewise. For \(J\le n\) the coefficient is at least \(J/(2n)\).
+\end{lemma}
+
+\begin{proof}
+Suppose the two current rows \(x',y'\) satisfy \(x'\ge s y'\)
+for \(s\in[0,1]\). Some coordinate \(i\) of \(x'-s y'\) is at
+least \((1-s)/n\). Choose words \(v_j\) of length at most
+\(n-1\) with \(iv_j=j\), for \(j\in Q\).
+Take a stationary probability row \(\pi\) for the stochastic matrix
+whose \(j\)-th row is \(y'M_{v_j}\). Choose \(j\) with law \(\pi\)
+and append \(v_j\). Then \(y'\) becomes \(\pi\) in expectation,
+while the residual dominates \(((1-s)/n)\pi\) in expectation.
+Thus the two new mean rows have coefficient \(s+(1-s)/n\).
+At every step we use the current mean rows, so the newly appended
+word can be sampled independently of the past. Start with \(s=0\)
+and iterate \(J\) times. The last claim follows from
+\(1-e^{-u}\ge u/2\) for \(0\le u\le1\).
+\end{proof}
+
+\begin{lemma}\label{lem:route}
+There is a random word \(G\) of length \(O(n^2\log n)\) such
+that the laws of \(iG\), \(i\in Q\), have total variation diameter
+at most \(n^{-12}\).
+\end{lemma}
+
+\begin{proof}
+For every ordered pair fix a word of length at most \(n-1\)
+sending the first state to the second. Choose the pair uniformly.
+Every entry of the mean transition matrix is at least \(1/n^2\).
+Each row therefore contains a common uniform component of mass
+\(1/n\). Multiplication by the matrix contracts total variation
+by a factor at most \(1-1/n\). Concatenate
+\(\lceil 12n\log n\rceil\) independent words of this law.
+\end{proof}
+
+\subsection{Charging for length}
+
+\begin{lemma}\label{lem:price}
+Fix \(\lambda>0\), and let \(w\) minimize
+\(|Qv|+\lambda |v|\) over words \(v\). Such a minimizer exists,
+\(|w|\le n/\lambda\), and \(|Qw|=r(|w|)\).
+If \(R=Qw\), then for every word \(v\)
+\[
+ \max\{|R|-|Rv|,\ |R|-|Qvw|,\ |R|-|Qv|\}
+                    \le \lambda |v|.
+\]
+In particular every word of length strictly below
+\(1/\lambda\) is injective on \(R\) and satisfies \(Qvw=R\).
+\end{lemma}
+
+\begin{proof}
+The empty word gives the length bound, reducing the minimization
+to a finite set. A smaller rank at no greater length would contradict
+minimality. Compare with \(wv\), \(vw\) and \(v\), respectively.
+For the last assertion, both \(Rv\) and \(Qvw\) have at most
+\(|R|\) elements, and \(Qvw\subseteq R\).
+\end{proof}

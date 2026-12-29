@@ -1,0 +1,537 @@
+\section{A short chart from low ordered growth}\label{sec:transfer}
+
+Write
+\[
+  \mathcal A_Z(v)=(iv)_{i\in Z},
+  \qquad d_Z(v)=|Z|-|Zv|.
+\]
+The array keeps the input indices, including those at which values
+are repeated. For a random word \(D\) write \(\|D\|_{\max}\) for
+the maximum length in its support. Its one-point diameter is
+\[
+  \max_{x,y\in Q}
+       \mathrm{TV}\bigl(\mathcal L(xD),\mathcal L(yD)\bigr).
+\]
+We use the two record properties of Proposition~\ref{prop:records}.
+There is a uniform bound along the sequence on the number of classes
+of any congruence other than equality,
+and there is an \(\alpha>0\) such that words of length \(o(n^3)\)
+have rank at least \(\alpha n\) for all sufficiently large \(n\).
+
+\begin{theorem}\label{thm:transfer}
+Consider a sequence of strongly connected synchronizing automata
+with these properties. Suppose \(U=QB\), \(M=|U|\asymp n\), and for
+fixed \(t>2\) and \(0<\gamma_0<1\),
+\begin{equation}\label{eq:transfer-input}
+ \log\#\{\mathcal A_U(fB): |f|\le n^t\}\le n^{1-\gamma_0},
+ \qquad
+ d_U(fB)\le n^{1-\gamma_0}\quad (|f|\le n^t).
+\end{equation}
+Fix \(2<t_0<t\). On a subsequence there exist a constant
+\(0<\eta<1/10\), a word \(a\), a chart \(Y=Qa\) with
+\(m=|Y|\ge\alpha n\), and a random word \(G\) ending in \(a\),
+with the following properties.
+\begin{enumerate}
+\item The one-point diameter of \(G\) is at most \(n^{-8}\), and
+\[
+  |a|+\|G\|_{\max}=O(n^{2-4\eta}\log n),\qquad
+  D_0\le n^{1-3\eta}.
+\]
+Here \(D_0\) is the larger of one and the maximum loss
+on \(Y\) over all realizations of \(G\).
+\item With \(H=\lfloor n^{2-2\eta}\rfloor\),
+\(\omega=3\eta\) and \(\xi=\eta/10\),
+\begin{align}
+ \log\#\{\mathcal A_Y(va): |v|\le n^{t_0}\}
+       &\le n^{1-5\eta/2},\label{eq:transfer-count}\\
+ \max_{|v|\le H}d_Y(v)&=O(n^{1-199\eta/100}),\label{eq:transfer-loss}\\
+ \max_{|v|\le n^{2-\xi/2}}d_Y(v)&=O(n^{1-\eta/25}).
+       \label{eq:transfer-readout}
+\end{align}
+\item There are \(\lambda=n^{-2+o(1)}\), \(R=Qw\) of size
+\(r\ge\alpha n\), and a positive integer \(k\) such that
+for every word \(v\),
+\begin{equation}\label{eq:transfer-price}
+    \lambda |w|=o(n),\qquad
+    r-|Rv|\le\lambda |v|,\qquad m/r\longrightarrow k.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+To establish \eqref{eq:transfer-input}, Section~\ref{sec:flat}
+counts transformations on all of \(Q\), while
+Sections~\ref{sec:first} and~\ref{sec:growth} work on the first
+chart. In either case \(|U|\) may fall short of \(|Y|\) by a
+positive fraction of \(n\). We first find a short random suffix
+for which two words agreeing on a fixed list of observations
+ending in \(B\) disagree on few inputs of \(U\) in expectation.
+This gives a short mixer, which we use to choose \(Y\) and
+remove the random suffix.
+
+\subsection{Two conditional entropy comparisons}
+
+Write \(\mathsf H\) for Shannon entropy. For probability laws
+\(P,P'\) on a finite set put
+\[
+ \mathrm{JS}(P,P')=\mathsf H((P+P')/2)
+                -\tfrac12\mathsf H(P)-\tfrac12\mathsf H(P').
+\]
+When the arguments are random variables we use their laws.
+If the two laws have a common marginal, the divergence of the
+joint laws is the mean divergence of the corresponding conditional
+laws, by the chain rule for entropy. We use
+\begin{equation}\label{eq:transfer-js}
+ \mathrm{TV}(P,P')^2\le 2\mathrm{JS}(P,P'),\qquad
+ P(E)\le 2P'(E)+24\mathrm{JS}(P,P')
+\end{equation}
+for every event \(E\). In fact the contribution to the divergence
+from masses \(p,p'\) is at least \((p-p')^2/(4(p+p'))\), taken
+as zero when both vanish. This follows on putting
+\(x=(p-p')/(p+p')\) in
+\((1+x)\log(1+x)+(1-x)\log(1-x)\ge x^2\), by twice
+differentiating in the interior and using continuity.
+Cauchy--Schwarz gives the first bound and also
+\((P(E)-P'(E))^2\le 4\mathrm{JS}(P,P')(P(E)+P'(E))\).
+For the second bound it suffices to consider \(P(E)>2P'(E)\).
+
+We use Sion's minimax theorem~\cite[Theorem~3.4]{Sion} for games
+on nonempty compact convex sets of probability laws on finite sets.
+For a continuous payoff, convex in the minimizing law and concave
+in the maximizing law, the minimax and maximin values agree.
+Compactness gives optimal strategies.
+
+In the next lemma we allocate a fixed length budget between
+a prefix and a suffix. The two conditional entropies keep track
+of different parts of the sampled word. Both observations retain
+the same independent terminal word.
+
+\begin{lemma}\label{lem:insertion-transfer}
+Let \(\Delta,q\) be positive integers. Fix a set \(Z\subseteq Q\)
+and a finitely supported random word \(T\). Suppose that
+\(\mathsf H(\mathcal A_Z(fT)\mid T)\le b\) for every random word
+\(f\) of length at most \(q\Delta\), independent of \(T\).
+There exist mutually independent \(L,R,T\), with \(T\) of the
+given law and \(\|L\|_{\max}+\|R\|_{\max}\le(q-1)\Delta\),
+such that, writing \(O_h=\mathcal A_Z(LhRT)\) and \(O_1\)
+for the empty insertion, every fixed word \(h\) of length
+at most \(\Delta\) satisfies
+\begin{equation}\label{eq:transfer-insert}
+ \mathrm{JS}\big((L,T,O_1),(L,T,O_h)\big)
+   +\mathrm{JS}\big((R,T,O_1),(R,T,O_h)\big)\le 2b/q .
+\end{equation}
+For either choice \(A=L,R\) the total variation distance
+between the indicated joint laws is at most \(2\sqrt{b/q}\).
+\end{lemma}
+
+\begin{proof}
+For laws \(\mu,\nu\) of \(L,R\) respectively, take the three
+draws independently and put
+\[
+  \Phi(\mu,\nu)=\mathsf H(O_1\mid L,T)-\mathsf H(O_1\mid R,T).
+\]
+For \(i=0,\ldots,q\) minimize over laws of \(L\) through
+\(i\Delta\) and maximize over laws of \(R\) through
+\((q-i)\Delta\). The first entropy is affine in \(\mu\)
+and concave in \(\nu\), with the roles reversed for the
+second. Hence a saddle exists. The values \(V_i\) decrease
+weakly and lie in \([-b,b]\), by conditioning on \(T\)
+alone for an upper bound on each entropy. Choose adjacent
+indices with \(V_i-V_{i+1}\le 2b/q\). Take the minimizing law
+\(\mu\) from game \(i\) and the maximizing law \(\nu\) from
+game \(i+1\).
+
+For an allowed \(h\), let \(\mu_h,\nu_h\) be the laws of
+\(Lh,hR\). The shifted payoffs agree,
+\(\Phi(\mu,\nu_h)=\Phi(\mu_h,\nu)\), since both observations
+use \(LhRT\). In the appropriate conditional entropy, knowing
+\(Lh\) instead of \(L\), or \(hR\) instead of \(R\), gives
+the same conditional law of that observation. The difference
+\[
+ \Phi\bigl(\mu,(\nu+\nu_h)/2\bigr)
+       -\Phi\bigl((\mu+\mu_h)/2,\nu\bigr)
+\]
+is therefore exactly the sum in \eqref{eq:transfer-insert}.
+Indeed the affine terms have no midpoint gap and each concave
+entropy contributes its mean conditional divergence. The first
+payoff is at most \(V_i\) and the second at least \(V_{i+1}\)
+by feasibility of the mixtures in the respective games.
+Now apply \eqref{eq:transfer-js}.
+\end{proof}
+
+\subsection{A random suffix for comparisons of two words}
+
+For the rest of this section fix
+\[
+           t_0<t_1<t,\qquad 0<\epsilon<\gamma_0/20 .
+\]
+For words \(f,f'\) through \(n^{t_1}\), write
+\[
+ N_{f,f'}(v)=|\{i\in U:ifv\ne if'v\}|,\qquad
+ D_{f,f'}(v)=N_{f,f'}(vB).
+\]
+We suppress the subscripts when the two words are understood.
+We will compare the Hamming distance \(N(v)\) with the distance
+\(D(v)\) visible after the given word \(B\).
+
+\begin{lemma}\label{lem:transfer-hamming}
+There is one law of \(T\), of maximum length at most
+\(n^{2-3\epsilon}\), such that for all \(f,f'\) as above
+\begin{equation}\label{eq:transfer-hamming}
+        \mathbb E N(T)
+             \le n^{8\epsilon}\mathbb E D(T)+n^{1-\epsilon}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first construct a law for each distinct pair \(x,y\in Q\).
+In the graph on \(Q\) of edges \(\{xu,yu\}\) with \(|u|\le j\),
+the partition into connected components stabilizes by \(j=n\).
+Indeed every strict change decreases the number of parts, and
+equality at successive lengths makes the earlier partition a
+congruence, by mapping paths under each letter. Since \(x\ne y\) are joined at length zero, the
+stabilized graph has \(O(1)\) components.
+
+Fix a spanning forest and a presenting word of length at most
+\(n\) for each of its edges. Let \(A_{x,y}\) be the word of
+a uniform edge. For a constant \(c>0\), independent of \(x,y\),
+\begin{equation}\label{eq:transfer-forest}
+  \Pr[xA_{x,y}uB\ne yA_{x,y}uB]\ge c
+                  \qquad (|u|\le n^{2-3\epsilon}).
+\end{equation}
+In fact the graph obtained by mapping the forest under \(uB\)
+has at least \(M-n^{1-\gamma_0}\) vertices by
+\eqref{eq:transfer-input}, and at most \(O(1)\) components.
+Thus at least \(M-n^{1-\gamma_0}-O(1)\) of the original
+edges have distinct endpoint images.
+
+By finite minimax for \(N-n^{8\epsilon}D\), it suffices
+for each prior on \((f,f')\) to find a law of \(T\)
+giving \eqref{eq:transfer-hamming} on average for that
+prior. We construct a product of at most
+\(\lfloor n^{1-3\epsilon}\rfloor\) independent words, each
+of length at most \(n\), independently of the sampled pair.
+Let \(v\) denote the product constructed so far, initially
+empty. At each stage both the decision to continue and the
+next law are determined solely by the prior and the previous
+laws. We also keep, for each realization of the pair and
+the product, an auxiliary set of marked inputs in \(U\),
+initially empty. We mark each input at most once.
+
+Stop whenever
+\[
+   \mathbb E N(v)\le n^{1-\epsilon}
+        \quad\text{or}\quad
+   \mathbb E D(v)\ge n^{1-8\epsilon}.
+\]
+Here and throughout the construction the expectations average
+over both the prior and the product. Either stopping condition
+suffices since \(N(v)\le n\).
+
+A step consists of prescribing \(x\ne y\), marking all as yet
+unmarked inputs \(i\) with
+\((ifv,if'v)=(x,y)\), then appending an independent
+\(A_{x,y}\), even in realizations where no input was marked.
+For any sequence of such steps the expected number of marks
+at each cut is at most \(\mathbb E D(v)/c\). Indeed,
+condition at the creation of a mark on the preceding draws
+and on the suffix following that step up to the cut.
+The forest word still has its prescribed law, so
+\eqref{eq:transfer-forest} applies. Sum over the distinct
+marked inputs. This is where choosing laws without observing
+the realizations is essential.
+
+At a continuing cut consider the inputs counted by \(N(v)\).
+Discard the marked inputs and those counted by \(D(v)\).
+Also discard those for which the \(B\)-fibre of \(ifvB\)
+has size greater than \(n^{2\epsilon}\). The last deletion
+costs at most \(n^{1-2\epsilon}+n^{1-\gamma_0}\) inputs in
+each realization. Indeed there are at most \(n^{1-2\epsilon}\)
+such fibres and at most \(n^{1-\gamma_0}\) excess inputs over
+one per attained value under \(fvB\). Here
+\(|fv|\le n^{t_1}+n^{2-3\epsilon}\le n^t\).
+At least \(n^{1-\epsilon}/2\) inputs remain in expectation.
+For these inputs the ordered pairs \((ifv,if'v)\) are distinct
+in their two entries and belong to a common list of at most
+\(n^{1+2\epsilon}\) possibilities, since both entries are in
+the same small \(B\)-fibre. Choose one pair occurring at least
+\(n^{-3\epsilon}/2\) times in expectation and perform its step.
+
+If the full number of steps is used, the expected final
+\(D(v)\) is at least
+\(c\lfloor n^{1-3\epsilon}\rfloor n^{-3\epsilon}/2\),
+which exceeds \(n^{1-8\epsilon}\) for large \(n\). This
+proves the estimate for every prior and hence the lemma.
+\end{proof}
+
+Fix this law of \(T\). We now construct a deterministic record
+\(\mathcal C(f)\) for words of length at most \(n^{t_1}\).
+Choose \(O(n^{10\epsilon}\log n)\) realizations \(T_j\) such
+that for any \(x,y\in Q\) with
+\(\Pr[xTB\ne yTB]\ge n^{-10\epsilon}\), at least one \(j\)
+has \(xT_jB\ne yT_jB\). Independent samples work with
+positive probability by a union bound over at most \(n^2\)
+pairs. Record the arrays \(\mathcal A_U(fT_jB)\) for these
+fixed words. By \eqref{eq:transfer-input},
+\begin{equation}\label{eq:transfer-code-size}
+  \log\#\{\mathcal C(f): |f|\le n^{t_1}\}
+                 =O(n^{1-\gamma_0+10\epsilon}\log n).
+\end{equation}
+If the records agree, then \(\mathbb E D(T)\le n^{1-10\epsilon}\)
+by the choice of the \(T_j\). Thus Lemma~\ref{lem:transfer-hamming}
+gives
+\begin{equation}\label{eq:transfer-close}
+ \mathcal C(f)=\mathcal C(f')
+       \quad\Longrightarrow\quad
+      \mathbb E N_{f,f'}(T)\le 2n^{1-\epsilon}.
+\end{equation}
+
+For any law of \(f\) in this range independent of \(T\),
+\begin{equation}\label{eq:transfer-conditional}
+          \mathsf H(\mathcal A_U(fT)\mid T)
+                        \le n^{1-\epsilon/2}.
+\end{equation}
+Indeed, choose one representative per record. Given the record
+and \(T\), it suffices to give the number of discrepancies
+from the representative, and their positions and new values.
+The number costs at most \(\log(n+1)\) in entropy and, given
+the number \(j\), the corrections cost at most \(2j\log n\).
+Use \eqref{eq:transfer-close}, \eqref{eq:transfer-code-size}
+and \(20\epsilon<\gamma_0\).
+
+\subsection{A short mixer}
+
+Apply Lemma~\ref{lem:insertion-transfer} on \(U\) with terminal
+\(T\), \(\Delta=n\), \(q=\lfloor n^{1-\epsilon/6}\rfloor\)
+and \(b=n^{1-\epsilon/2}\) from \eqref{eq:transfer-conditional}.
+The resulting comparison in total variation retaining \(L,T\)
+is \(O(n^{-\epsilon/6})\). We use \(R'\) for the right word
+of the lemma. Every realization of \(L\) satisfies
+\(|UL|\ge|ULB|\ge M-n^{1-\gamma_0}\), so there is an \(x\in Q\)
+with \(\Pr[x\in UL]\ge M/(2n)\). For each \(y\in Q\)
+choose \(h\) of length at most \(n\) with \(xh=y\).
+On the event \(x\in UL\), select a preimage of \(x\) in
+\(U\) using only \(L\), and read that coordinate of the
+compared arrays. On the complementary event use a special
+symbol. Since the event depends only on \(L\), we obtain
+\[
+   \Pr[x\in UL]\,
+   \mathrm{TV}\bigl(\mathcal L(xR'T),\mathcal L(yR'T)\bigr)
+           =O(n^{-\epsilon/6}).
+\]
+Thus \(R'T\) has one-point diameter \(O(n^{-\epsilon/6})\).
+
+A random word of one-point diameter \(\rho\) contracts
+total variation of arbitrary input laws by a factor at most
+\(\rho\). Indeed, cancel the common mass. The two residual
+laws, after normalization, are mixtures of point masses,
+so their output distance is at most \(\rho\) by convexity.
+Consequently the product \(D\) of \(\lceil60/\epsilon\rceil\)
+independent copies of \(R'T\) satisfies
+\begin{equation}\label{eq:transfer-mixer}
+ \|D\|_{\max}=O(n^{2-\epsilon/6}),\qquad
+ \max_{x,y\in Q}\mathrm{TV}\bigl(\mathcal L(xD),\mathcal L(yD)\bigr)
+                    \le n^{-8}
+\end{equation}
+for all sufficiently large \(n\).
+
+\subsection{Choosing a chart below the quadratic scale}
+
+We choose a chart using two powers of \(n\) at which the
+minimum ranks differ by at most a small fixed fraction of
+\(n\). The following elementary identity will be useful.
+When \(Xv\subseteq X\), counting missing labels and excess
+inputs gives
+\begin{equation}\label{eq:transfer-uniform}
+          \|\mathbf 1_X M_v-\mathbf 1_X\|_1=2d_X(v).
+\end{equation}
+Here \(\mathbf 1_X\) denotes the indicator row on \(Q\).
+
+Set \(\delta_0=\alpha 2^{-80}\). Take more than
+\(1/\delta_0\) disjoint intervals of the form
+\[
+          [s_1,s_2]=[2-4\eta,\,2-\eta/100],
+                 \qquad 0<\eta<\epsilon/100 .
+\]
+For example, one can decrease \(\eta\) by factors of 500.
+By monotonicity of \(r(\cdot)\), some fixed interval satisfies
+\[
+                 r(n^{s_1})-r(n^{s_2})\le\delta_0 n
+\]
+on a subsequence, which we now take. Let \(B_0\) attain
+the first minimum, \(X_0=QB_0\), \(m_0=|X_0|\), and put
+\(G_0=DB_0\). Since \(2-\epsilon/6<s_1\), the word \(B_0G_0\)
+always has length at most \(n^{s_2}\) for large \(n\).
+Thus \(X_0G_0\subseteq X_0\) misses at most \(\delta_0 n\)
+labels. The output law \(\nu\) of a uniform \(X_0\) input
+under \(G_0\) satisfies
+\(\|m_0\nu-\mathbf 1_{X_0}\|_1\le2\delta_0 n\) by
+\eqref{eq:transfer-uniform}. Every input in \(Q\) has output
+law within \(n^{-8}\) of \(\nu\) in total variation.
+
+Call \(z\in X_0\) good if
+\[
+              m_0\nu_z\le2,\qquad \Pr[z\notin X_0G_0]\le1/8.
+\]
+The first condition excludes at most \(2\delta_0 n\) labels.
+The second excludes at most \(8\delta_0 n\), by summing the
+omission probabilities. The probability of landing at a bad
+label from any input is therefore at most
+\(12\delta_0/\alpha+n^{-8}\le 2^{-60}\) for large \(n\).
+
+Let \(l=\lceil\log_2 n\rceil\) and take a product
+\(a=p_1\cdots p_l\) of realizations of \(G_0\) in which
+every trajectory from \(Q\) visits good labels at least
+\(7l/8\) times, counting the positions just after each
+factor. Such a choice exists. With independent draws the
+probability of failure is at most
+\(n2^l(2^{-60})^{l/8}=o(1)\), by conditioning successively
+at any prescribed set of bad positions. Fix this product and
+put \(Y=Qa\subseteq X_0\). Its length is
+\(O(n^{s_1}\log n)\), so \(m=|Y|\ge\alpha n\).
+
+For a uniform \(j\in\{1,\ldots,l\}\), use a fresh independent
+\(G_0\) to form
+\[
+                    \Pi=G_0 p_{j+1}\cdots p_l .
+\]
+For every \(C\subseteq X_0\) with \(|C|\ge r(n^{s_2})\),
+each good label \(z\) satisfies
+\[
+  \Pr[z\in CG_0]\ge
+     \frac78-|X_0\setminus C|\left(\frac2{m_0}+n^{-8}\right).
+\]
+Indeed, start with the coverage from \(X_0\) and subtract the
+sum of the individual hit probabilities from \(X_0\setminus C\).
+For any \(y\in Y\), follow one trajectory through the fixed
+product \(a\) ending at \(y\). At a good position \(j\) on
+that trajectory it suffices to hit its current label using
+the fresh factor. Since \(|X_0\setminus C|\le\delta_0 n\),
+\begin{equation}\label{eq:transfer-cover}
+     \Pr[y\in C\Pi]\ge
+          \frac78\left(\frac78-\frac{2\delta_0}{\alpha}
+                                        -n^{-7}\right)>\frac34
+\end{equation}
+for large \(n\). Here \(C\Pi\) may contain points outside \(Y\).
+
+We claim that for every word \(v\),
+\begin{equation}\label{eq:transfer-growth}
+             d_Y(v)=O\bigl(n^{1-s_2}(n^{s_1}\log n+|v|)\bigr).
+\end{equation}
+Write \(\Delta=d_Y(v)\). There are at least \(\Delta/2\)
+pairwise disjoint pairs in \(Y\) merged by \(v\), by pairing
+within each fibre. By \eqref{eq:transfer-cover}, each such pair
+is present in \(C\Pi\) with probability greater than \(1/2\).
+Some realization therefore gives
+\(|C\Pi vB_0|\le |C|-\Delta/4\).
+Starting with \(C=X_0\), repeatedly replace \(C\) by
+\(C\Pi vB_0\) with such a choice at each step.
+The current set lies in \(X_0\) and has size at least
+\(r(n^{s_2})\) as long as the total length including the
+initial \(B_0\) is at most \(n^{s_2}\).
+Each step costs at most \(K(n^{s_1}\log n+|v|)\) for
+a fixed \(K\). When this upper bound is at most \(n^{s_2}/4\),
+at least \(n^{s_2}/(4K(n^{s_1}\log n+|v|))\) steps fit
+in the budget. The total loss is at most \(n\), proving
+\eqref{eq:transfer-growth} in this range. For a larger
+upper bound on the step length use \(\Delta\le n\).
+
+Now let \(G=Da\). It has one-point diameter at most
+\(n^{-8}\), and both \(G\) and \(T\) cost
+\(O(n^{s_1}\log n)\). Their losses on \(Y\) are
+\(O(n^{1-399\eta/100}\log n)\) by \eqref{eq:transfer-growth},
+in particular at most \(n^{1-3\eta}\).
+The same bound \eqref{eq:transfer-growth} applied at
+\(2-2\eta\) and \(2-\eta/20\) gives
+\eqref{eq:transfer-loss} and \eqref{eq:transfer-readout}.
+
+\subsection{Removing the random suffix}
+
+We first cover nearly all of \(Y\) by a small number of
+images of \(U\). The expected count row on \(Y\) from \(U\)
+after \(G\) has
+\[
+    \left\|\mathbf 1_U\mathbb E M_G-\frac{M}{m}\mathbf 1_Y\right\|_1
+       \le 2M n^{-8}+\frac{2M}{m}D_0 .
+\]
+Indeed compare the probability laws from uniform inputs on
+\(U\) and on \(Y\) by mixing, then apply
+\eqref{eq:transfer-uniform} on \(Y\).
+For every realization \(g\) of \(G\),
+\(M-|Ug|\le M-|UgB|\le n^{1-\gamma_0}\).
+Replacing the counts by indicators of membership therefore gives
+\[
+     \sum_{y\in Y}
+       \left|\Pr[y\in UG]-\frac{M}{m}\right|
+                       =O(n^{1-3\eta}).
+\]
+In particular all but \(O(n^{1-3\eta})\) labels have inclusion
+probability at least \(M/(2m)\), bounded below by a positive
+constant. By independent sampling and a union bound, fix
+\(O(\log n)\) realizations \(g_i\) with
+\begin{equation}\label{eq:transfer-tiles}
+          \left|Y\setminus\bigcup_i Ug_i\right|=O(n^{1-3\eta}).
+\end{equation}
+
+For each word \(v\) through \(n^{t_0}\), record the list
+of \(\mathcal C(g_i v a)\). These records are defined since
+\(|g_i v a|\le n^{t_1}\) for large \(n\).
+Suppose \(v,v'\) have the same list. For each fixed \(i\)
+put \(f=g_i v a\), \(f'=g_i v'a\).
+By \eqref{eq:transfer-close} the arrays on \(U\) after
+\(fT,f'T\) have at most \(2n^{1-\epsilon}\)
+disagreements in expectation. For every realization of \(T\), an input on which
+\(f,f'\) differ but \(fT,f'T\) agree must be sent by \(f\)
+to a nonsingleton input of \(T\) on \(Y\). There are at most
+\(2d_Y(T)\) such labels. Since \(d_U(f)\le d_U(fB)\le
+n^{1-\gamma_0}\), at most \(2d_Y(T)+n^{1-\gamma_0}\) inputs
+of \(U\) can reach them via \(f\). Taking expectations gives
+the deterministic estimate
+\[
+  \#\{x\in Ug_i:xva\ne xv'a\}
+       \le N_{f,f'}(1)\le
+         2n^{1-\epsilon}+2n^{1-3\eta}+n^{1-\gamma_0}.
+\]
+Here \(1\) denotes the empty word. By \eqref{eq:transfer-tiles}
+the arrays \(\mathcal A_Y(va),\mathcal A_Y(v'a)\) have
+\(O(n^{1-3\eta}\log n)\) discrepancies. Fixing a representative
+per list and recording the positions and values of the corrections
+now costs \(O(n^{1-3\eta}\log^2 n)\) in log count. The list
+itself costs \(O(n^{1-\gamma_0+10\epsilon}\log^2 n)\) by
+\eqref{eq:transfer-code-size}. Their sum proves
+\eqref{eq:transfer-count}. This calculation bounds the
+multiplicity of the comparison inputs via the rank on \(U\),
+so it also applies when \(d_Y(va)\) is large.
+
+\subsection{A dyadic choice of the final price}
+
+Finally set
+\(V(\lambda)=\min_v(|Qv|+\lambda |v|)\) for \(\lambda>0\).
+For any minimizer \(w\) at \(\lambda\) one has
+\[
+         \lambda|w|/2\le V(\lambda)-V(\lambda/2).
+\]
+Let \(l=\lceil\sqrt{\log_2 n}\rceil\).
+Summing over \(\lambda=2^j/n^2\), \(l\le j\le2l\),
+we obtain a price with \(\lambda |w|\le2n/(l+1)\), since
+\(0\le V\le n\). In particular \(\lambda=n^{-2+o(1)}\)
+and \(|w|=o(n^3)\). Thus \(R=Qw\) has \(r=|R|\ge\alpha n\).
+Comparison with \(wv\) gives \(r-|Rv|\le\lambda|v|\).
+
+We repeat the uniform-row argument from the proof of
+Proposition~\ref{prop:profile}. Each \(R g w\) for \(g\) in the
+support of \(G\) lies in \(R\) and misses at most
+\(\lambda(|g|+|w|)=o(n)\) labels there. Thus the uniform
+law on \(R\) pushed through \(Gw\) is \(o(1)\) in total
+variation from uniform on \(R\), by \eqref{eq:transfer-uniform}.
+By mixing and the bound on \(D_0\), uniform on \(R\) through
+\(G\) alone is \(o(1)\) from uniform on \(Y\). Applying \(w\)
+to these last two laws and comparing gives
+\[
+        \|\mathbf 1_Y M_w-(m/r)\mathbf 1_R\|_1=o(n).
+\]
+The entries of \(\mathbf 1_Y M_w\) are integers, and \(r\ge\alpha n\).
+Hence the bounded ratio \(m/r\) has distance \(o(1)\) from
+the integers. It is bounded away from zero, so on a subsequence
+it tends to a positive integer. This proves
+\eqref{eq:transfer-price} and completes the proof of
+Theorem~\ref{thm:transfer}.

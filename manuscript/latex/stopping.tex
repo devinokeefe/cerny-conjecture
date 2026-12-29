@@ -1,0 +1,377 @@
+\section{Stopping the reversed product}\label{sec:stopping}
+
+We can now exclude the case of few ordered maps. The proof follows
+a row of real masses as independent words are prepended. At a
+coordinate far from an integer, the next entry is typically close
+to an integer but has conditional mean close to the present entry.
+This forces variation. We stop at the first row that can be rounded
+everywhere with small relative error. Proposition~\ref{prop:record}
+then gives a record for the stopped row. We will show that the
+information in this record cannot account for the variation before
+stopping.
+
+\begin{theorem}\label{thm:low}
+Consider a sequence of strongly connected synchronizing automata
+with unit letters, \(n\to\infty\), reset threshold at least
+\(\zeta n^3\) for some fixed \(\zeta>0\), and a bounded number
+of classes in every congruence other than equality. There cannot
+be words \(B\) with \(U=QB\), \(|U|\) bounded below by a positive
+constant times \(n\), satisfying \eqref{eq:transfer-input} for
+fixed \(t>2\) and \(\gamma_0>0\).
+\end{theorem}
+
+\begin{proof}
+Suppose such a sequence exists. By the pair-merging bound in the
+proof of Proposition~\ref{prop:records}, a word of rank \(r'\)
+extends to a reset word in at most \((r'-1)\binom n2\) further
+letters. Thus words of length \(o(n^3)\) have rank at least
+\(\alpha n\) for some fixed \(\alpha>0\) and all large \(n\).
+Decrease \(\gamma_0\) below one if necessary.
+Apply Theorem~\ref{thm:transfer} with any fixed \(t_0\in(2,t)\),
+passing to its subsequence. We use \(B\) from the theorem statement
+only in this application. On the resulting image \(Y=Qa\) write
+\(m=|Y|\). The word \(a\) and all realizations of the mixer \(G\)
+cost \(O(n^{2-4\eta}\log n)\) for a fixed small \(\eta>0\).
+The loss of \(G\) on \(Y\) is at most \(D_0=O(n^{1-3\eta})\).
+By \eqref{eq:transfer-count} and \eqref{eq:transfer-loss},
+Theorem~\ref{thm:interpolation} applies with
+\(H=\lfloor n^{2-2\eta}\rfloor\), \(\sigma=2\eta<\gamma=5\eta/2\)
+and \(d=O(n^{1-1.9\eta})\). Thus we may use
+Proposition~\ref{prop:record} on \(Y\). Put
+\[
+ \omega=3\eta,\qquad \xi=\eta/10,\qquad
+ B_*=\lfloor n^{2-\xi}\rfloor,\qquad
+ N=\lceil n^{1+\omega/4}\rceil .
+\]
+Here \(0<\xi<\omega/16\) and \(0<\omega<1\).
+
+\paragraph{Uniform tests after rounding.}
+Take the price and word in \eqref{eq:transfer-price}, writing
+\(R=Qw,\ r=|R|\). Thus
+\[
+ \lambda=n^{-2+o(1)},\qquad
+ \lambda|w|=o(n),\qquad
+ r-|Rv|\le\lambda |v|\quad\text{for every word }v.
+\]
+Both \(r\) and \(m\) are bounded below by a positive constant
+times \(n\), and \(m/r\to k\) for a fixed positive integer \(k\).
+Use Lemma~\ref{lem:floor} on \(Y,G\) to obtain \(F\) and
+\(P_0=\mathbf 1_Y\mathbb E M_F\). The bound on the number of
+factors in \(F\) gives
+\[
+            L=\max\{|a|,\|F\|_{\max}\}\le n^{2-\omega}
+\]
+for all sufficiently large \(n\). Use Lemma~\ref{lem:stationary-terminal}
+with \(\pi=P_0/m\), \(p=(r/m)P_0\) and the same law of \(F\).
+It gives \(u\) with \(\lambda|u|=o(n)\), \(|Qu|=r+o(n)\) and
+\[
+ T=\{y\in Qu: |(pM_u)_y-1|\le 1/(10k)\},\qquad
+ |Qu\setminus T|=o(n).
+\]
+
+Fix \(\nu=1/(100k)\). For any words \(b,h\), suppose
+\(Z\) is an integer row such that, coordinatewise,
+\[
+                  |Z-P_0M_b|\le \nu P_0M_b .
+\]
+Using an independent copy of \(F\), we claim
+\begin{equation}\label{eq:stop-test}
+ \mathbb E_F\big|\{y\in T:(ZM_{hFu})_y\ne k\}\big|
+        =O\big(\lambda(|b|+|h|+L)+n^{-7}\big).
+\end{equation}
+Indeed let \(q=(P_0M_{bhFu})_y\) and \(j=(ZM_{hFu})_y\).
+Then \(|j-q|\le\nu q\). If \(|(r/m)q-1|<3/(5k)\), we have
+\[
+          |q-k|\le (m/r)\,3/(5k)+|m/r-k|<7/10
+\]
+for all large \(n\). Thus \(|j-k|<1\) and \(j=k\).
+Consequently a wrong answer on \(T\) gives
+\(\big|(r/m)q-(pM_u)_y\big|\ge 1/(2k)\). Its contribution to
+\eqref{eq:terminal-fresh} for \(v=bh\) is bounded below by a
+positive constant by \eqref{eq:terminal-curvature}. This proves
+\eqref{eq:stop-test}. All constants here are independent of
+\(b,h,Z\), so one may fix them by conditioning before drawing \(F\).
+
+\paragraph{Prepending and stopping.}
+Let \(F_1,\ldots,F_N\) be independent copies of \(F\).
+Write \(W_0\) for the empty word and
+\[
+ W_j=F_j\cdots F_1,\qquad P_j=P_0M_{W_j},\qquad
+ \mathcal F_j=\sigma(F_1,\ldots,F_j).
+\]
+All the \(P_j\) are supported on \(Y\), and every positive entry
+is at least the constant \(c_*\) in \eqref{eq:terminal-floor}.
+By \eqref{eq:terminal-drift} and contraction of \(\ell^1\) under
+a deterministic map,
+\begin{equation}\label{eq:stop-drift}
+ \big\|\mathbb E[P_{j+1}\mid\mathcal F_j]-P_j\big\|_1
+       =\big\|(P_0\mathbb E M_F-P_0)M_{W_j}\big\|_1
+       \le 2mn^{-8}.
+\end{equation}
+
+For a nonnegative row \(P\) set
+\[
+ S(P)=\{y:P_y>0,\ \operatorname{dist}(P_y,\mathbb Z)\ge\nu P_y\}.
+\]
+Call its elements marked. Every marked entry of \(P_j\) belongs
+to \([c_*,1/(2\nu)]\). Define the bounded stopping time and its mean
+by
+\[
+ \tau=\min\big(\{0\le j<N:S(P_j)=\varnothing\}\cup\{N\}\big),
+ \qquad \ell=\mathbb E\tau .
+\]
+For each \(0\le j\le N\), the conditional mean of the stopped row
+satisfies
+\begin{equation}\label{eq:stop-conditional}
+ \big\|\mathbb E[P_\tau\mid\mathcal F_j]-P_{j\wedge\tau}\big\|_1
+                       \le 2Nmn^{-8}=o(1).
+\end{equation}
+Indeed, sum the increments from \(j\) to \(N-1\) with indicators
+\(\mathbf 1_{\{i<\tau\}}\) at the respective steps \(i\).
+These indicators are \(\mathcal F_i\)-measurable, so iterated
+conditioning and \eqref{eq:stop-drift} give the bound.
+
+In fact, on every path for all large \(n\),
+\begin{equation}\label{eq:stop-early}
+                             \tau\ge n^{\omega/2}.
+\end{equation}
+Otherwise fix a path stopping earlier and round \(P_\tau\) entrywise
+to a nearest integer row \(Z\). There are no marks, so
+\eqref{eq:stop-test} applies with \(b=W_\tau\).
+Since \(|b|\le n^{\omega/2}L\), the expected number of errors is
+\(o(1)\) uniformly for \(|h|\le n\).
+
+The augmented rows \((ZM_h,1)\) through \(|h|\le n\) span those
+at all lengths. The spaces spanned up to successive lengths have
+initial dimension one and ambient dimension \(n+1\). Equality at
+two consecutive lengths gives invariance under each letter, acting
+on the first \(n\) coordinates and fixing the last. Thus either
+the spaces have stabilized by \(n\) or the dimension has reached
+\(n+1\). Fix a basis from these short words. By summing the error
+estimates over at most \(n+1\) words, one realization \(f\) of \(F\)
+gives only \(o(n)\) errors in total. Yet
+\[
+          |Qfu|\ge |Rfu|\ge r-\lambda(L+|u|)=r-o(n).
+\]
+As \(|Qu\setminus T|=o(n)\), some \(y\in T\cap Qfu\) gives
+the answer \(k\) on the entire basis. For the nonempty proper
+fibre \(D=(fu)^{-1}\{y\}\), the linear functional with column
+\((\mathbf 1_D,-k)\) therefore vanishes on every augmented row.
+A reset followed by a route to a state outside \(D\) gives the
+answer zero, contradicting \(k>0\). This proves
+\eqref{eq:stop-early}.
+
+\paragraph{A record for the stopped row.}
+Let \(P^\flat=\min(P_\tau,2k)\) coordinatewise.
+We will construct a fixed exceptional set \(H_0\subseteq Y\) of
+size \(o(n)\) and a random variable \(A\) with
+\begin{equation}\label{eq:stop-record}
+ \mathsf H(A)=o(\ell),\qquad
+ 0\le D_y\le 2k,\qquad
+ |D_y-P^\flat_y|\le 2k\nu\quad(y\in Y\setminus H_0),
+\end{equation}
+where each estimate \(D_y\) is a function of \(A\).
+
+First record whether \(\tau=N\). On that event record \(P^\flat\)
+directly to accuracy \(2k\nu\) on a fixed finite grid in \([0,2k]\).
+The conditional entropy cost is \(O(n)\), and its contribution is at
+most \(O(n)\ell/N=o(\ell)\). If \(\Pr[\tau=N]>1/2\) we can use
+the direct record on all paths, taking \(H_0=\varnothing\), since
+then \(n=o(\ell)\).
+
+Otherwise take the prior conditional on \(\tau<N\), of probability
+at least \(1/2\). Round \(P_\tau\) to a nearest integer row \(Z\).
+It is supported on \(Y\), has norm at most \((1+\nu)m\), and
+satisfies the relative error condition in \eqref{eq:stop-test}.
+We apply Proposition~\ref{prop:record} with budget \(B_*\),
+terminal law \(Fu\) independent of the stopped process, and the
+fixed \(T,k\) above. For each \(|h|\le B_*\), first fix the stopped
+path and use \eqref{eq:stop-test} with \(b=W_\tau\). Averaging
+and using \(\mathbb E[\tau\mid\tau<N]\le2\ell\) gives the first
+bound in \eqref{eq:record-input} with
+\[
+               E=C_1\big(1+\lambda(B_*+L(1+\ell))\big)
+\]
+for a sufficiently large constant \(C_1\ge1\).
+For every realization,
+\[
+ |YhFu|=|QahFu|\ge r-\lambda(|a|+B_*+L+|u|)=r-o(n).
+\]
+Since \(|Qu\setminus T|=o(n)\), the second bound in
+\eqref{eq:record-input} holds too. The parameter of that proposition
+satisfies
+\[
+ K_*=E(1+n^2/B_*)=
+ O\big(n^{\xi+o(1)}+n^{\xi-\omega+o(1)}\ell\big).
+\]
+Hence \(K_*\log n=o(\min\{n,\ell\})\), using
+\(n^{\omega/2}\le\ell\le N\) and \(\xi<\omega/16\).
+
+The word \(z\) provided by the proposition has
+\(|za|\le B_*+L\le n^{2-\xi/2}\), so
+\eqref{eq:transfer-readout} gives \(m-|Yza|=o(n)\).
+By \eqref{eq:record-original} we may record the exact entries of
+\(Z\) outside a fixed \(H_0\subseteq Y\) of size \(o(n)\) with
+conditional entropy \(O(K_*\log n)\). Both \(z\) and \(H_0\) are
+chosen using the conditional law before seeing the sampled path.
+For such entries take \(D_y=\min(Z_y,2k)\). If \((P_\tau)_y\le2k\),
+clipping only reduces the rounding error. Otherwise
+\(Z_y\ge(1-\nu)2k\), which gives the same accuracy.
+Combining the two records and the flag proves \eqref{eq:stop-record}.
+
+\paragraph{Finding a marked coordinate outside the exceptional set.}
+For every deterministic word \(g\),
+\begin{equation}\label{eq:stop-inclusion}
+                         S(PM_g)\subseteq S(P)g .
+\end{equation}
+Indeed, if all positive summands in a fibre are unmarked, the sum
+of their nearest integers approximates their sum with relative
+error strictly less than \(\nu\). A zero sum is unmarked as well.
+
+Consider the process omitting \(F_1\), so
+\(P'_{j-1}=P_0M_{F_j\cdots F_2}\) for \(1\le j\le N\), with the
+empty product at \(j=1\). Use the same rule for the first unmarked
+row, writing \(\tau'\) for the stopping time with cap \(N\).
+If needed, add one more independent copy to complete the primed
+process. Write \(s_j=|S(P_j)|\) and \(s'_{j-1}=|S(P'_{j-1})|\).
+Since \(P_j=P'_{j-1}M_{F_1}\), \eqref{eq:stop-inclusion} at every
+preceding time shows that \(j<\tau\) implies
+\(j-1<\tau'\) and \(s_j\le s'_{j-1}\). Thus for \(1\le j<N\),
+\[
+ \mathbf 1_{\{j-1<\tau'\}}\log(1+s'_{j-1})
+       -\mathbf 1_{\{j<\tau\}}\log(1+s_j)\ge0 .
+\]
+On taking expectations and summing, the terms telescope since the
+two processes have the same law. The result is at most \(\log(n+1)\).
+For \(j<\tau\) with \(s_j\le s'_{j-1}/2\), the difference is at
+least \(\log(3/2)\), since \(s_j\ge1\). The expected number of
+such times is \(O(\log n)=o(\ell)\).
+
+At every other time \(1\le j<\tau\), if all marks lie in \(H_0\),
+more than half the primed marks enter \(H_0\) under \(F_1\).
+Conditional on the primed process, \(F_1\) is independent and
+\[
+ \sup_{x\in Q}\Pr[xF_1\in H_0]
+ \le \frac{|H_0|+\|P_0-\mathbf 1_Y\|_1}{m}+n^{-8}=o(1)
+\]
+by \eqref{eq:terminal-floor} and \eqref{eq:terminal-drift}.
+Markov's inequality bounds the conditional probability of sending
+more than half the marks into \(H_0\) by twice this supremum.
+Summing with the primed survival indicators gives the bound
+\[
+  2\sup_{x\in Q}\Pr[xF_1\in H_0]
+       \sum_{j=1}^{N-1}\Pr(j-1<\tau')
+    \le o(1)\,\mathbb E\tau'=o(\ell).
+\]
+
+Fix an order on \(Y\). At every \(j<\tau\) having a mark outside
+\(H_0\), select the first such mark \(y_j\). Write \(J\) for the
+random set of selected times. Whether \(j\in J\), and the choice
+of \(y_j\) on that event, are \(\mathcal F_j\)-measurable.
+Allowing for time zero, we have proved
+\begin{equation}\label{eq:stop-selected}
+                  \mathbb E|J|=(1-o(1))\ell.
+\end{equation}
+
+\paragraph{A change detectable after rounding.}
+At a selected time fix the past, put \(y=y_j\), and write
+\(x=P_j(y)\), \(x'=P_{j+1}(y)\). Let \(q,q'\) be respective
+nearest integers. The next entry is close to an integer in
+conditional mean, uniformly over these choices. Indeed, compare
+it to the integer \((\mathbf 1_YM_{F_{j+1}W_j})_y\). For each
+input the fresh factor lands in \(W_j^{-1}\{y\}\) with probability
+at most \(x/m+n^{-8}\) by \eqref{eq:terminal-drift}. Thus
+\[
+ \mathbb E[|x'-q'|\mid\mathcal F_j]
+       \le\|P_0-\mathbf 1_Y\|_1(x/m+n^{-8})=o(1),
+\]
+since \(x\le1/(2\nu)\). By \eqref{eq:stop-drift},
+\[
+ \mathbb E[|q'-q|\mid\mathcal F_j]
+      \ge |x-q|-o(1)\ge c_*\nu-o(1).
+\]
+If \(q'\ne q\), then \(|q'-x|\ge |q'-q|-1/2\).
+As \(4k\nu\le1/4\), in all cases
+\((|q'-x|-4k\nu)_+\ge |q'-q|/4\). Replacing \(q'\) by \(x'\)
+costs at most \(|q'-x'|\). We obtain
+\begin{equation}\label{eq:stop-jump}
+ \mathbb E\big[(|x'-x|-4k\nu)_+\mid\mathcal F_j\big]
+                    \ge c_*\nu/4-o(1)
+                       \qquad\text{on }\{j\in J\}.
+\end{equation}
+
+\paragraph{The effect of clipping.}
+Put \(R_+=P_\tau-P^\flat\) and
+\(\rho_j=\mathbb E[R_+\mid\mathcal F_j]\).
+Since \(m/r\to k\), we have \(m/r\le2k\) for large \(n\).
+By \eqref{eq:terminal-excess} at each realized \(W_\tau\),
+\[
+ \mathbb E\|R_+\|_1
+ \le \frac{m}{r}\big(\lambda L(1+\ell)+2n^{-7}\big)=o(\ell).
+\]
+This small total does not by itself bound the sum of changes of its
+conditional means. To obtain that bound, apply \(D_\phi\) to the
+nonnegative martingale \(\rho_j\). The linear terms vanish in
+expectation, so
+\[
+ \begin{aligned}
+ \mathbb E\sum_{j<N}\sum_{y\in Y}
+       D_\phi(\rho_{j+1}(y),\rho_j(y))
+   &=\mathbb E\sum_{y\in Y}
+        \big(\phi(\rho_N(y))-\phi(\rho_0(y))\big)\\
+   &\le 2\mathbb E\|R_+\|_1=o(\ell),
+ \end{aligned}
+\]
+by the Lipschitz bound and \(\phi(0)=0\).
+Write \(\Delta_j f(y)=f_{j+1}(y)-f_j(y)\) for a sequence of rows.
+At the selected coordinate, \eqref{eq:stop-conditional} gives
+\[
+ 0\le \rho_j(y_j)\le
+   \mathbb E[P_\tau(y_j)\mid\mathcal F_j]\le 1/(2\nu)+o(1).
+\]
+Hence \eqref{eq:terminal-curvature} bounds the expected sum over
+\(j\in J\) of
+\(\min\{|\Delta_j\rho(y_j)|^2,|\Delta_j\rho(y_j)|\}\) by \(o(\ell)\).
+The terms of absolute size above one are already controlled in
+absolute value. For the rest use Cauchy--Schwarz and
+\(\mathbb E|J|\le\ell\), obtaining
+\begin{equation}\label{eq:stop-clip}
+                \mathbb E\sum_{j\in J}|\Delta_j\rho(y_j)|=o(\ell).
+\end{equation}
+
+\paragraph{The information contradiction.}
+For \(y\in Y\setminus H_0\) put \(d_j(y)=\mathbb E[D_y\mid\mathcal F_j]\).
+By \eqref{eq:stop-record} and \eqref{eq:stop-conditional},
+\[
+       |d_j(y)+\rho_j(y)-P_{j\wedge\tau}(y)|\le 2k\nu+o(1)
+\]
+uniformly in \(j,y\). At \(j\in J\) both \(j\) and \(j+1\) are
+at most \(\tau\), so with \(x,x'\) as in \eqref{eq:stop-jump},
+\[
+     |\Delta_j d(y_j)|\ge
+           (|x'-x|-4k\nu)_+-|\Delta_j\rho(y_j)|-o(1).
+\]
+Using measurability of the selections, \eqref{eq:stop-selected},
+\eqref{eq:stop-jump} and \eqref{eq:stop-clip} give
+\begin{equation}\label{eq:stop-lower}
+ \mathbb E\sum_{j\in J}|\Delta_j d(y_j)|
+                        \ge (c_*\nu/4-o(1))\ell.
+\end{equation}
+
+For a given past and a selected \(y_j\), the change
+\(\Delta_j d(y_j)\) is the difference of expectations of the same
+function of \(A\), valued in \([0,2k]\), under the conditional
+laws of \(A\) after and before revealing \(F_{j+1}\).
+Its absolute value is at most \(2k\) times the total variation
+distance of these laws. By Pinsker's inequality, averaging the
+relative entropies of the updated laws against the earlier ones,
+\[
+ \mathbb E\sum_{j\in J}|\Delta_j d(y_j)|^2
+ \le 2k^2\sum_{j<N} I(A;F_{j+1}\mid\mathcal F_j)
+ \le 2k^2\mathsf H(A)=o(\ell).
+\]
+Here we dropped the selection indicators after bounding by
+nonnegative relative entropies and used the chain rule.
+Cauchy--Schwarz and \(\mathbb E|J|\le\ell\) now make the left
+side of \eqref{eq:stop-lower} equal to \(o(\ell)\), a contradiction.
+\end{proof}
