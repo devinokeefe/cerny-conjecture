@@ -9,6 +9,7 @@ public import Cerny.FourRenew
 public import Cerny.PhasePhysicalCost
 public import Cerny.RecordsFourInitial
 public import Cerny.RecordsFourSelect
+public import Cerny.Effective.Main
 
 /-!
 # Complete project index
