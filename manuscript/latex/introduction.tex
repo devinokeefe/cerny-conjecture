@@ -10,12 +10,20 @@ An automaton admitting such a word is \emph{synchronizing}, and its
 \emph{reset threshold} is the minimum length of a reset word.
 Every letter costs one step.
 
-Let \(R_n\) be the maximum reset threshold of a synchronizing
-automaton on \(n\) states. The examples of \v Cern\'y~\cite{Cerny}
-attain \((n-1)^2\). The conjecture that this is always an upper
-bound has led to a long series of estimates, including improvements
-in the leading constant of the cubic bound
-\cite{Szykula,Shitov}. See Volkov~\cite{Volkov} for a survey.
+Let \(R_n\) be the maximum reset threshold over all synchronizing
+automata on \(n\) states. This maximum exists even when the alphabet
+size is unrestricted. Identifying letters with the same action
+preserves the threshold and leaves at most \(n^n\) possible letters.
+\v Cern\'y's two-letter examples~\cite{Cerny} attain \((n-1)^2\) for \(n\ge2\),
+and the conjecture bearing his name asserts that \(R_n=(n-1)^2\).
+
+The classical bound of Pin and Frankl~\cite{Pin,Frankl} gives
+\(R_n\le(n^3-n)/6\). Szyku\l a~\cite{Szykula} and
+Shitov~\cite{Shitov} reduced the leading coefficient.
+More recently, Wang and Dong~\cite{WDcubic} report
+\(\limsup_{n\to\infty} R_n/n^3<0.111\).
+See Volkov~\cite{Volkov} for a survey of synchronization.
+We show that the optimal asymptotic cubic coefficient is zero.
 
 \begin{theorem}\label{thm:main}
 For every \(\varepsilon>0\) there is an integer \(n_0\) such that
@@ -24,28 +32,35 @@ automaton with \(n\) states over any finite alphabet has a
 reset word of length at most \(\varepsilon n^3\).
 \end{theorem}
 
-The threshold \(n_0\) is independent of the alphabet. The argument
-does not give a fixed \(\delta>0\) for which \(R_n=O(n^{3-\delta})\).
-In particular, the exact bound \((n-1)^2\) is beyond its scope.
+In other words, \(R_n/n^3\to0\). The order of the quantifiers
+allows the alphabet to grow with \(n\). The exponents in the
+proof depend on a putative sequence with a positive cubic lower
+bound. They give no fixed \(\delta>0\) for which
+\(R_n=O(n^{3-\delta})\).
 
-The Lean~4 proof~\cite{OKeefeLean} of Theorem~\ref{thm:main} uses a
-variant of the interpolation argument in Section~\ref{sec:interpolation}.
+Theorem~\ref{thm:main} also has a Lean~4 proof. The argument
+below is self-contained apart from standard results of linear
+algebra, probability and convex analysis.
 
-\subsection{How the proof fits together}
+\subsection{Proof overview}
 
-Suppose the reset threshold stays above a fixed positive multiple
-of \(n^3\) along a sequence. The first reduction lets us choose
-the sequence so that the automata are strongly connected and all
-nontrivial quotients have bounded size. On this sequence every
-word of length \(o(n^3)\) has rank at least a fixed positive
-fraction of \(n\). Otherwise we could finish by merging the
-remaining pairs one at a time.
+Suppose that the reset threshold is bounded below by a fixed
+positive multiple of \(n^3\) along a sequence of automata.
+By Proposition~\ref{prop:records} we may assume that the automata
+are strongly connected and that each class of every congruence
+other than equality contains a fixed positive fraction of all
+states. On this sequence every word of length \(o(n^3)\) has
+rank at least a fixed positive fraction of \(n\). Otherwise
+successive pair mergers would give a reset word of length \(o(n^3)\).
 
 Fix a word \(B\) and its image \(U=QB\). The action of \(fB\)
 on \(U\) is represented by the array \((ifB)_{i\in U}\), with
-one position for each input. A set of outputs alone would forget
-the correspondence with these inputs. The key question is whether
-there can be fixed \(t>2\) and \(\gamma>0\) such that
+one position for each input. The image alone does not determine the map, even at
+full rank. For example, pair off the elements of \(U\), leaving
+at most one unpaired. Swapping the members of any selection of
+pairs gives \(2^{\lfloor |U|/2\rfloor}\) different permutations,
+all with image \(U\). We seek two simultaneous bounds, for
+fixed \(t>2\) and \(\gamma>0\),
 \begin{equation}\label{eq:overview}
 \begin{split}
  &|U|\asymp n,\qquad |U|-|UfB|\le n^{1-\gamma}
@@ -53,42 +68,53 @@ there can be fixed \(t>2\) and \(\gamma>0\) such that
  &\log\#\{(ifB)_{i\in U}:|f|\le n^t\}\le n^{1-\gamma}.
 \end{split}
 \end{equation}
-The length restriction here is on \(f\). Both bounds must hold
-for the same \(B\). We derive a contradiction by first excluding
-such an image and then constructing one.
+The length restriction applies to \(f\) alone. The first estimate
+bounds the rank loss and the second bounds the number of distinct
+maps. Sections~\ref{sec:terminal}--\ref{sec:stopping} prove that
+\eqref{eq:overview} is impossible on a record sequence.
+Sections~\ref{sec:flat}--\ref{sec:growth} give a subsequence
+on which each automaton admits a word \(B\) satisfying both
+estimates.
 
-\paragraph{Why the two estimates cannot hold together.}
-Theorem~\ref{thm:low} rules out \eqref{eq:overview}.
-First we compare the effect of inserting a word between a random
-prefix and suffix. A small number of arrays bounds the available
-entropy. We can choose laws for which a short insertion has little
-effect on the observations. This lets us replace \(U\) by an image
-\(Y=Qa\) at a scale below \(n^2\) and mix individual states while
-losing few points of \(Y\) (Theorem~\ref{thm:transfer}).
+\paragraph{The entropy contradiction.}
+The proof of Theorem~\ref{thm:low} begins with the effect of
+inserting a word between a random prefix and suffix. The bound
+on the number of arrays limits their entropy. It follows that
+there are laws of the prefix and suffix under which every short
+insertion has little effect on the observations. We then pass
+from \(U\) to an image \(Y=Qa\) at a scale below \(n^2\) and
+obtain a random word that mixes individual states with little
+loss of rank on \(Y\) (Theorem~\ref{thm:transfer}).
 
-The next step is linear. Suppose a space of rows is preserved by
-every word ending in \(a\), and every row has sum zero on each of
+Suppose that a space of rows is invariant under every
+word ending in \(a\) and that every row has sum zero on each of
 linearly many disjoint sets of bounded size. Under the new estimates,
 all such spaces are supported on one small exceptional set
 (Theorem~\ref{thm:interpolation}). The difficulty is to pass from
 one short word at a time to simultaneous linear constraints.
-We use several independent suffixes to choose interpolation
-coefficients and then test them on a fresh suffix. This separates
-the choice of the coefficients from the random test. Length in
-letters enters here because the span of the translates of a row
-stabilizes within \(n\) steps.
+We choose interpolation coefficients using several independent
+suffixes and test them on a further, independent suffix. The use
+of word length is essential here. The span of the translates of
+a row stabilizes within \(n\) letters.
 
-The support conclusion gives a way to encode an integer row using
-few bits on average (Proposition~\ref{prop:record}). We apply this
-to a product of random words, stopping when a row of masses can be
-rounded with small error. Before stopping, fluctuations of the
-entries force more information than this encoding can carry.
+The support conclusion allows us to encode most coordinates of
+an integer row with little entropy (Proposition~\ref{prop:record}). We apply this
+to a product of independent random words. We prepend each new
+factor so that, conditional on the past, the next row of masses
+has mean close to the current row. We stop at the first row in which
+every entry can be rounded with small relative error, subject
+to a prescribed time limit. Before stopping, there is typically a
+coordinate whose next value lies close to an integer while its
+current value does not. The resulting fluctuations force
+a lower bound on the entropy of the record.
 
-\paragraph{Why both estimates must hold.}
-We consider the limiting minimum rank divided by \(n\) at lengths
-\(n^x\), \(2<x<3\). The profile has finitely many open intervals
-of constancy (Proposition~\ref{prop:profile}). If the profile is
-constant, Section~\ref{sec:flat} bounds the number of short
+\paragraph{Derivation of the estimates from the rank profile.}
+For each rational \(2<x<3\), consider the minimum rank attainable
+in at most \(n^x\) letters, divided by \(n\). The limits of these
+ratios along a common subsequence determine the rank profile.
+Finitely many points divide \((2,3)\) into intervals on which the
+profile is constant (Proposition~\ref{prop:profile}). If there is
+only one such interval, Section~\ref{sec:flat} bounds the number of short
 transformations on all of \(Q\). Splitting words into blocks
 extends this bound past the quadratic scale. Rank iteration on
 one short interval then gives \eqref{eq:overview}.
@@ -101,12 +127,12 @@ Both cases contradict Theorem~\ref{thm:low}.
 
 \subsection{Conventions}
 
-All limits refer to sequences with \(n=|Q|\to\infty\). We often
-suppress the sequence index. Length budgets are rounded down.
+Unless stated otherwise, limits are taken along sequences with
+\(n=|Q|\to\infty\). We often suppress the sequence index. Length bounds are rounded down.
 The constants in \(O(\cdot)\), \(\ll\) and \(\lesssim\) may depend
 on fixed parameters and the chosen sequence, and are uniform in
-the words in the specified ranges. The notation \(f\asymp g\)
-means \(f\ll g\) and \(g\ll f\). Unless a base is specified,
+the words in the specified ranges. We write \(f\gtrsim g\) for
+\(g\lesssim f\), and \(f\asymp g\) if \(f\ll g\) and \(g\ll f\). Unless a base is specified,
 logarithms and entropies use natural logarithms.
 A property of a random word asserted for every realization holds
 throughout its support.
@@ -117,6 +143,8 @@ and \(M_w\mathbf1_A\) is the indicator column of the inverse
 image of \(A\). All distances in total variation are half the
 \(\ell^1\) distance. For a probability row \(x\), the law after
 an independent random word \(W\) is \(x\,\mathbb E M_W\).
-We use the word \emph{chart} for a chosen image together with
-the word defining it. Words, laws, sets and local parameters can
+A \emph{chart} consists of an image and a word defining it.
+We use \(\mathbf 1_A\) for the indicator of \(A\), as a row or
+column according to the product, and \(e_i\) for the coordinate
+row at \(i\). Words, laws, sets and local parameters can
 vary with \(n\) unless specified as fixed.

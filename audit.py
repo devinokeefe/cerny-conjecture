@@ -1,4 +1,4 @@
-"""Record unresolved source terms and inspect compiled Lean dependencies."""
+"""Build the proof, inspect transitive axioms and check the direct word theorem."""
 import argparse
 import hashlib
 import os
@@ -12,27 +12,31 @@ from zipfile import ZIP_DEFLATED, ZipFile, BadZipFile
 ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
 REPORT = Path("GAPS.md")
-STUBS = "Cerny.Theorems"
+DIRECT = "verification/Direct.lean"
 INPUTS = ("lean-toolchain", "lakefile.toml", "lake-manifest.json",
-          "Audit.lean", "audit.py")
+          "Audit.lean", DIRECT, "audit.py")
 ARCHIVES = Path(".audit-snapshots")
 
 
 def sources():
     files = [Path("Cerny.lean"), *sorted(Path("Cerny").rglob("*.lean"))]
-    return {p: p.read_text(encoding="utf-8-sig") for p in files}
+    return {p: p.read_bytes() for p in files}
 
 
 def build_files():
     return {name: Path(name).read_bytes() for name in INPUTS}
 
 
-def fingerprint(data, inputs=None):
+def file_map(data, inputs):
+    return {**inputs, **{p.as_posix(): blob for p, blob in data.items()}}
+
+
+def fingerprint(data, inputs):
+    """Include relative names and exact bytes, including any line endings."""
     h = hashlib.sha256()
-    for blob in (inputs if inputs is not None else build_files()).values():
-        h.update(blob)
-    for p, s in data.items():
-        h.update(p.as_posix().encode() + b"\0" + s.encode("utf-8") + b"\0")
+    for name, blob in sorted(file_map(data, inputs).items()):
+        h.update(name.encode("utf-8") + b"\0")
+        h.update(hashlib.sha256(blob).digest())
     return h.hexdigest()[:16]
 
 
@@ -42,7 +46,7 @@ def archive(data, inputs, stamp):
         raise RuntimeError("Snapshot does not match the build input.")
     ARCHIVES.mkdir(exist_ok=True)
     path = ARCHIVES / f"{stamp}.zip"
-    blobs = {**inputs, **{p.as_posix(): s.encode("utf-8") for p, s in data.items()}}
+    blobs = file_map(data, inputs)
     if not path.exists():
         with ZipFile(path, "x", compression=ZIP_DEFLATED) as out:
             for name, blob in blobs.items():
@@ -101,10 +105,10 @@ def source_scan(data):
                 gaps.append(f"{place} · {last} · {term}")
             for term in re.findall(r"^\s*(?:(?:private|public|protected)\s+)?(?:axiom|constant)\s+([\w'.]+)", bare):
                 axioms.append(f"{place} · {term}")
-            if p.parent != Path(".") and re.match(
+            if p.parts[0] == "Cerny" and re.match(
                 r"^\s*(?:public\s+)?import\s+(?:Cerny\s*$|Cerny\.Theorems\b)", bare
             ):
-                issues.append(f"{place} imports an aggregate or the open targets")
+                issues.append(f"{place} imports a project index")
     return gaps, axioms, issues
 
 
@@ -124,8 +128,16 @@ def lake(*args):
 
 
 def inspected(data, issues):
+    print("Building Cerny ...", flush=True)
     lake("build", "Cerny")
-    result = lake("env", "lean", "Audit.lean")
+    print("Checking the statement on arbitrary finite state types ...", flush=True)
+    direct = lake("env", "lean", "-DwarningAsError=true", DIRECT)
+    print(direct, end="")
+    if "'Direct.short_reset' depends on axioms:" not in direct:
+        issues.append("Missing axiom report for Direct.short_reset")
+    print("Tracing the dependencies of all compiled declarations ...", flush=True)
+    result = lake("env", "lean", "-DwarningAsError=true", "Audit.lean")
+    counts = {"theorems": 0, "decls": 0, "closure": 0}
     modules, added, deps, complete = set(), [], [], False
     for line in result.splitlines():
         if not line.startswith("CEN|"):
@@ -137,16 +149,24 @@ def inspected(data, issues):
             added.append(" · ".join(fields))
         elif kind == "depends":
             deps.append(" · ".join(fields))
-            if fields[0] != STUBS or fields[2] != "sorryAx":
-                issues.append(f"Check dependency of {fields[1]} on {fields[2]}")
+        elif kind in counts:
+            counts[kind] = int(fields[0])
         elif kind == "complete":
             complete = True
-    if not complete:
-        raise RuntimeError("No audit completion marker from Lean.")
+    if not complete or not (0 < counts["theorems"] <= counts["decls"] <= counts["closure"]):
+        raise RuntimeError("Incomplete declaration audit from Lean.")
     expected = {".".join(p.with_suffix("").parts) for p in data}
     for mod in sorted(expected - modules):
         issues.append(f"Missing from compiled index — {mod}")
-    return modules, sorted(added), sorted(deps)
+    for mod in sorted(modules - expected):
+        issues.append(f"Compiled module without a matching source — {mod}")
+    return modules, sorted(added), sorted(deps), counts
+
+
+def scan(data, inputs):
+    checkers = {Path(name): inputs[name] for name in ("Audit.lean", DIRECT)}
+    texts = {p: blob.decode("utf-8-sig") for p, blob in {**data, **checkers}.items()}
+    return source_scan(texts)
 
 
 def section(title, entries, none="None found."):
@@ -157,15 +177,25 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--source-only", action="store_true")
     ap.add_argument("--strict", action="store_true", help="Fail on any remaining gap")
+    ap.add_argument("--replay", action="store_true",
+                    help="Replay the library and dependencies in a fresh Lean kernel")
     args = ap.parse_args()
+    if args.source_only and (args.strict or args.replay):
+        ap.error("--source-only cannot certify a strict check or kernel replay")
     data = sources()
     inputs = build_files()
     stamp = fingerprint(data, inputs)
-    gaps, axioms, issues = source_scan(data)
+    gaps, axioms, issues = scan(data, inputs)
+    counts = {}
+    replayed = False
     modules, added, deps = set(), [], []
     if not args.source_only:
         try:
-            modules, added, deps = inspected(data, issues)
+            modules, added, deps, counts = inspected(data, issues)
+            if args.replay and not (issues or added or axioms or gaps or deps):
+                print("Replaying Cerny and its dependencies in a fresh kernel ...", flush=True)
+                print(lake("env", "leanchecker", "--fresh", "Cerny"), end="")
+                replayed = True
         except (OSError, RuntimeError) as e:
             issues.append(str(e))
     current = sources()
@@ -178,30 +208,42 @@ def main():
         for p in sorted(set(current) | set(data)):
             if data.get(p) != current.get(p):
                 issues.append(f"Edited during inspection — {p.as_posix()} needs a new check")
-        gaps, axioms, now_issues = source_scan(current)
+        gaps, axioms, now_issues = scan(current, current_inputs)
         issues.extend(x for x in now_issues if x not in issues)
     snapshot = None
-    if modules and not issues and not added and not axioms:
+    if modules and not (issues or added or axioms or gaps or deps):
         try:
             snapshot = archive(data, inputs, stamp)
         except (OSError, RuntimeError, BadZipFile) as e:
             issues.append(f"Could not verify source archive — {e}")
-    checked = bool(modules) and not issues
-    summary = (f"Inspected {len(modules)} compiled modules." if modules else
-               "Source inventory only. Compiled audit pending.")
+    if modules:
+        summary = (
+            f"Inspected {len(modules)} compiled modules with {counts['decls']} distinct "
+            f"declarations, including {counts['theorems']} theorem declarations. "
+            f"Traced {counts['closure']} distinct names including dependencies."
+        )
+    else:
+        summary = "Source inventory only. Compiled audit pending."
+    if replayed:
+        summary += " Fresh kernel replay passed."
     if issues:
         summary += " See the audit issues for pending checks."
     lines = [
-        "# Lean proof gaps",
+        "# Lean verification report",
         "",
         f"Source {current_stamp}. Build input {stamp}. {summary}",
         "",
         "A successful build allows unfinished proofs. The source search lists potential "
-        "placeholders and declarations. The compiled check inspects all project constants "
-        "with Lean's collectAxioms, excluding propext, Classical.choice and Quot.sound "
-        "from the dependency report. It includes dependencies inherited from other lemmas.",
+        "placeholders and declarations. The compiled check follows references in "
+        "the types and values of all library declarations, including private ones. "
+        "It reports every project axiom and every dependency on an axiom outside "
+        "propext, Classical.choice and Quot.sound.",
         "",
-        "Open mathematical steps without a Lean declaration are tracked in [the ledger](LEDGER.md).",
+        "The direct check uses a transition function and List.foldl in "
+        "[verification/Direct.lean](verification/Direct.lean). It separately checks "
+        "that proof with Lean.collectAxioms. The counts include automatically generated "
+        "declarations. The executable checks cover the Lean proof. The separate "
+        "prose argument requires mathematical review.",
     ]
     if snapshot:
         lines += ["", "Verified local source archive "
@@ -217,11 +259,12 @@ def main():
     content = "\n".join(lines) + "\n"
     if not REPORT.exists() or REPORT.read_text(encoding="utf-8") != content:
         REPORT.write_text(content, encoding="utf-8")
-    print(summary, f"{len(gaps)} source placeholders, {len(axioms)} axiom declarations, "
-          f"{len(deps)} flagged dependencies and {len(issues)} issues.")
-    if issues or axioms or added:
+    print(summary, f"{len(gaps)} source placeholders, {len(axioms)} source axioms, "
+          f"{len(added)} compiled axioms, {len(deps)} flagged dependencies, "
+          f"{len(issues)} audit issues.")
+    if issues or axioms or added or gaps or deps:
         return 1
-    if args.strict and (gaps or deps or not checked):
+    if args.strict and (not modules or (args.replay and not replayed)):
         return 1
     return 0
 

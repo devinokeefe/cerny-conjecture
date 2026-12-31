@@ -1,4 +1,4 @@
-\section{Ordered growth on the first interval}\label{sec:growth}
+\section{Counting return maps on the first interval}\label{sec:growth}
 
 Let \(Y=QB\) be the first chart of Proposition~\ref{prop:first-chart},
 with \(m=|Y|\asymp n\) and first drop at \(p>2\). For each fixed
@@ -23,11 +23,16 @@ On this subsequence we have
    \log\#\big\{(ifB)_{i\in Y}: |f|\le n^\tau\big\}
        \ge n^{1-o(1)}.
 \end{equation}
-The inputs in these arrays are individually identified.
-We will first use \eqref{eq:growth-large} to obtain large classes
-of labels on which membership in many image sets is almost constant.
-We then increase the class size by testing a shorter list of sets,
-and contradict Lemma~\ref{lem:first-pulse} on the same \(Y\).
+To derive a contradiction, we distinguish the input coordinates
+of each array and colour each label by its membership in a
+list of images. Lemma~\ref{lem:growth-partition} gives a single
+partition into large classes that determines membership in
+each image up to a small error. The partition is fixed before the
+list is chosen, although the errors may depend on the image.
+For short lists, Lemma~\ref{lem:growth-amplify} gives a stronger
+lower bound on the sizes of the colour classes themselves.
+Lemma~\ref{lem:first-pulse} supplies a list violating this bound
+on the same \(Y\).
 
 \subsection{A common partition for images of a large set}
 
@@ -44,9 +49,9 @@ depend on \(v\).
 \end{lemma}
 
 \begin{proof}
-Fix \(\tau<a<p\). By Lemma~\ref{lem:first-fast} choose a word
-law supported on returns through \(n^{a_0}\), \(2<a_0<a\),
-with one-point total variation diameter at most \(n^{-8}\)
+Fix \(\tau<a<p\). By Lemma~\ref{lem:first-fast} choose a law
+supported on returns of length at most \(n^{a_0}\), \(2<a_0<a\),
+with one-point diameter at most \(n^{-8}\)
 and the sparse pair estimate of that lemma. Apply
 Lemma~\ref{lem:floor} to this law with input set \(Y\), using
 \eqref{eq:growth-loss} for the loss hypothesis.
@@ -61,35 +66,33 @@ uniform input on \(Y\). For some constant \(c>0\),
 In particular \(|Y\setminus A|=O(n^{1-c})\).
 Here and below positive constants in power savings may decrease.
 
-We record that the sparse pair estimate persists. For some fixed
+The estimate for sparse relations remains valid for \(F\). For some fixed
 \(0<\chi<1\), every \(D\subseteq Y^2\) with at most \(n^\chi\)
 entries in each row and every distinct \(i,j\in Y\) satisfy
 \begin{equation}\label{eq:growth-pair}
   \Pr[iF\ne jF,\ (iF,jF)\in D]\le n^{-\chi}.
 \end{equation}
-Indeed \(F\) consists of the original draw followed independently
+Indeed, \(F\) consists of the original draw followed independently
 by a bounded product of realizations of the same law. Fix that
 product. Its nonsingleton inputs on \(Y\) number at most twice
 its loss in \eqref{eq:growth-loss}. Each of the two original
 outputs hits this set with probability \(O(n^{-c})\), since its
-marginal is within \(O(n^{-c})\) of uniform on \(Y\). The marginal
+marginal is within \(O(n^{-c})\) of the uniform law on \(Y\). The marginal
 claim follows by using a uniform input on \(Y\), taking one input
 per output in each realization and using the diameter bound.
 Off the nonsingleton inputs we can pull \(D\) back without
 increasing its maximum row size. This proves \eqref{eq:growth-pair}
 on reducing \(\chi\).
 
-\medskip
-\noindent\emph{Terminal fibres.}
-We use Lemma~\ref{lem:stationary-terminal} to test the masses
-of terminal fibres by a convex remainder.
-Take a minimizer \(w\) as in Proposition~\ref{prop:profile}, at
-price \(\lambda=P/n^2\) for a sufficiently large fixed \(P\).
-Then \(R=Qw\) has size \(r\asymp n\), \(\lambda|w|=o(n)\),
-and \(m/r\to k\) for an integer \(k\ge2\). Its price inequalities
-are those of Lemma~\ref{lem:price}.
-Put \(x=r\pi\). With the function \(\phi\) and remainder \(D_\phi\)
-of Lemma~\ref{lem:stationary-terminal}, that lemma gives a word \(u\).
+\paragraph{Terminal fibres.}
+Take a minimizer \(w\) as in Proposition~\ref{prop:profile},
+with length penalty \(\lambda=P/n^2\) for a sufficiently large
+fixed \(P\). Then \(R=Qw\) has size \(r\asymp n\),
+\(\lambda|w|=o(n)\), and \(m/r\to k\) for an integer \(k\ge2\).
+The rank loss bounds of Lemma~\ref{lem:price} apply.
+Put \(x=r\pi\) and let \(\phi,D_\phi\) be as in
+Section~\ref{sec:terminal}. We apply Lemma~\ref{lem:stationary-terminal}
+to obtain a word \(u\) controlling the masses of the terminal fibres.
 For \(z\in Qu\) put \(C_z=\{i\in Y:iu=z\}\) and \(a_z=(xM_u)_z\).
 Then
 \begin{align}
@@ -100,7 +103,7 @@ Then
                        \qquad\text{for every word }v .
             \label{eq:growth-stationary}
 \end{align}
-In particular the term involving \(|w|\) is absent from
+In particular, the term involving \(|w|\) is absent from
 \eqref{eq:growth-stationary}. By \eqref{eq:growth-floor}
 and \eqref{eq:growth-calibration},
 \[
@@ -113,10 +116,9 @@ These cover \(m-o(n)\) labels, since for large \(n\) each integer
 zero-diagonal matrix on \(Y\) joining every two distinct labels in
 each kept cell, with all other entries zero.
 
-\medskip
-\noindent\emph{Averaging the relation.}
-We will average pullbacks by permutations and keep track of their
-discrepancy from actual preimages. For each return \(v\) fix a
+\paragraph{Averaging over permutations.}
+We approximate preimages under returns by preimages under
+permutations and estimate the resulting error. For each return \(v\) fix a
 permutation \(\sigma_v\) of \(Y\) agreeing with \(v\) on a section
 \(S_v\) of size \(|Yv|\), obtained by taking one preimage of each
 attained output. For any matrix \(J\) indexed by \(Y\) and any
@@ -134,20 +136,21 @@ two endpoints are then distinct under \(F\). Moreover
  \big\|K^0-\mathbb E_F D^{\sigma_F}\big\|_1
       \le 2(k-1)n^{1-c_a}.
 \]
-This charges the missing rows and columns of the section by
-\eqref{eq:growth-loss}. Write \(M=\sum_{i,j}K^0_{ij}
+Indeed, by \eqref{eq:growth-loss} at most \(n^{1-c_a}\) rows
+and as many columns are omitted, each of sum at most \(k-1\).
+Write \(M=\sum_{i,j}K^0_{ij}
 =(k-1)m-o(n)\), so \(M\asymp n\).
 
 Choose \(a_1\) with \(a<a_1<p\) and \(a_1-a<c_a/2\).
 Let \(L=\lfloor n^{a_1-a}\rfloor\). For \(0\le j\le L\) take
 the convex hull of all \((K^0)^\sigma\) where \(\sigma\) is a
 product of at most \(j\) permutations \(\sigma_v\) for returns
-through \(n^a\). Maximize the entropy of the probability law
+of length at most \(n^a\). Maximize the entropy of the probability law
 on \(Y^2\) obtained by dividing a matrix in this hull by \(M\).
 The maxima are nondecreasing and bounded by \(2\log n\).
 Fix \(j<L\) at which the next increase is at most \(2\log n/L\),
 and let \(K\) attain the maximum at \(j\).
-For every return \(v\) through \(n^a\), both \(K\) and
+For every return \(v\) of length at most \(n^a\), the matrices \(K\) and
 \(K^{\sigma_v}\) have the same normalized entropy, and their
 midpoint lies in the next hull. The entropy gain of the midpoint
 controls squared total variation as in \eqref{eq:transfer-js}.
@@ -180,17 +183,16 @@ with diagonal zero. Then
     \|\widetilde K-K\|_1=O(n^{1-c}),\qquad
     \sum_{i,j}\widetilde K_{ij}=(k-1)m-o(n).
 \end{equation}
-In fact \(\mathbb E D^{\sigma\sigma_F}\) differs from \(K\) by the
-section error for \(F\), and each discarded cell costs at most
+In fact, \(\mathbb E D^{\sigma\sigma_F}\) differs from \(K\) by the
+section error for \(F\), and each discarded cell removes at most
 \(k(k-1)\) entries. This construction does not depend on the
 return \(v\) whose image \(Av\) we wish to approximate.
 
-\medskip
-\noindent\emph{Encoding the rows.}
-Put \(r_i=K_{i,\cdot}\). We claim that for all returns \(v\) through
-\(n^a\) the arrays \((r_{iv})_{i\in Y}\) admit descriptions of log
-count \(O(n^{1-c'})\) recovering these arrays with total row
-\(\ell^1\) error \(O(n^{1-c'})\), for some \(c'>0\).
+\paragraph{Approximation of rows.}
+Put \(r_i=K_{i,\cdot}\). We claim that for some \(c'>0\) the arrays
+\((r_{iv})_{i\in Y}\), as \(v\) ranges over returns of length at
+most \(n^a\), can be approximated to total row \(\ell^1\) error
+\(O(n^{1-c'})\) by a family of at most \(\exp(O(n^{1-c'}))\) arrays.
 Choose \(0<\delta<\chi/4\) and
 \(s=\lceil n^{1-\chi+2\delta}\rceil\).
 For independent uniform \(z_1,\ldots,z_s\) in \(Y\), with probability
@@ -203,7 +205,7 @@ holds for every pair with \(\|r_i-r_j\|_1\ge n^{-\delta}\).
 Indeed, multiply the summands by \(n^\chi\) to obtain variables
 in \([0,1]\) with total expectation at least \(n^\delta\).
 The lower-tail probability is \(\exp(-\Omega(n^\delta))\)
-by the usual exponential bound, so a union bound suffices.
+by the multiplicative Chernoff bound, so a union bound suffices.
 
 For fixed \(v\), the expectation of
 \[
@@ -212,59 +214,59 @@ For fixed \(v\), the expectation of
 \]
 is \(\|K-K^{\sigma_v}\|_1\). Choose columns satisfying
 \eqref{eq:growth-sampling} for which this sum is at most twice its
-expectation. Record the columns and their inverse images under
-\(\sigma_v\), at log cost \(O(s\log n)\). For each \(i\), choose
+expectation. There are at most \(\exp(O(s\log n))\)
+choices of column indices and their preimages under \(\sigma_v\).
+Record these indices and preimages. For each \(i\), choose
 the row \(r_j\) minimizing the sum of the absolute differences
 between its sampled entries and \((K_{i,z_\ell\sigma_v^{-1}})_\ell\),
 breaking ties in a fixed order. Its sampled distance from
 \(r_{i\sigma_v}\) is at most twice the contribution of \(i\) in
 the preceding display. By \eqref{eq:growth-sampling} and
-\eqref{eq:growth-symmetry}, the total true distance from the
+\eqref{eq:growth-symmetry}, the total \(\ell^1\) distance from the
 permuted rows is \(O(n^{1-\delta}+n^{1-c})\).
 Changing \(i\sigma_v\) to \(iv\) adds at most
 \(2(k-1)n^{1-c_a}\), proving the claim. The choice of columns can
 depend on \(v\), since the columns themselves are recorded.
 
-\medskip
-\noindent\emph{Finding large classes.}
+\paragraph{Construction of large classes.}
 Take \(0<\xi<\min(c',c,c_a)/4\), using the exponent \(c\) from
 \eqref{eq:growth-symmetry}. Take a maximal matching of pairs of
 distinct labels with \(\|r_i-r_j\|_1\le n^{-\xi}\).
 It has at least \(n^{1-\delta'}\) edges eventually for every fixed
 \(\delta'>0\). Otherwise, for \(v=f'B\) with \(|f'|\le n^\tau\),
-give the row description above and record literally the positions
+use the preceding approximation and record the exact positions
 and values \(iv\) where the error exceeds \(n^{-\xi}/3\) or the
 output is a matched label. There are at most
 \[
     O(n^{1-c'+\xi})+2n^{1-\delta'}+n^{1-c_a}
 \]
 such positions by the rank bound. The other outputs are uniquely
-determined by maximality of the matching. This gives log count
-\(O(n^{1-c''})\) for some \(c''>0\), contradicting
+determined by maximality of the matching. The logarithm of the number of
+arrays is then \(O(n^{1-c''})\) for some \(c''>0\), contradicting
 \eqref{eq:growth-large}.
 
-Draw a uniform edge \((i,j)\) of this matching and an independent
-fresh \(F\). With probability \(1-o(1)\), \(iF\ne jF\) and
+Draw a uniform edge \((i,j)\) of this matching and an independent copy of
+\(F\). With probability \(1-o(1)\), \(iF\ne jF\) and
 \[
                   \|r_{iF}-r_{jF}\|_1\le 3n^{-\xi}.
 \]
 Indeed, for each realization of \(F\) the endpoints outside
 \(S_F\) or with row error in \eqref{eq:growth-symmetry} greater
 than \(n^{-\xi}\) number \(O(n^{1-c_a}+n^{1-c+\xi})\).
-A sufficiently small \(\delta'\) and disjointness bound the
-chance of encountering such an endpoint. On all other edges
+Since the matching edges are disjoint, choosing \(\delta'\)
+sufficiently small makes the probability of such an endpoint \(o(1)\). On all other edges
 the assertion follows by applying the same permutation to the
 columns of both rows and using the triangle inequality.
 
-The marginal of \(iF\) is within \(o(1)\) of uniform on \(Y\).
+The marginal of \(iF\) is within \(o(1)\) of the uniform law on \(Y\).
 For each label whose row ball of radius \(3n^{-\xi}\) contains
 fewer than \(n^\chi\) labels, put all members of that ball in
 its row of a relation, leaving the other rows empty. By
 \eqref{eq:growth-pair}, \(iF\) is such a label with probability
 \(o(1)\). Hence all but \(o(n)\) labels have a ball of size at
 least \(n^\chi\). Take a maximal disjoint collection of these
-large balls. Keep them intact and assign every uncovered centre
-of a large ball to a chosen ball that meets its ball. This
+large balls. Assign each uncovered centre of a large ball to a
+chosen ball intersecting the ball about that centre. This
 partitions all but \(o(n)\) labels into classes of size at least
 \(n^\chi\) and row diameter at most \(12n^{-\xi}\).
 
@@ -289,9 +291,8 @@ size \(o(n)\). Each surviving part has at least \(n^\beta\)
 members with \(\beta=\chi/2\), and the corresponding
 \(\widetilde K\)-rows, on all of \(Y\), have diameter \(o(1)\).
 
-\medskip
-\noindent\emph{Recovering the support.}
-Fix a return \(v\) through \(n^t\), \(p<t<3\).
+\paragraph{Recovery of the support.}
+Fix a return \(v\) of length at most \(n^t\), \(p<t<3\).
 Write \(b_i=\min\{(xM_v)_i,3\}\) on \(Y\), treating \(b\) as
 a column. For a retained cell put
 \(s_z=\sum_{i\in T_z}(xM_v)_i=(xM_{vfFu})_z\).
@@ -301,7 +302,7 @@ in \eqref{eq:growth-preimage}. Then
        \left(\sum_{i\in T_z} b_i-a_z\right)^2
                          \ll_k D_\phi(s_z,a_z).
 \]
-For \(s_z\le3\) there is no clipping and \(\phi''\) is bounded
+For \(s_z\le3\) the truncation has no effect and \(\phi''\) is bounded
 below on \([0,3]\). For \(s_z>3\) the left side is bounded in
 terms of \(k\), while the right side is bounded below away
 from zero by \eqref{eq:terminal-curvature} since \(a_z\le2\).
@@ -348,7 +349,7 @@ at most \(n^{2+2a}/4\), giving a pseudometric on \(Q\),
 \]
 For distinct \(u,w\in Q\) with
 \(\Pr_L[u,w\in YL]\ge n^{-\epsilon}\), every word \(h\)
-through length \(n\) satisfies
+of length at most \(n\) satisfies
 \begin{equation}\label{eq:growth-propagate}
          uh\ne wh,\qquad
          d(uh,wh)\le d(u,w)+O(n^{-a+\epsilon}\sqrt{\log n}).
@@ -359,9 +360,10 @@ for some fixed \(c>0\).
 \end{lemma}
 
 \begin{proof}
-Let \(J=\lfloor n^{1+2a}/4\rfloor\). At cut \(0\le i\le J\),
-minimize over the law of \(L\) through \(in\) and maximize
-over the independent law of \(R\) through \((J-i)n\) the quantity
+Let \(J=\lfloor n^{1+2a}/4\rfloor\). For \(0\le i\le J\), consider
+independent random words \(L,R\) with \(|L|\le in\) and
+\(|R|\le(J-i)n\). Minimize over the law of \(L\) and maximize
+over that of \(R\) the quantity
 \[
                   \mathsf H(O_{LR}\mid L)+\mathbb E|YL|.
 \]
@@ -370,14 +372,14 @@ concave in the maximizing law. Thus minimax applies on the
 finite-dimensional probability simplices, as recalled before
 Lemma~\ref{lem:insertion-transfer}. The values are
 nonincreasing in \(i\), between zero and \(n\log n+n\).
-At some adjacent cuts the drop is \(O(n^{-2a}\log n)\).
+Between some two successive indices the decrease is \(O(n^{-2a}\log n)\).
 Use the earlier minimizing law of \(L\) and later maximizing
 law of \(R\).
 
 Fix \(|h|\le n\). In the earlier game mix \(R\) equally
 with \(hR\), keeping \(L\) fixed in law. In the later game
 mix \(L\) equally with \(Lh\), keeping \(R\) fixed in law.
-The first payoff minus the second is at most the value drop.
+The first payoff exceeds the second by at most this decrease.
 Writing \(D_{\ell,h}\) for the law of \(O_{\ell hR}\) at a
 fixed prefix \(\ell\), and \(1\) for the empty word, this gives
 \[
@@ -398,7 +400,7 @@ the laws is \(O(n^{-a}\sqrt{\log n})\) by \eqref{eq:transfer-js} and
 Cauchy--Schwarz. Dividing by the probability of joint
 presence gives \eqref{eq:growth-propagate}.
 
-Finally \(|YL|=m-o(n)\) in every realization by
+Finally, \(|YL|=m-o(n)\) in every realization by
 \eqref{eq:growth-loss}. The expected number of labels in
 \(YL\) with presence probability below \(c\) is at most
 \(cn\). Taking \(c\) sufficiently small proves the last claim.
@@ -407,8 +409,9 @@ Finally \(|YL|=m-o(n)\) in every realization by
 \begin{lemma}\label{lem:growth-packing}
 With \(P,d,R\) as above, fix \(s,b>0\). Suppose for each \(n\)
 there is a set \(S\subseteq Q\) of size \(\gg n^s\) such that
-every word \(h\) through length \(n\) is injective on \(S\) and
-\(Sh\) has \(d\)-diameter \(O(n^{-b})\), uniformly in \(h\). Then for every fixed \(g<\min(1,s+b)\)
+every word \(h\) of length at most \(n\) is injective on \(S\) and
+\(Sh\) has \(d\)-diameter \(O(n^{-b})\), uniformly in \(h\). Then for
+every fixed \(g<\min(1,s+b)\)
 only \(o(n)\) members of \(Y\) lie in colour classes of size
 at most \(n^g\).
 \end{lemma}
@@ -441,7 +444,7 @@ contributes at least \(p_u/2\). Thus summing over \(w\)
 gives one \(u\) whose closed ball of radius \(\theta/8\)
 contains \(O_\theta(n^g)\) states of \(Q\).
 
-The component of \(u\) exits this ball because \(g<1\).
+The component of \(u\) contains a vertex outside this ball because \(g<1\).
 A shortest graph path from \(u\) to the exterior has length
 \(\gg_\theta n^b\), since every edge has \(d\)-length
 \(O(n^{-b})\). The closed graph neighbourhoods of every
@@ -451,7 +454,7 @@ size at least \(|S|\). The ball therefore has size
 \(\gg_\theta n^{s+b}\), a contradiction.
 \end{proof}
 
-\subsection{Increasing the size of the classes}
+\subsection{A lower bound on the size of the colour classes}
 
 \begin{lemma}\label{lem:growth-amplify}
 Take \(A,\beta\) and the partition of Lemma~\ref{lem:growth-partition}.
@@ -479,10 +482,10 @@ monochromatic of size at least \(n^\beta/2\).
 We prove the following induction step. Fix \(2<x<p\) and
 choose \(a>0\) with \(2+3a<x\), \(a<c_x\) in
 \eqref{eq:growth-loss}, and \(z+a<3-t\).
-Fix a horizon \(u'\) with \(u<u'<t\). Suppose the conclusion
+Fix an exponent \(u'\) with \(u<u'<t\). Suppose the conclusion
 holds at a fixed size exponent \(s\in(0,1)\) for lists of
-exponent \(z+a\) at horizon \(u'\). We prove it for lists of exponent \(z\)
-at every \(g<\min(1,s+a)\).
+length at most \(n^{z+a}\) drawn from \(\mathcal A(u')\). We prove it for lists
+of length at most \(n^z\) drawn from \(\mathcal A(u)\) for every \(g<\min(1,s+a)\).
 
 Fix such a list at \(u\) and write \(P\) for its colouring.
 Choose \(0<\epsilon<a/4\) with
@@ -497,8 +500,7 @@ large \(n\), as \(|B|\le n^{2+o(1)}\). Let \(\mathcal C_i\)
 be the partition of \(Y\) by the list of colours
 \(P(yW_j)\), \(1\le j\le i\).
 
-\medskip
-\noindent\emph{Reading the earlier colours on the final image.}
+\paragraph{Recovery of earlier colours from the final image.}
 For every \(i\) and every realization, all but \(o(n)\)
 initial labels are in \(\mathcal C_i\)-classes of size
 at least \(n^s/2\). At \(i=0\) this is immediate.
@@ -514,7 +516,7 @@ since appending the return \(V_{j,i}\) adds at most
 \(n^{2+3a}=o(n^u)\) letters.
 
 For each of \(W_i\) and all \(V_{j,i}\) there are at most
-\(2n^{1-c_x}\) final labels with other than one antecedent
+\(2n^{1-c_x}\) final labels without a unique antecedent
 in \(Y\), by \eqref{eq:growth-loss}. Delete their union,
 of size \(O(n^{1+a-c_x})=o(n)\). On any remaining final
 label \(yW_i\), membership in \(D V_{j,i}\) is precisely
@@ -525,8 +527,7 @@ classes losing more than half their labels. Pair the remaining
 labels with their unique \(W_i\)-antecedents. This loses only
 \(o(n)\) initial labels, proving the claim.
 
-\medskip
-\noindent\emph{Choosing one class.}
+\paragraph{Selection of a colour class.}
 Given the first \(i\) samples choose \(y\) uniformly from
 \(Y\), then \(y'\) uniformly from its \(\mathcal C_i\)-class.
 Writing \(\mathsf H(\mathcal C_i)\) for the entropy of the
@@ -536,7 +537,7 @@ class of a uniform input at this realization, we have
  \le \mathbb E_{R_{i+1}}\big[
        \mathsf H(\mathcal C_{i+1})-\mathsf H(\mathcal C_i)\big].
 \]
-In fact for a fixed new sample and within a fixed old class,
+Indeed, for a fixed new sample and within a fixed old class,
 the disagreement probability of two independent inputs is
 \(1-\sum_j p_j^2\) for the distribution \(p_j\) of the new
 colour, at most its entropy. Average over the old class and
@@ -547,11 +548,11 @@ one realization of the first \(i\) samples the left side is
 
 Select \(\gg n\) initial labels \(y\) having distinct images
 \(yW_iL_0\) with presence probability in \(YL\) at least \(c\).
-Indeed \(YW_i\) misses \(o(n)\) labels of \(Y\), so all but
+Indeed, \(YW_i\) misses \(o(n)\) labels of \(Y\), so all but
 \(o(n)\) of the frequent images from
 Lemma~\ref{lem:growth-compare} remain available.
 Classes of \(\mathcal C_i\) with mean pair distance after
-\(W_iL_0\) exceeding \(n^{-a+\epsilon}\) cost \(o(n)\) labels.
+\(W_iL_0\) exceeding \(n^{-a+\epsilon}\) contain \(o(n)\) labels in total.
 We may also discard all classes of size less than \(n^s/2\).
 Some remaining class contains a fixed positive proportion of
 selected labels relative to its size. By averaging within
@@ -560,16 +561,16 @@ that class, some image is within \(d\)-distance
 images, counted with multiplicity. Thus a ball of this
 radius contains \(\gg n^s\) distinct frequent images.
 
-Keep those images in the ball present in all of
-\(\ell=\lceil4/\epsilon\rceil\) independent fresh draws of
+Retain those images in the ball that occur in all of
+\(\ell=\lceil4/\epsilon\rceil\) further independent draws of
 \(YL\). The expected number kept is \(\gg c^\ell n^s\).
 The expected number of retained pairs of joint presence
 probability less than \(n^{-\epsilon}\) is at most
 \(n^2 n^{-\ell\epsilon}=o(1)\). Deleting one endpoint of
 each such pair gives a realization with a set \(S\) of
 \(\gg n^s\) labels to which \eqref{eq:growth-propagate}
-applies on every distinct pair. All its translates through
-\(n\) letters have diameter \(O(n^{-a+2\epsilon})\) and
+applies on every distinct pair. All its translates by words of length at
+most \(n\) have diameter \(O(n^{-a+2\epsilon})\) and
 retain its cardinality. Lemma~\ref{lem:growth-packing}
 with \(b=a-2\epsilon\) proves the induction step.
 All estimates are uniform in the lists, since a failure
@@ -582,12 +583,14 @@ choose
     g-\beta<\Delta<\min(1-\beta,3-t-z).
 \]
 Choose a fixed integer \(l\) large enough that \(a=\Delta/l\)
-satisfies the step restrictions above. Use list exponents
-\(z+ja\) at horizons \(u+j(t-u)/(l+1)\) for \(0\le j\le l\).
-Start at \(j=l\) with a size exponent just below \(\beta\),
-and at each step down increase it by just less than \(a\).
-The slack in \(\Delta\) allows a final exponent above \(g\)
-and below one. This proves the lemma.
+satisfies the step restrictions above. At index \(j\) use list
+exponent \(z+ja\) and length exponent \(u+j(t-u)/(l+1)\),
+for \(0\le j\le l\). Start at \(j=l\) with a positive size
+exponent below \(\beta\) and increase it by less than \(a\) at
+each step down. Since \(g<\beta+\Delta<1\), the starting exponent
+and increments can be chosen sufficiently close to \(\beta\) and
+\(a\), respectively, that the final exponent exceeds \(g\). This
+proves the lemma.
 \end{proof}
 
 \subsection{Comparison with the rank decrease}
@@ -607,14 +610,14 @@ Use \(\beta\) from Lemma~\ref{lem:growth-partition}. Choose
 \[
       z<3-t,\qquad \alpha<g<\min(1,\beta+3-t-z)
 \]
-for some \(g\). In particular \(u>p\). Choose a rational \(h>2\)
+for some \(g\). In particular, \(u>p\). Choose a rational \(h>2\)
 sufficiently close to two with
 \[
           \alpha(h)<g,\qquad h+1-\alpha(h)<u.
 \]
 Thus \(d(h)=o(n^g)\) and the length bound \(3n^{h+1}/d(h)\)
 in Lemma~\ref{lem:first-pulse} is at most \(n^u\) for large \(n\).
-That lemma gives \(O(\log n)\) returns \(T_j\) within this budget such
+That lemma gives \(O(\log n)\) returns \(T_j\) of length at most \(n^u\) such
 that membership in the sets \(YT_j\) puts \(\gg n\) labels
 of \(Y\) in classes of size \(O(d(h))\).
 

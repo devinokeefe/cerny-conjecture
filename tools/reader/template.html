@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Subcubic reset thresholds · Lean proof reader</title>
+<style>
+:root{--fg:#162b36;--muted:#506574;--link:#155d68;--line:#d7e0e3;--wash:#f4f7f7;--accent:#b55a2f;--mono:"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:white;color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.18em}
+button,input{font:inherit;color:inherit}
+button{background:white;border:1px solid #bacad0;border-radius:5px;padding:5px 11px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#e5f1f0;color:#0c515c;border-color:#77a3a0}
+:focus-visible{outline:3px solid #b56627;outline-offset:3px}
+header{border-bottom:1px solid var(--line);padding:23px max(24px,calc((100% - 1472px)/2));display:flex;align-items:center;gap:20px;justify-content:space-between}
+header a{text-decoration:none;color:inherit}
+.brand{display:flex;align-items:center;gap:16px}
+.brand strong{font:600 23px/1.15 Cambria,Georgia,serif;display:block}
+.mark{width:45px;height:45px;border-radius:50%;background:#124f58;color:white;display:grid;place-items:center;font:italic 25px Georgia,serif;padding-right:1px}
+.label,h2{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.brand small{color:var(--muted);font-size:13px}
+#full{display:grid;grid-template-columns:294px minmax(0,1fr);max-width:1520px;margin:auto;align-items:start}
+nav{border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto;padding:25px 19px 30px 24px}
+nav h2{margin:24px 0 8px}
+nav a,.jump{display:block;margin:0 -7px;padding:6px 9px;line-height:1.4;font-size:14px;text-decoration:none;overflow-wrap:anywhere}
+nav a:hover,.jump:hover{background:var(--wash)}
+nav a.current,.jump.current{background:#e4f0ef;color:#0c5058;font-weight:600;border-left:3px solid #165e66;padding-left:6px}
+input[type=search]{width:100%;padding:10px 11px;border-radius:5px;border:1px solid #9dadb4;background:white;margin:7px 0 6px}
+#results{margin:10px 0}
+#results a{font:13px/1.5 var(--mono);margin-bottom:3px}
+#results small,.jump small{font:12px system-ui,sans-serif;display:block;color:var(--muted);overflow-wrap:anywhere}
+main{padding:32px clamp(22px,3vw,54px) 48px;min-width:0}
+h1{font:600 clamp(24px,2.1vw,33px)/1.25 Cambria,Georgia,serif;letter-spacing:-.015em;overflow-wrap:anywhere;margin:10px 0}
+#crumb{font:13px/1.45 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+#crumb b{color:#935024}
+#lede{margin:10px 0 17px;max-width:78ch;font-size:16px;color:#374e5a}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin:22px 0 9px}
+.tools div{display:flex;gap:5px}
+.tools button{font-size:13px}
+#tag{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+code,.mono{font:14px/1.6 var(--mono)}
+#source{border:1px solid #cfdcde;background:#f7f9fa;border-radius:7px;overflow:auto;padding:13px 0;max-height:65vh;font:14px/1.65 var(--mono);tab-size:2;scrollbar-gutter:stable}
+#source .line{display:flex;min-width:fit-content;padding-right:18px;white-space:pre}
+#source .no{flex:none;display:inline-block;width:53px;margin-right:16px;border-right:1px solid #e0e6e8;padding-right:12px;text-align:right;color:#6c7d86;user-select:none}
+#source.wrap .line{min-width:0;padding-right:9px;white-space:pre-wrap}
+#source.wrap .line>span+span{min-width:0;overflow-wrap:anywhere}
+#source .picked{background:#e5f1f0}
+.kw{font-weight:600;color:#125769}.tac{color:#78428a}.note{color:#596f60;font-style:italic}
+#links{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+#links>div{min-width:0}
+#links h2{border-top:2px solid #245967;margin:0 0 10px;padding-top:10px;display:flex;align-items:center;justify-content:space-between}
+.jump{font:13.5px/1.48 var(--mono);margin-bottom:3px}
+#links small{margin-top:2px}
+details{border-top:1px solid var(--line);margin-top:24px;padding-top:14px;color:var(--muted);font-size:14px}
+summary{cursor:pointer;font-weight:600}
+#foot{font-size:13px;color:var(--muted);margin:20px 0 0}
+.count{font-size:12px;color:var(--muted)}
+#menu{display:none}
+[hidden]{display:none!important}
+@media(max-width:940px){#full{grid-template-columns:250px minmax(0,1fr)}#links{grid-template-columns:1fr}.version{display:none}main{padding:24px 20px}nav{padding-left:19px}}
+@media(max-width:730px){header{padding:15px 17px;gap:9px}.brand{gap:0}.mark{display:none}.brand strong{font-size:19px}.brand small{font-size:12px}#menu{display:block;font-size:13px}#full{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:20px;max-height:65vh}nav:not(.open){display:none}main{padding:22px 16px}#source{font-size:12px}#source .no{width:35px;padding-right:6px;margin-right:9px}.tools{gap:9px}.tools button{font-size:12px;padding:6px 10px}#lede{font-size:15px}}
+@media print{nav,header,#links,.tools div{display:none}#full{display:block}#source{max-height:none;overflow:visible;font-size:9pt}main{padding:0}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#Cerny.uniformSubcubic"><span class="mark" aria-hidden="true">Rₙ</span><span><strong>Subcubic reset thresholds</strong><small>Devin O’Keefe &nbsp;·&nbsp; Lean proof reader</small></span></a>
+<div class="version label">Lean 4.35.0 &nbsp; / &nbsp; Mathlib v4.35.0</div>
+<button id="menu" aria-controls="nav" aria-expanded="false">Browse</button>
+</header>
+<noscript>This offline reader needs JavaScript. You can also open Cerny/Main.lean in the source archive.</noscript>
+<div id="full">
+<nav id="nav" aria-label="Proof navigation">
+<label class="label" for="search">Find a declaration</label>
+<input id="search" type="search" placeholder="Search by name or file" autocapitalize="off" autocomplete="off" spellcheck="false">
+<div id="total" class="count" aria-live="polite"></div>
+<div id="results" hidden></div>
+<div id="sections"></div>
+</nav>
+<main id="main">
+<div id="crumb"></div>
+<h1 id="title"></h1>
+<p id="lede"></p>
+<div class="tools"><div><button id="decl" aria-pressed="true">Declaration</button><button id="file" aria-pressed="false">Full file</button><button id="wrap" aria-pressed="false">Wrap lines</button></div><span id="tag"></span></div>
+<div id="source" tabindex="0" role="region" aria-label="Lean source"></div>
+<div id="links">
+<div><h2>Depends on <span id="nuses"></span></h2><div id="uses"></div></div>
+<div><h2>Used by <span id="nusers"></span></h2><div id="users"></div></div>
+</div>
+<details id="method"><summary>How to read the links</summary>
+<p>Each link follows a project constant in a declaration’s type or body, extracted from the compiled Lean environment with <code>ConstantInfo.getUsedConstantsAsSet</code>. This includes auxiliary definitions and proofs that Lean generated. References to libraries outside this project and self-references are omitted. The links show the dependencies of these proofs, without asserting mathematical necessity.</p>
+<p>Source lines come from Lean’s declaration ranges. Some generated names have no source range. For those, the reader shows a contributing file. Identical names generated in multiple files are listed once. The reader covers all 810 library modules that contribute declarations. The remaining module, <code>Cerny.lean</code>, is the import index. The full file includes the surrounding namespace, variables and hypotheses. Internal numbers in source comments use the development’s own numbering.</p>
+<p>Use the back and forward buttons in your browser to follow a chain of results. Press / to search. This page needs no network connection. For verification, build the Lean sources and run <code>python3 audit.py --strict --replay</code> at the project root.</p>
+</details>
+<p id="foot"></p>
+</main>
+</div>
+<script type="application/json" id="dataset">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const [nodes,modules,source]=JSON.parse($('dataset').textContent);
+const ids=new Map(nodes.map(([n],i)=>[n,i]));
+const usedBy=nodes.map(()=>[]);
+const number=n=>n.toLocaleString('en-US');
+const media=window.matchMedia('(max-width:730px)');
+const group=[
+ ['Main results',[
+ ['Cerny.uniformSubcubic','Uniform bound','Theorem 1.1. One threshold works simultaneously for every alphabet size. A counterexample would force an interior drop in the limiting rank profile. On the resulting sequence the count and interpolation bounds contradict one another.'],
+ ['Cerny.integerWordBound','Bound in natural numbers','The statement needs only Lean core. Follow IntegerWordBound below to read the quantifiers and the definition of a reset in terms of a list fold.'],
+ ['Cerny.exists_short_reset','A single reset word','The cutoff on the number of states is chosen before the alphabet or automaton. The same word sends every pair of states to equal outputs.'],
+ ['Cerny.exists_short_reset_finite','Any finite state type','The common-word version works with named states in an arbitrary finite type. The cutoff on the number of states is uniform over all finite alphabets.'],
+ ['Cerny.maxResetThreshold_isLittleO','Maximum over all alphabets','The extremal formulation of Theorem 1.1. The maximum over alphabet sizes is taken before passing to the limit.'],
+ ['Cerny.tendsto_maxResetThreshold_div_cube','Convergence to zero','Dividing the maximal reset threshold by the cube of the number of states gives a sequence tending to zero.'],
+ ['Cerny.limsup_maxResetThreshold_div_cube','The cubic coefficient','The upper limit of the normalized maximum is zero. This follows directly from convergence.']]],
+ ['Definitions',[
+ ['Cerny.IntegerWordBound','Statement in Lean core','For each positive integer d, the same cutoff N works for every alphabet size k. Taking d larger than 1/ε gives the real bound of Theorem 1.1.'],
+ ['Cerny.uniformSubcubic_iff_integerWordBound','Real and integer bounds'],
+ ['DFA.IsReset','Reset word'],['DFA.resetThreshold','Minimum length'],
+ ['Cerny.UniformSubcubic','Order of quantifiers'],
+ ['Cerny.maxResetThreshold','Extremal function'],
+ ['Cerny.maxResetThreshold_attained','Attainment'],
+ ['Cerny.resetThreshold_le_max','Maximality'],
+ ['Cerny.uniformSubcubic_iff_max','Equivalence']]],
+ ['Rank profile',[
+ ['DFA.exists_strong_reduction','Strongly connected reduction'],
+ ['DFA.exists_strict_record','Strict records'],
+ ['DFA.WordComparison.rank_iteration','Rank iteration'],
+ ['Cerny.phaseBound','Transformation count'],
+ ['Cerny.correctionBound','Correction argument'],
+ ['Cerny.caseBExclusion','Flat profile excluded','The flat case has one limit at every rational exponent strictly between two and three. The formal proof rules it out directly using a pricing obstruction.'],
+ ['Cerny.caseASequence_of_not_uniformSubcubic','Interior drop']]],
+ ['The first interval',[
+ ['DFA.orderedReturns','Ordered return maps'],
+ ['Cerny.CaseASequence.no_large','Excluding high growth'],
+ ['Cerny.CaseASequence.small_returns','Common exponent saving'],
+ ['Cerny.CaseASequence.has_preTwo','A shorter chart'],
+ ['Cerny.Sequence.ProfileDrop.selector','A common selector'],
+ ['Cerny.Rowan.First.large_support','Support from stopping']]],
+ ['Interpolation',[
+ ['Cerny.Four.ordered_transfer','Transferring the count'],
+ ['Cerny.Model.insertion','Insertion estimate'],
+ ['Cerny.Model.prepared','Invariant row space'],
+ ['Cerny.Model.Frame','Finite hypotheses'],
+ ['Cerny.Model.Bound','Dimension inequality'],
+ ['Cerny.Model.bound','Finite comparison'],
+ ['Cerny.Model.exclude','Final contradiction','All four inputs are supplied in Cerny.uniformSubcubic. The count, loss and dimension estimates hold on the same chart.']]],
+ ['Related estimates',[
+ ['Cerny.Model.column_menu','Short spanning tests','The short-word spanning step in §6 uses the argument of Lemma 2.5. Unit letter cost is essential to control the lengths.'],
+ ['Cerny.Rowan.Route.ratio_error','Comparing fibre sizes','Related to Lemma 2.6. This version uses a price-minimizing word to control one of the two losses.'],
+ ['Cerny.Rowan.information','Information along a path','Related to Lemma 8.2. The formal argument tracks conditional information across a finite tree with a stopping rule.']]]
+];
+const descriptions={};
+const mk=(tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el};
+let current=null;
+function short(name){return name.replace(/^_private\.Cerny\.[^.]+\.\d+\./,'').replace(/^Cerny\./,'')}
+function link(i,label=null,detail=false){
+ const [name,m,kind,first]=nodes[i];
+ const a=mk('a',label||short(name),detail?'jump':'');
+ a.href='#'+encodeURIComponent(name);
+ a.title=name;
+ a.dataset.id=String(i);
+ if(detail)a.append(mk('small',kind+' · '+modules[m].replace('Cerny.','')+(first?' · '+first:'')));
+ a.addEventListener('click',()=>{toggle(false);if(current===i)window.scrollTo(0,0)});
+ return a
+}
+for(const [heading,links] of group){
+ $('sections').append(mk('h2',heading));
+ for(const [key,label,descr] of links){
+   if(!ids.has(key))throw Error('Missing name '+key);
+   descriptions[key]=descr||'';
+   $('sections').append(link(ids.get(key),label));
+ }
+}
+nodes.forEach((n,i)=>n[5].forEach(k=>usedBy[k].push(i)));
+const names=nodes.map(([n,m])=>(n+' '+modules[m]+' '+modules[m].replace('.','/')+'.lean').toLowerCase());
+const baseCount=number(nodes.length)+' names · '+number(modules.length)+' source files';
+$('total').textContent=baseCount;
+$('foot').textContent='Library snapshot · '+baseCount+' with declarations · Offline edition';
+function active(){
+ document.querySelectorAll('nav a').forEach(a=>{
+   const on=Number(a.dataset.id)===current;
+   a.classList.toggle('current',on);
+   if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ });
+}
+function search(){
+ const q=$('search').value.trim().toLowerCase(),out=$('results');
+ out.replaceChildren();out.hidden=!q;$('sections').hidden=!!q;
+ if(!q){$('total').textContent=baseCount;return}
+ const qs=q.split(/\s+/);
+ const indices=names.map((_,i)=>i).filter(i=>qs.every(k=>names[i].includes(k)));
+ const score=i=>{const [n,m,kind,start]=nodes[i],name=short(n).toLowerCase(),last=name.split('.').pop();
+   return n.toLowerCase()===q||last===q||name===q?0:!start?5:last.startsWith(q)?1:name.includes(q)?2:kind==='theorem'?3:4};
+ indices.sort((a,b)=>score(a)-score(b)||a-b);
+ $('total').textContent=indices.length?number(indices.length)+' match'+(indices.length===1?'':'es'):'No matches. Try a shorter name.';
+ const show=(offset=0)=>{
+   const more=out.querySelector('button');if(more)more.remove();
+   for(const i of indices.slice(offset,offset+55))out.append(link(i,null,true));
+   if(offset+55<indices.length){
+     const b=mk('button','Show more');b.onclick=()=>show(offset+55);out.append(b);
+   }
+   active()
+ };show();
+}
+function toggle(on){$('nav').classList.toggle('open',on);$('menu').setAttribute('aria-expanded',String(on));$('menu').textContent=on?'Close':'Browse'}
+$('menu').onclick=()=>{toggle(!$('nav').classList.contains('open'));if($('nav').classList.contains('open'))$('search').focus()};
+$('search').oninput=search;
+$('search').addEventListener('keydown',ev=>{
+ if(ev.key==='Enter'){$('results').querySelector('a')?.click();ev.preventDefault()}
+ if(ev.key==='Escape'){$('search').value='';search();$('search').blur();toggle(false)}
+});
+document.addEventListener('keydown',ev=>{
+ if(ev.key==='/'&&document.activeElement!==$('search')&&!ev.ctrlKey&&!ev.metaKey){
+  ev.preventDefault();if(media.matches){window.scrollTo(0,0);toggle(true)}
+  $('search').focus();$('search').select()
+ }
+});
+const kw=/\b(?:theorem|lemma|def|structure|where|inductive|abbrev|namespace|noncomputable|section|variable|open|scoped|public|private|module|end|import|universe|instance|class|example|by|fun|let|if|then|else|match|with|in|do|return)\b/g;
+const tactic=/\b(?:obtain|simp|rw|simpa|filter_upwards|intro|intros|exact|refine|choose|rcases|rintro|using|apply|have|show|linarith|by_contra|by_cases|calc|constructor|cases|suffices|only|positivity|norm_num|grind|omega|rfl|decide|use|ext)\b/g;
+const tokens=new RegExp('('+kw.source+')|('+tactic.source+')','g');
+function draw(full){
+ const [name,m,kind,first,last]=nodes[current],lines=source[m].split('\n'),box=$('source');
+ box.replaceChildren();
+ $('decl').disabled=!first;
+ $('decl').setAttribute('aria-pressed',String(!full));
+ $('file').setAttribute('aria-pressed',String(full));
+ $('tag').textContent=(!first?'Generated name · contributing file':full?'Full file · selected lines highlighted':'Lines '+first+'–'+last);
+ let picked,comment=false;
+ const frag=document.createDocumentFragment();
+ for(let i=0;i<lines.length;i++){
+   const num=i+1;
+   if(!full&&(num<first||num>last))continue;
+   const line=lines[i];
+   const row=mk('div',null,'line'+(full&&num>=first&&num<=last?' picked':''));
+   if(num===first)picked=row;
+   const lno=mk('span',String(num),'no');lno.setAttribute('aria-hidden','true');
+   const content=mk('span');
+   if(line.trimStart().startsWith('/-'))comment=true;
+   if(comment||line.trimStart().startsWith('--'))content.append(mk('span',line,'note'));
+   else{
+     let pos=0;
+     const idx=line.indexOf('--'),src=idx<0?line:line.slice(0,idx);
+     for(const hit of src.matchAll(tokens)){
+       content.append(src.slice(pos,hit.index),mk('span',hit[0],hit[1]?'kw':'tac'));
+       pos=hit.index+hit[0].length
+     }
+     content.append(src.slice(pos));
+     if(idx>=0)content.append(mk('span',line.slice(idx),'note'));
+   }
+   if(line.includes('-/'))comment=false;
+   row.append(lno,content);frag.append(row)
+ }
+ box.append(frag);
+ box.scrollTop=0;box.scrollLeft=0;
+ if(full&&picked)box.scrollTop=picked.getBoundingClientRect().top-box.getBoundingClientRect().top-65
+}
+function wrap(on){$('source').classList.toggle('wrap',on);$('wrap').setAttribute('aria-pressed',String(on))}
+wrap(media.matches);
+$('wrap').onclick=()=>wrap(!$('source').classList.contains('wrap'));
+media.addEventListener('change',e=>wrap(e.matches));
+$('decl').onclick=()=>draw(false);$('file').onclick=()=>draw(true);
+function refs(target,list){
+ const pane=$(target);
+ pane.replaceChildren();
+ $('n'+target).textContent=number(list.length);
+ const order=[...list].sort((a,b)=>rank(a)-rank(b)||a-b);
+ function rank(i){const [,m,kind,first]=nodes[i];return !first?3:kind==='theorem'?0:kind==='definition'?1:2}
+ if(!order.length)pane.append(mk('div',target==='uses'?'No other project constants.':'No other library declarations.','count'));
+ const show=(offset=0)=>{
+  pane.querySelector('button')?.remove();
+  for(const i of order.slice(offset,offset+16))pane.append(link(i,null,true));
+  if(offset+16<order.length){
+   const b=mk('button','Show more ('+number(order.length-offset-16)+')');b.onclick=()=>show(offset+16);pane.append(b)
+  }
+ };
+ show()
+}
+function navigate(){
+ let key='';try{key=decodeURIComponent(location.hash.slice(1))}catch{}
+ current=ids.get(key)??ids.get('Cerny.uniformSubcubic');
+ const [name,m,kind,first,last,uses]=nodes[current];
+ $('crumb').replaceChildren(mk('b',kind),'  /  '+modules[m].replace('.','/')+'.lean');
+ $('title').replaceChildren();
+ name.split(/(?<=[._])/).forEach(part=>$('title').append(part,mk('wbr')));
+ document.title=short(name)+' · Lean proof reader';
+ $('lede').textContent=descriptions[name]||'';
+ $('lede').hidden=!descriptions[name];
+ active();
+ refs('uses',uses);refs('users',usedBy[current]);draw(!first);
+ window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',navigate);
+navigate();
+</script>
+</body>
+</html>

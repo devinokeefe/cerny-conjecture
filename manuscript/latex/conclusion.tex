@@ -1,9 +1,9 @@
-\section{Conclusion}\label{sec:conclusion}
+\section{Proof of the main theorem}\label{sec:conclusion}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-Suppose the conclusion fails. Take a record sequence by
-Proposition~\ref{prop:records}, then the subsequence of
-Proposition~\ref{prop:profile}. Corollary~\ref{cor:flat-profile}
+\begin{proof}
+Suppose Theorem~\ref{thm:main} fails. Choose a record sequence
+as in Proposition~\ref{prop:records} and pass to the subsequence
+of Proposition~\ref{prop:profile}. Corollary~\ref{cor:flat-profile}
 rules out equal limiting densities at all rational exponents
 in \((2,3)\). Thus there is a first open interval \((2,p)\)
 with \(2<p<3\). On a further subsequence take \(Y=QB\)
@@ -15,15 +15,33 @@ Consequently
 \[
              |Y|-|YfB|\le d(h)\le n^{1+h-p+o(1)} .
 \]
-At the same \(t\), Proposition~\ref{prop:growth} bounds the
+For this same \(t\), Proposition~\ref{prop:growth} bounds the
 logarithm of the number of arrays \((ifB)_{i\in Y}\) by
 \(n^{1-\gamma}\) for some fixed \(\gamma>0\). With
-\(0<\gamma_0<\min\{\gamma,p-h\}\) these give
-\eqref{eq:transfer-input} on \(U=Y\). The reset lower bound
-and the bound on the number of congruence classes still hold
-on this subsequence. This contradicts Theorem~\ref{thm:low}.
+\(0<\gamma_0<\min\{\gamma,p-h\}\), the two estimates imply
+\eqref{eq:transfer-input} for \(U=Y\). The cubic lower bound for
+the reset threshold and the uniform bound on the number of classes
+of each congruence other than equality persist on this subsequence.
+This contradicts Theorem~\ref{thm:low}.
 \end{proof}
 
-\section*{Development}
-The mathematical arguments, Lean development and exposition were
-produced with substantial assistance from AI systems.
+\section*{Formal verification}
+
+The accompanying Lean~4 development proves Theorem~\ref{thm:main}
+and the equivalent estimate \(R_n=o(n^3)\). The formal proof
+excludes a flat rank profile directly by a coding argument. For
+a profile with an interior drop, it uses the stopped product to
+obtain a lower bound on the support of an invariant space and
+then derives a contradiction by interpolation. In the present
+paper, Sections~\ref{sec:transfer}--\ref{sec:stopping} establish a
+common obstruction for both cases. The original formalization of
+the word bound is available in~\cite{OKeefeLean}.
+
+\section*{Use of artificial intelligence}
+
+\mbox{Astra 6.3} was used in developing the proof strategy, deriving
+the rank and entropy estimates, constructing the interpolation
+argument and writing the Lean proofs. \mbox{Opus 5.6} was used
+to explore alternative arguments and test intermediate claims.
+AI tools were also used to draft and revise the manuscript
+and to check the mathematical arguments.

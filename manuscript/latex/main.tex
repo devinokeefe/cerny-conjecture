@@ -9,22 +9,30 @@
 \begin{document}
 
 \begin{abstract}
-We prove that the maximum reset threshold \(R_n\) among synchronizing
-complete deterministic automata on \(n\) states is \(o(n^3)\), uniformly
-over finite alphabets. \v Cern\'y's conjecture predicts \(R_n=(n-1)^2\).
-Suppose that \(R_n\ge cn^3\) for some \(c>0\) and infinitely many \(n\).
-By studying how the minimum attainable rank varies with word length,
-we obtain a sequence of automata, each admitting a word \(B\) whose
-image \(U\) contains a positive fraction of the states. For some fixed
-\(\delta,\gamma>0\),
-the words \(wB\) with \(|w|\le n^{2+\delta}\) induce at most
-\(\exp(n^{1-\gamma})\) distinct maps \(U\to U\), each of rank at least
-\(|U|-n^{1-\gamma}\). We derive a contradiction by tracking how random
-words redistribute mass among the states. Linear interpolation from
-independent suffixes gives a partial record of the masses at a stopping
-time. Its entropy is sublinear in the expected stopping time, yet
-fluctuations before stopping force a linear lower bound. A separate
-Lean~4 proof verifies the main theorem.
+A reset word sends every state of a deterministic automaton to a
+single state. The length of a shortest reset word is the reset threshold.
+Let \(R_n\) be the largest reset threshold among synchronizing
+complete deterministic automata on \(n\) states. We prove
+\(R_n=o(n^3)\), uniformly over all finite alphabets.
+\v Cern\'y's conjecture predicts \(R_n=(n-1)^2\).
+
+The proof proceeds by contradiction. If \(R_n\ge cn^3\) for
+infinitely many \(n\) and some \(c>0\), comparison of the minimum
+ranks attainable at different lengths yields a sequence of strongly
+connected automata. In each automaton there is a word \(B\) whose
+image \(U\) has linear size. For some fixed \(\delta,\gamma>0\), the words
+\(wB\) with \(|w|\le n^{2+\delta}\) induce at most
+\(\exp(n^{1-\gamma})\) distinct maps on \(U\), each of rank at
+least \(|U|-n^{1-\gamma}\).
+
+These two estimates yield incompatible entropy bounds. We
+follow the distribution of mass on the states as independent
+random words are prepended, stopping after \(\tau\) factors.
+Linear interpolation with independent test words gives a record
+of entropy \(o(\mathbb E\tau)\) that determines the truncated
+masses to fixed accuracy on all but \(o(n)\) states. Fluctuations
+before stopping force the same record to have entropy
+\(\Omega(\mathbb E\tau)\).
 \end{abstract}
 
 \maketitle

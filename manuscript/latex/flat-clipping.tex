@@ -1,7 +1,7 @@
-We first give a general observation that we will also use in
-Section~\ref{sec:flat}. A short word inserted between the two players'
-words can be charged to either length budget. Here we apply this
-observation to a truncated sum of error probabilities.
+The following minimax argument also applies in
+Section~\ref{sec:flat}. A short insertion can be included in either
+the prefix or the suffix. We use this freedom to bound a sum of
+truncated error probabilities.
 
 \begin{lemma}\label{lem:flat-clipping}
 In an automaton with unit-cost letters, let \(Z\) be a random row,
@@ -39,13 +39,13 @@ independently. Use the score
  \Phi(\mu,\nu)=\mathbb E_{h,P}\sum_{y\in T} f(p_y(h,P)),\qquad
  p_y(h,P)=\Pr_{Z,z}\bigl[(ZM_{zhP})_y\ne k\bigr].
 \]
-The probability inside \(f\) uses the law \(\mu\). In particular
-we average over \(P\) only after clipping.
+The probability inside \(f\) uses the law \(\mu\). In particular,
+we average over \(P\) only after applying the truncation \(f\).
 
 The score is continuous, concave in \(\mu\) and affine in \(\nu\).
-Both strategy sets are finite-dimensional compact simplexes, so
-the minimax theorem \cite{Sion} gives a value \(V_t\) with both
-optimal laws. The value is nondecreasing in \(t\), since the
+Both strategy sets are finite-dimensional compact simplices, so
+Sion's minimax theorem~\cite{Sion} gives a value \(V_t\) and
+optimal laws for both players. The value is nondecreasing in \(t\), since the
 maximizer gains choices and the minimizer loses them. By
 the hypothesis it lies in \([0,E]\). Summing the increments
 at successive multiples of \(n\) gives some \(t\) with
@@ -58,11 +58,11 @@ at \(t+n\). In the rest of the proof \(p_y\) uses this fixed \(\mu\).
 
 For each fixed word \(g\) of length at most \(n\), let \(\mu_g\)
 be the law of \(zg\). The scores of \(\mu\) and \(\mu_g\) against
-\(\nu\) are both at least \(V_t\). Indeed \(h\) and \(gh\) both fit
-the earlier minimizer's budget. The equal mixture of \(\mu\) and
-\(\mu_g\) against \(\nu\) has score at most \(V_{t+n}\), since it
-fits the later maximizer's budget. The difference between the
-mixture score and the mean of the two scores is the expected sum
+\(\nu\) are both at least \(V_t\), since both \(h\) and \(gh\)
+have length at most \(B-t\). The equal mixture of \(\mu\) and
+\(\mu_g\) is supported on words of length at most \(t+n\), so
+its score against \(\nu\) is at most \(V_{t+n}\). The difference
+between this score and the mean of the two scores is the expected sum
 of the nonnegative midpoint gaps of \(f\) at
 \(p_y(h,P),p_y(gh,P)\). Each gap is at least \(\delta/4\) if
 the first argument is at most \(\delta/2\) and the second at
@@ -76,7 +76,7 @@ least \(2\delta\). Together with the hypothesis this gives
 \end{align}
 The same laws give the second bound for every fixed \(g\).
 
-\paragraph{One family of fibres.}
+\paragraph{A common family of fibres.}
 Write \(\mathbf 1_F\) for the indicator column of \(F\subseteq Q\).
 Collect the binary columns
 \[
@@ -85,19 +85,17 @@ Collect the binary columns
 \]
 for all \(h\in\operatorname{supp}\nu\) and \(P\in\operatorname{supp}\rho\).
 Let \(L\subseteq\mathbb R^Q\) be their row annihilator.
-For \(j\ge0\) let \(U_j=\sum_{|g|\le j} LM_g\).
-Equality of two consecutive spaces makes the earlier one invariant
-under every letter, because each letter has unit cost. The dimension
-is at most \(n\), so
+By Lemma~\ref{lem:short-span},
 \[
-                U_n=U:=\sum_v LM_v ,
+          U:=\sum_v LM_v=\sum_{|g|\le n}LM_g ,
 \]
-where \(v\) ranges over all words. Taking a basis from the union of
-the summands of \(U_n\), fix at most \(n\) words \(g_i\) of length
-at most \(n\) such that \(U=\sum_i LM_{g_i}\).
+where \(v\) ranges over all words. This also holds if \(L=0\).
+Choose a basis from the union of the summands on the right.
+This fixes at most \(n\) words \(g_i\), each of length at most
+\(n\), with \(U=\sum_i LM_{g_i}\).
 The words \(g_i\) must be fixed before drawing \(h,P\).
 For this order of choices we use the short orbit argument
-in \cite[Section~27.1]{WD43}.
+in~\cite[Section~27.1]{WD43}.
 
 Count the labels in \eqref{eq:flat-clipping-base} once, then use
 \eqref{eq:flat-clipping-shift} for each \(g_i\). Some realization

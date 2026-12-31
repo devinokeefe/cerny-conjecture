@@ -1,6 +1,6 @@
 \section{A fixed terminal word after mixing}\label{sec:terminal}
 
-Using the price inequality of Lemma~\ref{lem:price}, we choose
+Using the rank loss bound of Lemma~\ref{lem:price}, we choose
 one terminal word for an entire family of rows. We separate the
 cost of choosing its fibre partition from the cost of each test.
 
@@ -39,8 +39,8 @@ There is a deterministic word \(u\) satisfying
       \sum_{y\in Qu}|(pM_u)_y-1|
            \le C\big(\lambda(|w|+L)+n^{-7}\big)
 \end{equation}
-for an absolute constant \(C\). With this same \(u\), for every physical
-word \(v\),
+for an absolute constant \(C\). The same \(u\) satisfies,
+for every word \(v\),
 \begin{equation}\label{eq:terminal-fresh}
  \mathbb E_F\sum_{y\in Qu}
  D_\phi\big((pM_{vFu})_y,(pM_u)_y\big)
@@ -54,9 +54,9 @@ Write \(\overline M=\mathbb E M_F\). For any nonnegative row \(b\),
 \begin{equation}\label{eq:terminal-mixing}
  \|b\overline M-\|b\|_1\pi\|_1\le2n^{-8}\|b\|_1.
 \end{equation}
-In particular we may replace \(p\) by \(\mathbf 1_R\overline M\)
-at cost \(2n^{-7}\) in \(\ell^1\), also after any deterministic
-pushforward. For each realization the row \(\mathbf 1_R M_{Fv}\)
+In particular, we may replace \(p\) by \(\mathbf 1_R\overline M\)
+with \(\ell^1\) error at most \(2n^{-7}\), even after any
+deterministic pushforward. For each realization the row \(\mathbf 1_R M_{Fv}\)
 has mass \(r\), integer entries, and support of size \(|RFv|\).
 Its total excess above one is \(r-|RFv|\le\lambda(L+|v|)\).
 Convexity and the replacement bound prove \eqref{eq:terminal-excess}.
@@ -67,7 +67,7 @@ Minimize over all words \(v\) the quantity
                                  +5\lambda|v|.
 \]
 The sum has magnitude at most \(r\), so a minimizer \(u\) exists.
-At \(w\) Jensen's inequality on the \(r\) output labels gives
+At \(w\), Jensen's inequality on the \(r\) output labels gives
 \(\mathcal V(w)\le r-r\phi(1)+5\lambda|w|\).
 On \([0,1]\) convexity gives \(\phi(s)\le s\phi(1)\).
 For all \(s\ge0\) the Lipschitz bound then gives
@@ -83,7 +83,7 @@ Compare at \(u\) and \(w\). This bounds \(\lambda|u|\) and
 \(Qu\) equals twice the excess plus \(|Qu|-r\), proving
 \eqref{eq:terminal-total}.
 
-Finally compare \(u\) with \(vFu\) for each realization of \(F\).
+Finally, compare \(u\) with \(vFu\) for each realization of \(F\).
 The rank can only decrease. Thus optimality bounds the increase in
 the sum of \(\phi\) by \(5\lambda(|v|+L)\). We may take both sums
 over \(Qu\), since \(\phi(0)=0\). The absolute value of the expected
@@ -171,6 +171,6 @@ in order. Every product of \(j+1\) factors loses at most
 \((j+1)D_0\) labels on \(Y\), so the initial counting identity gives
 \eqref{eq:terminal-floor} with \(c_*=2^{-j-1}\).
 Postcomposition by the independent \(T\) contracts total variation.
-Averaging first over uniform \(Y\) and then over the probability row
+Averaging first over the uniform law on \(Y\) and then over the probability row
 \(P_0/m\) gives \eqref{eq:terminal-drift}.
 \end{proof}

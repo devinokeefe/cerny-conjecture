@@ -1,11 +1,11 @@
-\section{A short word giving a low-entropy record}\label{sec:record}
+\section{Low-entropy encoding of an integer row}\label{sec:record}
 
-Suppose that, after each short insertion, only a small expected number
-of outputs of a terminal word give an incorrect integer reading.
-We will choose a short word and at most \(n\) readings that determine
-the resulting row outside a small set of coordinates. We may use the
-law of the initial row to make these choices. All choices are fixed
-before we sample the row.
+Suppose that for every short insertion the expected number of
+coordinates at which the terminal word gives an incorrect integer
+value is small. We choose a short word and at most \(n\) linear
+observations that determine the resulting row outside a small
+exceptional set. The choice depends only on the law of the
+initial row and precedes its realization.
 
 \input{flat-clipping}
 
@@ -63,7 +63,7 @@ gives
 Here and below we may take rational spans, since all the columns
 are rational.
 
-\paragraph{What the answers determine.}
+\paragraph{Recovery outside the exceptional set.}
 Let \(L\subseteq\mathbb Q^Q\) be the row annihilator of
 \(\mathcal C\) and \(U=\sum_v LM_v\), the sum over all words.
 Then \(U\) is invariant under all words and annihilates each
@@ -84,9 +84,9 @@ vanishes off \(S_0\). The evaluations of \(ZM_z\) on
 since two rows with the same evaluations differ by an element
 of \(L\) before applying \(a\).
 
-\paragraph{Counting the exceptional answers.}
-If exactly \(j\) answers differ from \(k\), there are at most
-\(n^j(2\lfloor n^C\rfloor+1)^j\) possible answer lists, since
+\paragraph{Entropy of the observations.}
+If exactly \(j\) observed values differ from \(k\), there are at most
+\(n^j(2\lfloor n^C\rfloor+1)^j\) possible vectors of observations, since
 the columns are binary and \(\|ZM_z\|_1\le n^C\). The number
 \(j\) has entropy at most \(\log(n+1)\), and its mean is at most
 \(2C_1K_*\). The entropy chain rule gives \eqref{eq:record-entropy}.

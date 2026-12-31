@@ -1,7 +1,7 @@
 \section{Rank iteration and the limiting profile}\label{sec:profile}
 
-We use the rank product and finite iteration of \cite{WD}
-with an explicit comparison length.
+We give the rank product inequality and finite iteration
+from~\cite{WD} with an explicit comparison length.
 Write \(r(t)=\min_{|v|\le t}|Qv|\), with floors understood.
 A comparison length \(L_0>0\) means that for any two probability
 rows \(x,y\) there is a random word \(V\) of length at most \(L_0\)
@@ -36,13 +36,14 @@ at least twice. Counting excess inputs gives
 \(j\le r(a)-r_h+m\).
 
 For any word \(v\) of length at most \(L\), at most \(j+d_h\)
-points of \(Z\) enter \(A\) under \(v\). Indeed \(Zvu\) has
+points of \(Z\) enter \(A\) under \(v\). Indeed, \(Zvu\) has
 size at least \(r_h-d_h\), and these points contribute at most
-\(j\) outputs. When \(E\ne\varnothing\) compare uniform \(Z\)
-against uniform \(E\) using \(V\) as above, then append \(b\).
+\(j\) outputs. When \(E\ne\varnothing\), apply the comparison to
+the uniform laws on \(Z\) and \(E\), respectively, and append \(b\)
+to the resulting random word \(V\).
 The expected number of points of \(E\) entering \(A\) under
 \(Vb\) is at most \(q(j+d_h)\), where \(q=2|E|/r_h\).
-This also holds for empty \(E\) with \(V\) empty.
+For \(E=\varnothing\), take \(V\) to be the empty word.
 Within \(A\), the other part \(ZbVb\) of \(XVb\) contributes
 at most \(j+d_h\) points by the same bound with \(v=bVb\).
 Outside \(A\) there are only \(|Xu|-j\) points of \(X\),
@@ -78,9 +79,9 @@ is at least \(7/4\), so
 \]
 The product of the factors \(1-8W(h_j)/U\) is at least \(5/6\).
 Thus \(D\ge (5/6)2^J W(h)\). Since \(H<h_{J+1}\le 2^{J+2}h\),
-we get \(W(h)\le 5Dh/H\), also valid if \(W(h)\le0\).
+we obtain \(W(h)\le 5Dh/H\). This also holds if \(W(h)\le0\).
 
-Finally induct on \(i\) in \eqref{eq:rank-iteration}. The case
+We conclude by induction on \(i\) in \eqref{eq:rank-iteration}. The case
 \(i=0\) follows from monotonicity. For \(i\ge1\) take
 \(a=t_{i-1},\ L=t_i,\ z=8d/U,\ v=(8D/U)^{2^{i-1}}\).
 Both \(z,v\) lie in \([0,1/8]\), and the induction hypothesis
@@ -108,7 +109,7 @@ with the following properties.
       S_*=Qw,\qquad |S_*|/n\longrightarrow\alpha_*,
       \qquad \lambda |w|=o(n).
  \end{equation}
- In particular all words of length at most \(n^2/(2P)\)
+ In particular, all words of length at most \(n^2/(2P)\)
  act injectively on \(S_*\).
 \item Finitely many cut points divide \((2,3)\) into open
  intervals with strictly decreasing densities. In any such
@@ -122,7 +123,8 @@ with the following properties.
 \end{proposition}
 
 \begin{proof}
-Extract simultaneous limits at the rational exponents and also
+By a diagonal subsequence argument, take simultaneous limits at all
+rational exponents in \((2,3)\) and also
 \(\alpha_j=\lim r(n^3/j)/n\) for all positive integers \(j\).
 Put \(\alpha_*=\lim_{j\to\infty}\alpha_j\), an increasing limit.
 Every sequence of subcubic lengths has lower limiting rank
@@ -137,9 +139,9 @@ take \(H=\lfloor cn^3\rfloor\). For the preceding \(s\) we have
 Choose \(P_0=40/c\). For fixed \(P>P_0\) the minimizing length
 \(l=|w|\) is at most \(n^3/P\le H\) by comparison with the empty word.
 Also \(|Qw|=r(l)\). Use Lemma~\ref{lem:iteration} with \(L_0=n^2\).
-For each fixed \(i\), \(t_i=o(n^3)\). Comparing with a rank
-minimizer through \(t_i\) and applying \eqref{eq:rank-iteration}
-when \(l\ge t_i\) gives
+For each fixed \(i\), \(t_i=o(n^3)\). Suppose \(l\ge t_i\).
+Compare \(w\) with a word of rank \(r(t_i)\) and length at most
+\(t_i\). By minimality of \(w\) and \eqref{eq:rank-iteration},
 \[
        \lambda l \le \lambda t_i + (U/8)(8D/U)^{2^i}
                                       +10Dl/H .
@@ -147,42 +149,33 @@ when \(l\ge t_i\) gives
 For \(l<t_i\) this holds directly. The last term is at most
 \(\lambda l/2\) since \(10D/H\le20/(cn^2)\). Divide by \(n\),
 take the upper limit, then let \(i\to\infty\). This gives
-\(\lambda l=o(n)\), so \(l=o(n^3)\). Comparison with a rank
-minimizer through \(s\) yields \(|Qw|\le r(s)+\lambda s\),
+\(\lambda l=o(n)\), so \(l=o(n^3)\). Comparison with a word of
+length at most \(s\) and rank \(r(s)\) yields \(|Qw|\le r(s)+\lambda s\),
 proving \eqref{eq:profile-price}. Injectivity follows from
 Lemma~\ref{lem:price} and integrality.
 
 Extend the nonincreasing rational limits to a nonincreasing
 function on \((2,3)\). At each continuity point \(x\) with
-value \(\mu_x\), squeezing between rational powers gives
+value \(\mu_x\), comparison with rational powers gives
 \(r(n^{x+o(1)})/n\to\mu_x\).
-We apply the integer ratio argument of \cite{WD}.
+We next compare two limiting densities.
 Let \(X=Qa\) attain \(r(n^x)\) with \(|a|\le n^x\).
-Take \(Z=Qb\) similarly at a later continuity point \(y\), or
+Define \(Z=Qb\) analogously at a later continuity point \(y\), or
 take \(Z=S_*,\ b=w\). Use the random word \(G\) of
 Lemma~\ref{lem:route}, of length \(O(n^2\log n)\) with point
 laws of total variation diameter at most \(n^{-12}\).
 
-For every realization, \(XGa\subseteq X\) misses \(o(n)\)
-points by the rank bound at \(2n^x+O(n^2\log n)\).
-The uniform law on \(X\) pushed through \(Ga\) is therefore
-within \(o(1)\) of uniform on \(X\) in total variation, by
-counting excess inputs. After averaging over \(G\), the same
-holds starting from uniform \(Z\), by the diameter bound.
-Also \(ZGab\subseteq Z\) misses \(o(n)\) points, by the rank
-bound at \(2n^y+n^x+O(n^2\log n)\) in the first case.
-In the second case use
-\(|S_*|-|S_*Gab|\le\lambda |Gab|=o(n)\)
-from Lemma~\ref{lem:price} and \eqref{eq:profile-price}.
-Consequently uniform \(Z\) pushed through \(Gab\) is within
-\(o(1)\) of uniform on \(Z\). Since \(b\) cannot increase
-total variation distance, the push of uniform \(X\) through
-\(b\) is also within \(o(1)\) of uniform on \(Z\). Thus
+Apply Lemma~\ref{lem:fibre-sizes} to \(X,Z\) with random word
+\(Ga\), whose diameter is at most \(n^{-12}\). In every realization
+\(XGa\subseteq X\) misses \(o(n)\) points by the rank bound at
+\(2n^x+O(n^2\log n)\). If \(Z\) comes from exponent \(y\),
+the bound at \(2n^y+n^x+O(n^2\log n)\) likewise gives
+\(|Z|-|ZGab|=o(n)\). For \(Z=S_*\) use instead
 \[
- \sum_{z\in Z}\left||X\cap b^{-1}\{z\}|-\frac{|X|}{|Z|}\right|
-                       =o(n).
+       |S_*|-|S_*Gab|\le\lambda |Gab|=o(n)
 \]
-As \(|Z|\) is of order \(n\), the limiting ratio is an integer.
+by Lemma~\ref{lem:price} and \eqref{eq:profile-price}.
+Thus in both cases the limiting ratio \(|X|/|Z|\) is an integer.
 
 The continuity points are dense, and their values lie in the
 finite set of positive multiples of \(\alpha_*\) by integers

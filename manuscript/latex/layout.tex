@@ -1,7 +1,10 @@
 % Build main.tex with pdfLaTeX until the cross-references stabilize.
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,amssymb,mathtools,microtype,geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,geometry}
+% Expand Latin Modern text without changing the widths of math glyphs.
+\DeclareMicrotypeSet[expansion]{maintext}{encoding=T1,family={rm*,sf*}}
+\UseMicrotypeSet[expansion]{maintext}
 \usepackage{needspace,etoolbox}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
 \usepackage{bookmark}
@@ -15,7 +18,8 @@
   pdfdisplaydoctitle=true,
   pdftitle={A uniform subcubic bound for the reset thresholds of synchronizing automata},
   pdfauthor={Devin O'Keefe},
-  pdfsubject={Reset thresholds of synchronizing automata}}
+  pdfsubject={A little-o bound uniform over finite alphabets},
+  pdfkeywords={synchronizing automata, reset thresholds, reset words, automata theory, Lean 4}}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -23,7 +27,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \numberwithin{equation}{section}
-\renewcommand{\refname}{Bibliography}
+\renewcommand{\refname}{References}
 
 % In this long manuscript, keep the start of each result with its first lines.
 \AddToHook{cmd/section/before}{\Needspace{8\baselineskip}}

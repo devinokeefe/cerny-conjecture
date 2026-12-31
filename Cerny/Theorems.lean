@@ -1,25 +1,17 @@
 module
 
+public import Cerny.Main
 public import Cerny.CaseAObservation
-public import Cerny.CaseAOrdered
-public import Cerny.CaseALargeSupport
-public import Cerny.CaseALow
 public import Cerny.CaseATreeResult
 public import Cerny.ThreePulseResult
 public import Cerny.RatioTwoFinal
-public import Cerny.CorrectionScaleResult
-public import Cerny.FourTransferResult
-public import Cerny.PhaseModelInsertion
-public import Cerny.CaseAModelPrepared
-public import Cerny.ModelResult
-public import Cerny.RecordsModelResult
 
 /-!
-# Unrestricted subcubic reset bound
+# Additional reductions
 
-The intermediate reductions below record the earlier branch arguments.
-The final proof of `uniformSubcubic` uses one interpolation argument for all
-ratios. `exists_short_reset` states the result directly with word evaluation.
+Import Cerny.Main for the proof of the unrestricted bound. This module
+re-exports that proof and retains the conditional reductions along
+alternative routes, including the arguments for individual rank ratios.
 -/
 
 public section
@@ -97,7 +89,6 @@ theorem uniformSubcubic_of_large_support
   rw [one_mul] at hmul
   exact low S A c hk (hk.trans hmul) fun _ hp hu => A.small_returns hp hu
 
-
 /-- The branch with pre-two ratio three must have j=1, so the
 first open chart and the pre-two chart have the same density.
 The marker construction and probe use that same sequence. -/
@@ -117,27 +108,5 @@ theorem uniformSubcubic_of_preTwo_ge_four
   rw [hj,one_mul] at hm h
   exact Triple.no_markerBase A
     (Triple.marker_base_of_three A c (by omega) hj)
-
-/-- Uniform little-o of the cube, with no restriction on the alphabet size. -/
-theorem uniformSubcubic : UniformSubcubic.{u} := by
-  by_contra hn
-  obtain ⟨S, ⟨A⟩⟩ := caseASequence_of_not_uniformSubcubic hn
-  obtain ⟨r⟩ := A.has_preTwo
-  exact Model.exclude Four.ordered_transfer Model.insertion Model.bound A r (Model.prepared A r)
-
-/-- Direct word formulation. The existential hypothesis expresses synchronization
-and the conclusion bounds the number of letters in a single common word. -/
-theorem exists_short_reset :
-    ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
-      ∀ (ι : Type u) [Fintype ι] (A : DFA ι (Fin n)),
-        (∃ w : List ι, ∀ x y, A.evalFrom x w = A.evalFrom y w) →
-        ∃ w : List ι, (w.length : ℝ) ≤ ε * (n : ℝ) ^ 3 ∧
-          ∀ x y, A.evalFrom x w = A.evalFrom y w := by
-  intro ε hε
-  obtain ⟨n₀, h⟩ := uniformSubcubic.{u} ε hε
-  refine ⟨n₀, ?_⟩
-  intro n hn ι _ A hs
-  obtain ⟨w, hw, he⟩ := A.exists_shortest_reset hs
-  exact ⟨w, by rw [he]; exact h n hn ι A hs, hw⟩
 
 end Cerny

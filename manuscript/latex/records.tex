@@ -1,4 +1,4 @@
-\section{Strict records, comparison and price}\label{sec:records}
+\section{Record sequences and bounds on rank loss}\label{sec:records}
 
 \subsection{Reduction to strongly connected automata}
 
@@ -29,23 +29,22 @@ of rank \(r\) extends to a reset word at additional cost at most
 
 Let \(S_n\) be the largest reset threshold among strongly connected
 synchronizing automata on \(n\) states, so \(S_1=0\).
-The maximum exists since we can identify letters having the same
-action, leaving a subset of the finite set of maps \(Q\to Q\).
-Every synchronizing automaton has just one sink strongly connected
-component, since every such component contains the output of a
+Every synchronizing automaton has a unique strongly connected
+sink component, since every such component contains the output of a
 reset word. Its restriction to that component is synchronizing.
 A state outside it has a path of length at most \(n-1\) into it.
-By repeatedly routing one state of the current image into the
-component we put the whole image there in at most \(n(n-1)\)
+By successively mapping states of the current image into this
+component, we map the entire state set into it in at most \(n(n-1)\)
 steps. If the component has size \(m\), this gives the upper
 bound \(n(n-1)+S_m\). Thus failure of the theorem implies
-\(\limsup S_n/n^3>0\). Indeed along counterexamples with a fixed
+\(\limsup S_n/n^3>0\). Indeed, along counterexamples with a fixed
 positive cubic lower bound the sink sizes tend to infinity and
 are at most the original state counts.
 
 Choose \(\zeta>0\) strictly below this limsup. Then
-\(S_n-\zeta n^3\) is unbounded above. Take successive strict
-records tending to infinity and automata attaining \(S_n\).
+\(S_n-\zeta n^3\) is unbounded above. Restrict \(n\) to the indices
+at which this sequence exceeds all its previous values, and
+choose automata attaining \(S_n\).
 Discarding finitely many terms ensures the first assertion.
 Let a congruence with \(j<n\) classes have smallest class size
 \(b\). The quotient is strongly connected and synchronizing.
@@ -55,11 +54,12 @@ Reset the quotient, move its output to a smallest class in at most
  \zeta(n^3-j^3)<S_n-S_j
        \le j-1+(b-1)\binom n2.
 \]
-If \(j>n/2\), then \(b=1\). Even \(j=n-1\) makes the lower
-bound exceed \(n\) for large \(n\), a contradiction. Hence
+If \(j>n/2\), then \(b=1\), whereas
+\(\zeta(n^3-j^3)\ge\zeta(n^3-(n-1)^3)>n\) for large \(n\).
+This is a contradiction. Hence
 \(j\le n/2\), and the inequality gives \(b\ge\beta n\) for
 a fixed \(\beta>0\), uniformly in the congruence.
-Finally \(\zeta n^3\le s+(r(s)-1)\binom n2\) proves the last
+Finally, \(\zeta n^3\le s+(r(s)-1)\binom n2\) proves the last
 assertion.
 \end{proof}
 
@@ -68,12 +68,12 @@ a \emph{record sequence}. Its three conclusions persist on every
 subsequence. We distinguish these records of the reset threshold
 from the finite data used to encode a random row later in the proof.
 
-\subsection{Comparing two distributions}
+\subsection{Comparison of distributions}
 
-Suppose the automaton is strongly connected. We give two ways
-of choosing a random word. In the first, the law may depend on
-a given pair of distributions but the comparison is coordinatewise.
-The second uses a single law for every pair of starting states.
+Throughout this subsection the automaton is strongly connected.
+The first lemma gives a coordinatewise comparison by a law that
+may depend on two prescribed distributions. The second gives
+a common law for all pairs of starting states.
 
 \begin{lemma}\label{lem:domination}
 Given probability rows \(x,y\) and an integer \(J\ge1\), there
@@ -108,7 +108,7 @@ at most \(n^{-12}\).
 \end{lemma}
 
 \begin{proof}
-For every ordered pair fix a word of length at most \(n-1\)
+For every ordered pair, fix a word of length at most \(n-1\)
 sending the first state to the second. Choose the pair uniformly.
 Every entry of the mean transition matrix is at least \(1/n^2\).
 Each row therefore contains a common uniform component of mass
@@ -117,7 +117,10 @@ by a factor at most \(1-1/n\). Concatenate
 \(\lceil 12n\log n\rceil\) independent words of this law.
 \end{proof}
 
-\subsection{Charging for length}
+\subsection{Rank minimization with a length penalty}
+
+We penalize word length at rate \(\lambda\) to bound the rank
+loss under every continuation of a minimizing word.
 
 \begin{lemma}\label{lem:price}
 Fix \(\lambda>0\), and let \(w\) minimize
@@ -128,8 +131,8 @@ If \(R=Qw\), then for every word \(v\)
  \max\{|R|-|Rv|,\ |R|-|Qvw|,\ |R|-|Qv|\}
                     \le \lambda |v|.
 \]
-In particular every word of length strictly below
-\(1/\lambda\) is injective on \(R\) and satisfies \(Qvw=R\).
+In particular, every word \(v\) with \(|v|<1/\lambda\) is
+injective on \(R\) and satisfies \(Qvw=R\).
 \end{lemma}
 
 \begin{proof}
@@ -138,4 +141,75 @@ to a finite set. A smaller rank at no greater length would contradict
 minimality. Compare with \(wv\), \(vw\) and \(v\), respectively.
 For the last assertion, both \(Rv\) and \(Qvw\) have at most
 \(|R|\) elements, and \(Qvw\subseteq R\).
+\end{proof}
+
+\subsection{Spanning by short words}
+
+The following dimension argument applies to rows, spaces of
+rows, and rows with an extra coordinate recording a constant.
+
+\begin{lemma}[Spans of short words]\label{lem:short-span}
+Let the letters act by linear maps on a space of dimension \(D\).
+For a nonzero subspace \(L\) of dimension \(b\), write \(Lv\)
+for its image under a word \(v\). Then
+\[
+       \sum_v Lv=\sum_{|v|\le D-b}Lv .
+\]
+\end{lemma}
+\begin{proof}
+Write \(U_j=\sum_{|v|\le j}Lv\). If \(U_{j+1}=U_j\), appending
+any letter preserves \(U_j\), so every subsequent space equals
+\(U_j\). Otherwise the dimension increases by at least one.
+Since \(U_0=L\), there can be at most \(D-b\) strict increases.
+\end{proof}
+
+Here the assumption that every letter has unit cost is essential.
+In a strongly connected synchronizing automaton, the translates
+of any row of nonzero total mass by words of length at most
+\(n-1\) span the entire row space. Indeed, a reset word followed
+by a word taking its image to \(q\) gives a nonzero multiple of
+\(e_q\) for each \(q\). Lemma~\ref{lem:short-span} gives the
+stated length bound.
+
+\subsection{Comparison of two images}
+
+The next lemma is a quantitative form of the integer-ratio
+argument in~\cite{WD}. The words defining the two
+images may have lengths of different orders.
+
+\begin{lemma}[Fibre sizes]\label{lem:fibre-sizes}
+Let \(X\subseteq Q\) be nonempty and \(Z=Qb\). Suppose that the
+laws of \(xG\), \(x\in Q\), for a random word \(G\) have total
+variation diameter at most \(\rho\). Suppose also that in every
+realization
+\[
+ XG\subseteq X,\qquad |X|-|XG|\le D_X,\qquad |Z|-|ZGb|\le D_Z.
+\]
+Then
+\[
+ \frac{1}{2|X|}\sum_{z\in Z}
+       \left|\left|X\cap b^{-1}\{z\}\right|-\frac{|X|}{|Z|}\right|
+       \le \frac{D_X}{|X|}+\rho+\frac{D_Z}{|Z|}.
+\]
+In particular, if \(|X|,|Z|\asymp n\), \(D_X+D_Z=o(n)\) and
+\(\rho=o(1)\), every limit point of \(|X|/|Z|\) is a positive integer.
+\end{lemma}
+
+\begin{proof}
+Write \(u_S\) for the uniform law on a nonempty set \(S\).
+If \(Sv\subseteq S\), then
+\(\mathrm{TV}(u_SM_v,u_S)=(|S|-|Sv|)/|S|\), by counting the
+missing outputs. Put \(P=\mathbb E M_G\). Compare in order
+\[
+                  u_XM_b,\quad u_XPM_b,\quad u_ZPM_b,\quad u_Z .
+\]
+The first distance is at most \(D_X/|X|\) by averaging and
+contraction under \(b\). The second is at most \(\rho\) because
+the two laws before \(b\) are mixtures of rows of \(P\).
+The last is at most \(D_Z/|Z|\) since \(ZGb\subseteq Z\).
+The triangle inequality gives the displayed estimate.
+Each summand on the left is at least the distance of
+\(|X|/|Z|\) from the integers. This distance tends to zero
+under the stated hypotheses, and the ratio is bounded away
+from zero.
 \end{proof}

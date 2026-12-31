@@ -4,13 +4,13 @@ Fix \(0<\theta<10^{-5}\) and put
 \[
  B=\lfloor n^{2-4\theta}\rfloor,\qquad B_1=\lfloor B/100\rfloor .
 \]
-A history is a set \(S=Rv\) with \(|v|\le B/10\), necessarily of
-size \(r\). We will reveal a few counts on a short translate of \(S\).
-They will determine the counts on a whole invariant space of columns.
+A \emph{history} is a set \(S=Rv\) with \(|v|\le B/10\). By
+protection, \(|S|=r\). We select counts on a short translate of
+\(S\) that determine the evaluations on an invariant space of columns.
 
 \begin{lemma}\label{lem:flat-records}
-There is a random choice \(\Gamma\) of the following data, with at
-most \(n^2+n+2\) possible values.
+There is a random variable \(\Gamma\) taking at most
+\(n^2+n+2\) values, each consisting of the following data.
 \begin{itemize}
 \item Words \(z,u\) with
 \[
@@ -38,11 +38,11 @@ Then
 Fix a law of \(S\). For \(|f|\le B_1\) the counts of
 \(\mathbf 1_S M_{fw}\) on \(R\) are nonnegative integers of sum
 \(r\), with at most \(h(vfw)\le E\) missing entries when \(S=Rv\).
-Indeed \(|vfw|\le H_*\) and \eqref{eq:flat-price} applies. Thus
+Indeed, \(|vfw|\le H_*\) and \eqref{eq:flat-price} applies. Thus
 at most \(2E\) entries differ from one and every deviation is
 bounded by \(E\). Apply Lemma~\ref{lem:flat-clipping} to
 \(Z=\mathbf 1_S\), constant terminal \(P=w\), \(T=R\), \(k=1\),
-budget \(B_1\), error bound \(2E\) and
+length bound \(B_1\), error bound \(2E\) and
 \[
              \delta=2000E(1+n^2/B_1)/r .
 \]
@@ -50,7 +50,7 @@ Write \(a\) for its selected word \(h\). Put \(u=aw\).
 By \eqref{eq:flat-price} at \(a\), \(Qu=R\), since \(|a|<N\).
 Also \(h(u)\le E\) and \(|u|\le H_*/2\) eventually. Designate as
 bad the fibres over \(R\setminus T_0\), at most \(r/100\) of them.
-The list supplied by the lemma has span containing \(W_\Gamma\).
+The list supplied by the lemma spans a space containing \(W_\Gamma\).
 By the length restriction on its columns, the deviation bound \(E\)
 applies to every entry of the record. Consequently
 \[
@@ -58,15 +58,16 @@ applies to every entry of the record. Consequently
  \mathcal L_\Gamma(S)=
      \sum_{c\in\mathcal C_\Gamma}(\mathbf 1_S M_z c-1)^2 .
 \]
-This holds with some datum for every law of histories.
-Minimax on the finite set of admissible data versus
-histories gives a law of \(\Gamma\) with
+For each law of the history \(S\), some admissible choice of
+the data gives this bound. The finite minimax theorem therefore
+gives a single law of \(\Gamma\) with
 \(\mathbb E_\Gamma\mathcal L_\Gamma(S)\le2n\delta E^2\) for every history.
 The loss is a polynomial of degree at most two in the indicator
-entries, with at most \(n^2+n+1\) coefficients. Preserving their
-means requires at most \(n^2+n+2\) data by Carath\'eodory's theorem.
+entries, with at most \(n^2+n+1\) coefficients. By Carath\'eodory's
+theorem, their means can be preserved by a law supported on at most
+\(n^2+n+2\) values of \(\Gamma\).
 Each recorded integer different from one contributes at least one
-to the loss. Conditional on the datum, specify the number of such
+to the loss. Conditional on \(\Gamma\), specify the number of such
 entries, then their positions and values. Bounding entropy by the
 logarithm of the corresponding counts and averaging gives
 \[
